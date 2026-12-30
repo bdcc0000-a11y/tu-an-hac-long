@@ -1,0 +1,26 @@
+const scope=self.registration.scope,cacheName='tu-an-324-'+scope
+self.addEventListener('install',e=>e.waitUntil(caches.open(cacheName).then(c=>c.addAll(['index.html','art/cover.webp','app.webmanifest','icon192.png','icon512.png'].map(p=>new Request(new URL(p,scope),{cache:'reload'})))).then(()=>self.skipWaiting())))
+self.addEventListener('activate',e=>e.waitUntil((async()=>{
+ for(const k of await caches.keys())if(/^tu-an-\d+-/.test(k)&&k.replace(/^tu-an-\d+-/,'')===scope&&k!==cacheName)await caches.delete(k)
+ await self.clients.claim()
+})()))
+self.addEventListener('fetch',e=>{
+ const r=e.request
+ if(r.method!=='GET'||!r.url.startsWith(scope)||r.headers.has('range'))return
+ e.respondWith((async()=>{
+  const c=await caches.open(cacheName)
+  if(r.mode==='navigate'||new URL(r.url).pathname===new URL('index.html',scope).pathname){
+   const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),6000)
+   try{
+    const fresh=await fetch(r,{cache:'no-store',signal:ctrl.signal})
+    if(fresh.ok){try{await c.put('index.html',fresh.clone())}catch{};return fresh}
+    return await c.match('index.html')||fresh
+   }catch{return await c.match('index.html')||Response.error()}
+   finally{clearTimeout(timer)}
+  }
+  const old=await c.match(r);if(old)return old
+  const res=await fetch(r)
+  if(res.ok)try{await c.put(r,res.clone())}catch{}
+  return res
+ })())
+})

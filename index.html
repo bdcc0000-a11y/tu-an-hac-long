@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="vi">
-<meta charset="utf-8"><link rel="manifest" href="app.webmanifest"><meta name="theme-color" content="#261a1d"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Tứ Ấn Hắc Long · V3.8.0 Mobile</title>
+<meta charset="utf-8"><link rel="manifest" href="app.webmanifest"><meta name="theme-color" content="#261a1d"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Tứ Ấn Hắc Long · V3.8.4 Mobile</title>
 <style>
 :root{color-scheme:dark;--paper:#f8edce;--text:#d9d3ca;--gold:#f5ca7c;--accent:#81e8be;--br:#71583a;--line:#ffffff23;--dim:#bcbac2;--sky:#77dcff;--red:#ff8f7c;--p:#121522;--back:#090b14;--coat:url('art/cover.webp')}
 *{box-sizing:border-box}html{min-height:100%;background:#090b14}body{margin:0;min-height:100svh;background:#080b17;color:var(--paper);font:16px/1.45 system-ui,"Segoe UI",sans-serif}
@@ -233,6 +233,18 @@ button,canvas,.unitbar img{user-select:none;-webkit-user-select:none;-webkit-tap
 .pair379 button.help379{flex:0 0 32px;min-height:40px;padding:0;color:#ffe09c;background:#35291d;border:1px solid #b78e4e;font:bold 19px Georgia}
 #dock375 .skill375 span{white-space:normal;font-size:11px;line-height:12px;max-height:24px}
 #dock375 .skill375 small{font-size:10px}
+.skills383{display:grid;gap:9px}
+.skills383 .pair379{gap:6px}
+.skills383 button:first-child{text-align:left;padding:8px 12px;display:block}
+.skills383 button:disabled{opacity:.76}
+.skills383 button small,.hero383 small{display:block;margin-top:2px}
+.skills383 .pair379 .help379{flex-basis:44px}
+.skills383 details{background:#101521;border:1px solid #594b39;border-radius:7px;padding:0 10px}
+.skills383 summary{padding:12px 0;cursor:pointer;color:#ffda92;font-weight:bold}
+.skills383 p{font-size:14px;margin:7px 0 12px}
+.skills383 .box{margin-bottom:10px}
+#dock375 .short375{min-height:40px;padding:4px 8px}
+#dock375 .hero383{font-size:14px}
 </style>
 <body>
 <main id="game"></main><dialog id="dlg"></dialog><div id="snack" role="status"></div>
@@ -3674,7 +3686,7 @@ const SK        =[
  ['lock','Mở khóa','Mở rương không cần chìa.'],
  ['steal','Đoạt binh','Cướp vũ khí thường khi hạ địch, nhận thêm 30 vàng.'],
  ['eagle','Ưng nhãn','Tăng 12 chính xác.'],['wind','Tật phong','Tăng 12 né tránh.'],
- ['edge','Sát ý','Tăng 8 chí mạng.'],['river','Thủy quân','Bơi qua sông với chi phí 2 bước.'],
+ ['edge','Sát ý','Tăng 8% sát thương chí mạng.'],['river','Thủy quân','Bơi qua sông với chi phí 2 bước.'],
  ['song','Khích lệ','Tiếp sức cho đồng đội kề bên đã hành động. Không thể tiếp sức cho người biết Khích lệ.'],
  ['forest','Sơn hành','Qua rừng chỉ tốn 1 bước.'],['blood','Hấp huyết','Hồi một phần ba sát thương thực gây ra.'],
  ['poison','Độc hỏa','Khi gây sát thương, địch mất thêm 4 máu ở đầu hai lượt, không gây chết.'],
@@ -3955,7 +3967,7 @@ function masterOf(u     ){return !u.side&&u.promoted?ART[u.i].animations.master:
 function hitTotal(damage       ,n       ,total       ,master        ){
  return n>=total?damage:Math.floor(damage*n/(total+(master?2:0)))
 }
-function grid(n       ){W=n===2500?50:n===140?14:11;H=n===2500?50:W===14?10:8;N=W*H}
+function grid(n       ){if(sides384.includes(Math.sqrt(n))){W=H=Math.sqrt(n);N=n;return}W=n===2500?50:n===140?14:11;H=n===2500?50:W===14?10:8;N=W*H}
 const maps30=new Map                 ([
  [8,['Cầu Trường Bản','......~~....../.ff...~~..ff../...f..~~...f../....f.~~....../..v...==....../...f..~~..f.../..f...~~.ff.../......~~....../.f....~~....../......~~......']],
  [19,['Liên hoàn thuyền','...~....~...../...~....~.ff../...=....~...../...~.~~.~...../...~.==.=...../...~.~~.~...../...=....~..f../...~....=...../...~....~...../...~....~.....']],
@@ -4066,6 +4078,48 @@ scriptRows37.forEach((line,k)=>{
 })
 const sites37={7:['Mắt trận',2,10],14:['Hải đồ',1],16:['Đàn nước',2],18:['Ngọc cháy',1],23:['Lò máu',2],26:['Trạm tin',3],27:['Pháp kính',2],33:['Tế đàn',2,8],40:['Cột hồn',2],45:['Kiếm gãy',1],46:['Lửa xanh',2,8],56:['Kho lương',2],57:['Ấn phụ',4]}
 const wards37={0:['Dân',3,1],1:['Kho',3,2],3:['Mật sứ',1,1],5:['Hậu quân',1,1],15:['Thuyền',3,1],20:['Tổ phượng',1,1],28:['Dân binh',3,2],37:['Dân',3,1],43:['Cổng Tây',1,1],44:['Vô danh',5,3]}
+const sides384=[24,30,36,42,50]
+function side384(m,count=0){
+ const k=m.k
+ if(k==null||[8,13,19,21,27,34,38,41,42,57].includes(k))return 50
+ if(m.kind==='hunt')return m.n>=7?42:36
+ if(k>=51&&k!==56)return 42
+ const n=m.n
+ if(n===0)return 24
+ const events=(sites37[k]?1:0)+(wards37[k]?1:0)+(cast37[m.r]?.[n]?.length>=4?1:0)
+ return sides384[Math.min(4,(n<3?1:n<6?2:n<9?3:4)+(events>=2||count>=6?1:0))]
+}
+function layout384(m,count){
+ const b=tiles(m),w=side384(m,count)
+ if(!b.scripted||w===50)return b
+ const fix=[...b.starts,...b.posts,...b.shrines,b.gate,b.bossAt,b.keep,b.escape,...b.wards.map(v=>v.p)].filter(Number.isInteger)
+ b.tiles.forEach((t,p)=>{if([7,10,11,15].includes(t))fix.push(p)})
+ // Keep occupied rows and columns, thinning empty margins and long roads first.
+ function axis(f){
+  const chosen=new Set(fix.map(f))
+  const lo=Math.max(0,Math.min(...chosen)-3),hi=Math.min(49,Math.max(...chosen)+3)
+  chosen.add(lo);chosen.add(hi)
+  while(chosen.size<w){
+   let best=-1,score=-Infinity
+   for(let i=0;i<50;i++)if(!chosen.has(i)){
+    const d=Math.min(...Array.from(chosen,a=>Math.abs(i-a)))
+    const s=i<lo||i>hi?-d:d
+    if(s>score){score=s;best=i}
+   }
+   chosen.add(best)
+  }
+  return [...chosen].sort((a,b)=>a-b)
+ }
+ const xs=axis(x),ys=axis(y)
+ if(xs.length>w||ys.length>w)throw Error('Quá nhiều điểm bắt buộc '+m.id)
+ const convert=p=>xs.indexOf(p%50)+ys.indexOf(Math.floor(p/50))*w
+ b.tiles=ys.flatMap(j=>xs.map(i=>b.tiles[j*50+i]))
+ for(const key of ['gate','keep','escape','bossAt'])if(b[key]!=null)b[key]=convert(b[key])
+ for(const key of ['starts','posts','shrines','initial'])b[key]=b[key].map(convert)
+ for(const a of b.wards)a.p=convert(a.p)
+ grid(w*w)
+ return b
+}
 function terrain37(m){
  grid(2500)
  const k=m.k,d=dice(m.seed*137+9),inside=dark(m),sea=m.area==='sea',river=m.area==='river',hold=m.goal==='hold',last=k===57
@@ -4174,7 +4228,7 @@ function deploy37(spawn,rank){
  }
  const boss=push(m.skin,B.bossAt,m.boss,true,k===38?4:1)
  if(k===13)boss.withdraw37=true
- if(k===24){boss.runner=true;boss.awake=true;boss.mov=2}
+ if(k===24){boss.runner=true;boss.awake=true;boss.mov=W===24?1:2}
  if(k===57&&countBeast37()===10){boss.str+=3;boss.mag+=3;boss.name+=' · Đứt Xích'}
  if(k===57)for(const u of team(0))if(u.leader)u.gear[u.eq].name=R[u.team].sigil+' Thánh Kiếm'
  if(k===17){let q=team(0).find(v=>v.i===22);if(q)q.bell=true}
@@ -4211,7 +4265,7 @@ function deploy37(spawn,rank){
  const route379=new Set(friends379)
  for(const p of route379)for(const q of adj(p))if(!route379.has(q)&&foot379(q))route379.add(q)
  const later379=m.kind==='hunt'||k>=51||rank>=7
- const size379=(k===57?8:later379?6:rank>=3?5:3)+(G.hard?1:0)
+ const size379=(k===57?8:later379?6:rank>=3?5:3)+(G.hard?1:0)+(W===24?1:W===30?2:W===36?3:W===42?4:5)
  const ids379=[65,58,m.area==='sea'||m.area==='river'?70:56,66,dark(m)?67:61,69,68,57,59]
  for(let j=0;j<size379;j++){
   const anchor=line379[Math.floor(j*line379.length/size379)]
@@ -4224,7 +4278,7 @@ function deploy37(spawn,rank){
   if(spot==null)continue
   reserved379.add(spot)
   const turn=k===38?2:k===57||j<Math.ceil(size379*.6)?1:[8,21,34].includes(k)?(j%2?4:6):j%2?3:4
-  push(ids379[j],spot,'',false,turn)
+  push(ids379[j%ids379.length],spot,'',false,turn)
  }
  B.initialTeam=team(0).length
  say(stories37[k]?.obj||m.title)
@@ -4687,7 +4741,7 @@ function field50(m){
 function deploy50(spawn,rank){
  const m=B.map,final=m.kind==='end',hold=m.goal==='hold'
  const soft=m.kind==='story'&&m.n<2&&m.r===0
- const count=(final?24:soft?11:16+Math.min(9,Math.floor(rank*.8))+(team(0).length>5?2:0))+(G.hard?3:0)
+ const count=(final?24:soft?11:20+Math.min(9,Math.floor(rank*.8))+(team(0).length>5?2:0))+(G.hard?3:0)
  const sets=[[64,65,58,67],[65,68,70,56],[66,58,65,69],[60,64,67,59]]
  const enemyBoss=team(1)[0]
  enemyBoss.post=B.gate;enemyBoss.squad=99
@@ -4950,7 +5004,7 @@ function prepare(m       ,list         ){
  adapt37();list=lineup37(m,list)
  const end=m.kind==='end',rank=end?13:m.kind==='side'?m.n+1:m.n
  base=copy(G)
- B={map:m,...tiles(m),units:[],turn:1,seals:[],phase:0,log:[],kills:0,loot:0,dialogs:[]}
+ B={map:m,...layout384(m,list.length),units:[],turn:1,seals:[],phase:0,log:[],kills:0,loot:0,dialogs:[]}
  for(let [t,key] of [[11,'chest'],[10,'altar']]         )if(G.flags[flag(m,key)])B.tiles=B.tiles.map(v=>v===t?dark(m)?12:0:v)
  const starts=B.starts
  const place=(u     ,p       )=>{
@@ -5095,7 +5149,7 @@ function native35(u){const z=!u.side&&innate35[u.i];return z&&u.lv>=30?[z[0],z[1
 function explain35(u){
  const z=native35(u);if(!z)return ''
  const [name,k,n,c]=z
- return '<div class="box"><b class="warm">◆ '+name+'</b> · '+({atk:'Công +'+n,def:'Thủ +'+n,crit:'Chí mạng +'+n+' điểm %',evade:'Né +'+n+' điểm %',hit:'Trúng +'+n+' điểm %',blast:'Chiến kỹ gây thêm '+n+' sát thương trước giảm trừ của trại',pulse:'Chiến kỹ tăng chỉ số hồi thêm '+n+' HP',heal:'Chiến kỹ hồi thêm '+n+' HP',spirit:'Chiến kỹ hỗ trợ cho thêm '+n+' sĩ khí (trừ bản thân)'})[k]+' khi '+c+'.</div>'
+ return '<div class="box"><b class="warm">◆ '+name+'</b> · '+({atk:'Công +'+n,def:'Thủ +'+n,crit:'Sát thương chí mạng +'+n+'%',evade:'Né +'+n+' điểm %',hit:'Trúng +'+n+' điểm %',blast:'Chiến kỹ gây thêm '+n+' sát thương trước giảm trừ của trại',pulse:'Chiến kỹ tăng chỉ số hồi thêm '+n+' HP',heal:'Chiến kỹ hồi thêm '+n+' HP',spirit:'Chiến kỹ hỗ trợ cho thêm '+n+' sĩ khí (trừ bản thân)'})[k]+' khi '+c+'.</div>'
 }
 function duel35(u,v,off){
  const z=native35(u)
@@ -5208,11 +5262,31 @@ function reason340(u,s){
  const cd=(u.fieldCD?.[s.j]||0)-B.turn
  return !u.promoted&&u.lv<15&&!s.j?'Cấp 15':s.j&&!u.promoted?'Cấp 20 · Chuyển chức':cd>0?'Hồi '+cd+' lượt':u.rage<s.cost?'Thiếu '+(s.cost-u.rage)+' sĩ khí':''
 }
+function skillTab383(u){
+ if(!u||u.side||locked)return ''
+ const ready=!u.done&&scroll340[u.i].some(s=>!reason340(u,s))
+ return btn('Kỹ năng','skills383()','short375'+(ready?' act':''))
+}
+function skills383(){
+ const u=selected
+ if(!B||!u||u.side||locked)return
+ const art=ART[u.i],z=native35(u)
+ const active=scroll340[u.i].map(s=>{
+  const why=u.done?'Đã hành động':reason340(u,s)
+  return helpBtn379(s,btn('<b>'+s.name+'</b><small>'+(why||s.cost+' sĩ khí · '+s.zone)+'</small>','closeBox();choose340('+s.j+')',why?'':'act',!!why))
+ }).join('')
+ const pass=u.skills.map(k=>SK.find(s=>s.id===k)).filter(Boolean).map(s=>'<p><b>'+s.name+'</b> · '+s.desc+'</p>').join('')
+ const odds=basic380(u)?[0,0,0]:!u.promoted?[100,0,0]:u.lv>=30?[10,30,60]:u.lv>=25?[20,35,45]:[40,60,0]
+ const crit=[art.skill,art.animations.burst.title,art.animations.master.title].map((name,j)=>'<p>'+['I','II','III'][j]+' · '+name+' — '+(odds[j]?odds[j]+'%':['Cấp 5','Cấp 20 và chuyển chức','Cấp 25 và chuyển chức'][j])+'</p>').join('')
+ box('Kỹ năng · '+u.name,'<div class="skills383"><div class="between"><b class="warm">Cấp '+u.lv+'</b><span>Sĩ khí '+u.rage+'/100</span></div>'+active+
+ '<details><summary>◆ Nội tại · '+z[0]+'</summary>'+explain35(u)+'<b class="warm">'+(u.lv>=10||u.promoted?'Bị động':'Bị động · Mở cấp 10')+'</b>'+pass+'</details>'+
+ '<details><summary>Chí mạng · '+critRate382(u)+'% khi trúng</summary><p>'+(basic380(u)?'Đánh thường ×1,5.':'Tự kích hoạt khi chí mạng. Tỷ lệ chọn từng chiêu')+'</p>'+crit+'<p>'+signatures[u.i]+'</p></details></div>')
+}
 function skillHelp379(j){
  const u=selected,s=scroll340[u?.i]?.[j]
  if(!s||!B)return
  const why=reason340(u,s)
- box(s.name,'<div class="stack"><b class="sky">'+u.name+' · Chiến kỹ '+(j+1)+'</b><p>'+s.effect+('advbsw'.includes(s.e)?' trong 2 lượt':'')+'</p><div class="box">'+s.zone+' · '+(s.range?'Tầm chọn '+s.range+' ô':'Tâm tại bản thân')+'</div><p>Tiêu hao '+s.cost+' sĩ khí · Hồi '+s.cd+' lượt</p><b class="warm">'+(why||'Sẵn sàng')+'</b>'+btn('Quay lại','closeBox()','gold')+'</div>')
+ box(s.name,'<div class="stack"><b class="sky">'+u.name+' · Chiến kỹ '+(j+1)+'</b><p>'+s.effect+('advbsw'.includes(s.e)?' trong 2 lượt':'')+'</p><div class="box">'+s.zone+' · '+(s.range?'Tầm chọn '+s.range+' ô':'Tâm tại bản thân')+'</div><p>Tiêu hao '+s.cost+' sĩ khí · Hồi '+s.cd+' lượt</p><b class="warm">'+(why||'Sẵn sàng')+'</b>'+btn('Quay lại','skills383()','gold')+'</div>')
 }
 function helpBtn379(s,button){
  return '<div class="pair379">'+button+'<button type="button" class="help379" aria-label="Chi tiết '+s.name+'" onclick="skillHelp379('+s.j+')">!</button></div>'
@@ -5515,6 +5589,7 @@ const lookup=Array.from({length:101},(_,k)=>{
 })
 const roll=(n       )=>rnd()*100<lookup[clamp(Math.round(n))]
 const speed=(u     )=>Math.max(0,u.spd-wp(u).weight+(active340(u,'v')?3:0))
+const critRate382=u=>clamp(u.skl)
 const killBonus=(w       )=>clamp(w.kills-50,0,50)
 const shield=(u     )=>Math.max(0,...u.shields)
 const shieldLoss=(i       )=>[15,33].includes(i)?99:i===44?2:[51,55].includes(i)?1:0
@@ -5539,12 +5614,13 @@ function forecast(a     ,d     ,dragon=false,guard=false,counter=!!B&&!!B.phase!
  if(od?.[1]==='def')def+=od[2]
  const baseHit=clamp(w.hit+(oa?.[1]==='hit'?oa[2]:0)+edge*10+3*a.skl+s+(has(a,'eagle')?12:0),0,200)
  const avoid=clamp((od?.[1]==='evade'?od[2]:0)+Math.max(0,speed(d)*2)+d.lck+avo(t)+v+(has(d,'wind')?12:0),0,200)
- const hit=clamp(baseHit-avoid),crit=clamp(w.crit+(oa?.[1]==='crit'?oa[2]:0)+a.skl+s+(has(a,'edge')?8:0)+killBonus(w)-d.lck-v)
+ const hit=clamp(baseHit-avoid),crit=critRate382(a)
+ const bonus382=(oa?.[1]==='crit'?oa[2]:0)+(basic380(a)?0:w.crit+killBonus(w)+(has(a,'edge')?8:0))
  const locked=d.i===dragonIndex&&B.seals.length<4
  const critDef=def-(magic?0:shield(d)-after)-(d.guard&&a.i===55?4:0)
  const pinch=pincer50(a,d),ward=supplyArmor(d)
  const dmg=f=>locked?0:Math.ceil(clamp(atk*f-(f===2?critDef:def)+(pinch?5:0),0,99)*(100-ward)/100)
- return {innate:locked?null:oa?a.i:od?d.i:null,atk,def,edge,hit,crit,pinch,ward,damage:dmg(1),critical:basic380(a)?Math.min(99,Math.round(dmg(1)*1.5)):dmg(2),count:(w.brave?2:1)*(speed(a)-speed(d)>=5?2:1),factor,locked}
+ return {innate:locked?null:oa?a.i:od?d.i:null,atk,def,edge,hit,crit,pinch,ward,damage:dmg(1),critical:Math.min(99,Math.round((basic380(a)?dmg(1)*1.5:dmg(2))*(1+bonus382/100))),count:(w.brave?2:1)*(speed(a)-speed(d)>=5?2:1),factor,locked}
 }
 
 
@@ -5614,18 +5690,17 @@ function back35(f,hit,crit){
  if(!z)return null
  return (z[1]==='evade'?!hit:z[1]==='crit'?crit:hit)?f.innate:null
 }
-function attack(a     ,d     ,force=false,extra=false,counter=false){
+function attack(a     ,d     ,extra=false,counter=false){
  const w=wp(a),magic=w.type==='m',start=d.life,alife=a.life
- const hit=roll(forecast(a,d).hit),crit=hit&&(force||roll(forecast(a,d).crit))
+ const hit=roll(forecast(a,d).hit),crit=hit&&rnd()*100<critRate382(a)
  const dragon=hit&&has(a,'dragon')&&rnd()*200<a.skl
  const guard=hit&&!magic&&has(d,'guard')&&rnd()*100<d.skl
  const f=forecast(a,d,dragon,guard,counter)
  const tier=crit?tier380(a,a.promoted?rnd()*100:0):0
- const innate=force&&innate35[f.innate]?.[1]==='crit'?null:back35(f,hit,crit)
+ const innate=back35(f,hit,crit)
  let text=crit?'Chí mạng':!hit?'Né':guard?'Đại thuẫn':dragon?'Ứng Long':''
  if(hit&&!f.locked&&f.pinch)text+=' · Gọng kìm'
- if(force)a.rage=f.locked?a.rage:hit?0:70
- else a.rage=clamp(a.rage+(extra?6:has(a,'charge')?55:35))
+ a.rage=clamp(a.rage+(extra?6:has(a,'charge')?55:35))
  w.uses--
  const back=hit&&!f.locked&&w.blessing==='red'&&rnd()<.15
  let damage=hit?(crit?f.critical:f.damage):0
@@ -5678,7 +5753,7 @@ function attack(a     ,d     ,force=false,extra=false,counter=false){
  if(w.uses<=0){say('Hỏng '+w.name);fallbackWeapon(a)}
  return {tier,innate:back?null:innate,a,d,start,alife,action,weapon:w.name,damage,hit,crit,text,back,xp,broken:!w.uses}
 }
-function exchange(a     ,d     ,force=false){
+function exchange(a     ,d     ){
  let seq=[],xpa=0,xpd=0
  let follow=speed(a)-speed(d)>=5?a:speed(d)-speed(a)>=5?d:null
  let broken=[]
@@ -5688,7 +5763,7 @@ function exchange(a     ,d     ,force=false){
   const times=wp(who).brave?2:1
   for(let j=0;j<times;j++){
    if([a,d].some(q=>B?.scripted&&q.i===dragonIndex&&B.seals.length===4&&q.life===1||q.charmed&&q.life*10<q.hp*3||q.withdraw37&&q.life===1)||!a.life||!d.life||!reach(who,who.pos,target.pos))break
-   let s=attack(who,target,force&&who===a&&!seq.length&&a.rage===100,seq.some(s=>s.a.i===who.i&&s.a.side===who.side),who===d)
+   let s=attack(who,target,seq.some(s=>s.a.i===who.i&&s.a.side===who.side),who===d)
    if(who===a)xpa+=s.xp;else xpd+=s.xp
    seq.push({...s,a:copy(s.a),d:copy(s.d)})
    if(s.broken){broken.push(who);break}
@@ -5721,7 +5796,7 @@ function lethalAt(u     ,p       ,foes       ){
   for(const z of foes){
    if(!reach(z,z.pos,p))continue
    const f=forecast(z,u),hits=Math.min(wp(z).uses,f.count)
-   if(hits>0&&f.hit>0)total+=f.damage*hits+(z.rage>=100?f.critical-f.damage:0)
+   if(hits>0&&f.hit>0)total+=f.damage*hits+(f.critical-f.damage)*hits*f.crit/100
    if(total>=u.life)return true
   }
   return false
@@ -5767,11 +5842,11 @@ function decision(u     ){
    for(const p of positions(u,z,paths)){
     u.pos=p;const f=forecast(u,z),back=forecast(z,u),can=reach(z,z.pos,p);u.pos=origin
     const count=Math.min(wp(u).uses,f.count),first=Math.min(count,wp(u).brave?2:1)
-    const prob=lookup[f.hit]/100,opening=u.rage>=100?f.critical:f.damage
-    const dmg=opening+f.damage*(count-1),early=opening+f.damage*(first-1)
+    const prob=lookup[f.hit]/100,opening=f.damage+(f.critical-f.damage)*f.crit/100
+    const dmg=opening*count,early=f.damage*first
     const fatal=early>=z.life&&!z.amulet&&!(wp(z).immortal&&wp(z).uses>0&&!z.revived)
     const risk=can?lookup[back.hit]/100*(fatal?1-prob**first:1):0
-    const counter=(back.damage+(back.critical-back.damage)*lookup[back.crit]/100)*Math.min(wp(z).uses,back.count)
+    const counter=(back.damage+(back.critical-back.damage)*back.crit/100)*Math.min(wp(z).uses,back.count)
     const seal=f.locked&&u.leader&&!B.seals.includes(u.team)&&wp(u).id==='wp_sacred_'+u.team
     if(f.locked&&!seal){choices.push({p,target:z,merit:-999});continue}
     const lethal=counter>=u.life&&!u.amulet&&!(wp(u).immortal&&wp(u).uses>first&&!u.revived)
@@ -6415,11 +6490,11 @@ function checkImport(snap){
  if(!checkArmy(snap.G))throw Error('Đội hình không hợp lệ')
  const b=snap.B
  if(!b)return
- if(b.scripted&&(!Array.isArray(b.queues)||!Array.isArray(b.fog)||!Array.isArray(b.wards)||!Array.isArray(b.initial)||!b.queues.every(u=>validUnit(u)&&u.side===1&&Number.isInteger(u.arrival)&&u.arrival>b.turn&&Number.isInteger(u.pos)&&u.pos>=0&&u.pos<2500)||Maps[b.map.k]?.id!==b.map.id))throw Error('Thiếu dữ liệu kịch bản')
- const idx=Maps.findIndex(m=>m.id===b.map.id),size=b.wide?2500:maps30.has(idx)&&!(snap.edition==null&&b.tiles?.length===88)?140:88
+ if(b.scripted&&(!Array.isArray(b.queues)||!Array.isArray(b.fog)||!Array.isArray(b.wards)||!Array.isArray(b.initial)||!b.queues.every(u=>validUnit(u)&&u.side===1&&Number.isInteger(u.arrival)&&u.arrival>b.turn&&Number.isInteger(u.pos)&&u.pos>=0&&u.pos<b.tiles?.length)||Maps[b.map.k]?.id!==b.map.id))throw Error('Thiếu dữ liệu kịch bản')
+ const idx=Maps.findIndex(m=>m.id===b.map.id),size=b.wide?(b.scripted&&sides384.includes(Math.sqrt(b.tiles?.length))?b.tiles.length:2500):maps30.has(idx)&&!(snap.edition==null&&b.tiles?.length===88)?140:88
  if(idx<0||!checkArmy(snap.base)||!Array.isArray(b.tiles)||b.tiles.length!==size||!b.tiles.every(t=>Number.isInteger(t)&&Terrain[t]!=null)||![0,1].includes(b.phase)||!Number.isInteger(b.turn)||b.turn<1||!Array.isArray(b.log)||!Array.isArray(b.units)||!b.units.some(u=>!u.side&&u.life>0&&u.leader)||!Array.isArray(b.seals)||!Array.isArray(b.shrines))throw Error('Bản đồ không hợp lệ')
  if(b.wide){
-  const cell=p=>Number.isInteger(p)&&p>=0&&p<2500
+  const cell=p=>Number.isInteger(p)&&p>=0&&p<size
   if(!cell(b.gate)||!Array.isArray(b.starts)||!b.starts.every(cell)||!Array.isArray(b.camps)||b.camps.length!==(b.scripted?0:2)||!b.camps.every(v=>cell(v.p)&&Number.isInteger(v.turn))||!b.shrines.every(cell)||b.map.goal==='hold'&&!cell(b.keep))throw Error('Sai dữ liệu chiến trường')
  }
  const used=new Set()
@@ -6520,17 +6595,17 @@ function options(){
  <div class="between"><b>Hiện FPS khi giao đấu</b>${btn(showFps?"Bật":"Tắt","toggleMeter()")}</div>
  <div class="between"><b>Nhạc nền</b>${btn(musicOn?"Bật":"Tắt","switchMusic()")}</div>
  <div class="between"><b>Hoạt cảnh</b>${btn(cin(),'cycleScenes();options()')}</div>
- <div class="box">Chí mạng tự chọn theo cấp và chuyển chức. Xem Luật để biết tỷ lệ.</div>
+ <div class="box">Chí mạng xảy ra ngẫu nhiên khi đánh trúng. Xem Luật để biết tỷ lệ.</div>
  <div class="between"><b>Tốc độ ra đòn</b>${attackControls()}</div>
  <div class="between"><b>Tốc độ hành quân</b>${btn(String(rate).replace('.',',')+'×','pace();options()')}</div>
  ${screen==='fight'?btn('Làm lại trận','confirmRetreat(true)')+btn('Rút về doanh trại','confirmRetreat(false)'):''}
  ${btn('Bản lưu cũ','exportOld()','mini')}
- ${stored?btn('Xuất tệp lưu','exportSave()'):''}${hasBackup()?btn('Tải bản lưu trước V3.8.0','exportSave(true)'):''}${btn('Nhập tệp lưu','openSave()')}
+ ${stored?btn('Xuất tệp lưu','exportSave()'):''}${hasBackup()?btn('Tải bản lưu trước V3.8.4','exportSave(true)'):''}${btn('Nhập tệp lưu','openSave()')}
  ${screen!=='home'?btn('Về màn hình chính','home()'):''}
  <p class="muted">Trò chơi tự lưu sau mỗi lệnh. Hãy xuất tệp để chuyển sang máy hoặc trình duyệt khác.</p></div>`)
 }
 function exportSave(old=false){
- const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([old?localStorage.getItem(backupKey):JSON.stringify(loadData())],{type:'application/json'}));a.download=old?'Tu-An-Truoc-V3.8.0.json':'Tu-An-Luu.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3500)
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([old?localStorage.getItem(backupKey):JSON.stringify(loadData())],{type:'application/json'}));a.download=old?'Tu-An-Truoc-V3.8.4.json':'Tu-An-Luu.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3500)
 }
 function openSave(){if(!locked)$('importer').click()}
 function confirmRetreat(retry){box('Rời chiến trường?',`<p>Đội hình, vật phẩm và chỉ số sẽ trở về lúc trước khi xuất quân.</p><div class="actions gap">${btn('Xác nhận','retreat('+retry+')','gold')}${btn('Ở lại','closeBox()')}</div>`)}
@@ -6606,7 +6681,7 @@ function camp(r){
  const stage=()=>`<div class="panel"><div class="banner pad" style="min-height:145px">${portrait(f.hero)}<div class="stack"><div class="label">${f.name} · Hồi ${n+1} / 12</div><h2>${m.title}</h2></div></div>
  <div class="stack pad">
  <div class="stageDots">${Array.from({length:12},(_,i)=>'<b class="'+(n===i?'now':n>i?'past':'')+'">'+(n>i?'✓':i+1)+'</b>').join('')}</div>
- <p><b class="warm">50 × 50 · </b>${m.plot}${needsOrder(m)?'<br><b class="warm">Cần chiếm trại A hoặc B để lấy hổ phù.</b>':''}</p>
+ <p><b class="warm">${side384(m,lineup37(m,party).length)} × ${side384(m,lineup37(m,party).length)} · </b>${m.plot}${needsOrder(m)?'<br><b class="warm">Cần chiếm trại A hoặc B để lấy hổ phù.</b>':''}</p>
  ${fork?'<div class="statline">'+btn('7A · Đường núi','forkWay(false)',!G.flags.route_b?'act':'')+btn('7B · Đường sông','forkWay(true)',G.flags.route_b?'act':'')+'</div>':''}
  <div class="box"><b class="warm">${stories37[m.k]?.obj||goals[m.goal]} · ${m.limit} lượt</b><p class="muted">${namesArea[m.area]}${dark(m)?' · Kỵ binh xuống ngựa':''}</p></div>
  ${btn(icon('sword')+' Xuất trận','launch('+Maps.indexOf(m)+')','gold big')}
@@ -6684,7 +6759,7 @@ function armyList(tab=G.route){
 }
 const wk=w=>(w.star?'☆ ':'')+w.name+(w.blessing==='blue'?' · Sao xanh':w.blessing==='red'?' · Sao đỏ':'')
 function stats(u){
- return '<div class="stats">'+statKeys.map((k,j)=>'<div>'+statVN[j]+' <b>'+u[k]+'</b></div>').join('')+'</div>'
+ return '<div class="stats">'+statKeys.map((k,j)=>'<div>'+statVN[j]+' <b>'+u[k]+'</b>'+(k==='skl'?'<br><small class="warm">Crit '+critRate382(u)+'%</small>':'')+'</div>').join('')+'</div>'
 }
 function itemOK(u,k){
  return {seal:u.lv>=20&&!u.promoted,proof:u.cap<40,wood:u.shields.length<=2,steel:!u.shields.length,amulet:!u.amulet,clean:wp(u).blessing==='red'&&G.gold>=180,hammer:!wp(u).star&&wp(u).uses<wp(u).cap,staff:wp(u).uses<wp(u).cap}[k]
@@ -6706,7 +6781,7 @@ function swapTrait(i,k,j=-1){
 }
 function inspect(i){
  const u=B?B.units[i]:G.army[i],c=job(u),w=wp(u),m=!u.side&&ART[u.i].animations.master
- const gear=u.gear.map((v,n)=>btn(`<div class="grow">${wk(v)} · ${v.uses}/${v.cap}<br><small>${v.type==='m'?'Phép':'Vật lý'} ${v.might} · Nặng ${v.weight} · Trúng ${v.hit} · Chí mạng ${v.crit+killBonus(v)}% · Tầm ${v.min}–${v.max} · ${v.kills} mạng${v.brave?' · Liên kích':''}${v.immortal?' · Hồi sinh 1 lần/trận':''}${v.effective.length?' · Khắc '+({horse:'kỵ binh',armor:'giáp',air:'phi kỵ',beast:'thú',dragon:'rồng'})[v.effective[0]]:''}</small></div>`,'equip('+i+','+n+')','poi '+(n===u.eq?'act':''),!!(B&&(u.side||u.done||locked||u.grounded&&!footWeapon(v)||!v.uses||other||u!==selected||B.map.kind==='end'&&u.leader))||v.level>u.wlv)).join('')
+ const gear=u.gear.map((v,n)=>btn(`<div class="grow">${wk(v)} · ${v.uses}/${v.cap}<br><small>${v.type==='m'?'Phép':'Vật lý'} ${v.might} · Nặng ${v.weight} · Trúng ${v.hit} · Sát thương Crit từ cấp 5 +${v.crit+killBonus(v)}% · Tầm ${v.min}–${v.max} · ${v.kills} mạng${v.brave?' · Liên kích':''}${v.immortal?' · Hồi sinh 1 lần/trận':''}${v.effective.length?' · Khắc '+({horse:'kỵ binh',armor:'giáp',air:'phi kỵ',beast:'thú',dragon:'rồng'})[v.effective[0]]:''}</small></div>`,'equip('+i+','+n+')','poi '+(n===u.eq?'act':''),!!(B&&(u.side||u.done||locked||u.grounded&&!footWeapon(v)||!v.uses||other||u!==selected||B.map.kind==='end'&&u.leader))||v.level>u.wlv)).join('')
  const bag=B||u.dead?'':IT.filter(t=>!['herb','key','revive'].includes(t.id.slice(3))).map(t=>{const k=t.id.slice(3);return btn((k==='seal'&&m?'Chuyển chức · '+m.rank:t.name)+(k==='clean'?' · 180 vàng':' ×'+G.bag[k]),"useItem("+i+",'"+k+"')",'mini',!itemOK(u,k)||(!G.bag[k]&&k!=='clean'),t.desc)}).join('')
  box(u.name+' · Cấp '+u.lv+' / '+u.cap,`<div class="cols"><div class="stack"><div class="banner pad ${u.i>=heroCount?'mob':''}">${portrait(u.i)}<h3>${u.grounded?'Bộ binh':u.promoted?masterOf(u)?.rank||c.promoted:c.name} · ${u.exp} EXP</h3></div>${stats(u)}
  ${u.side?lore36(u):explain35(u)}
@@ -6752,20 +6827,20 @@ function guide(){
  box('Binh thư',`<section class="manual">
  <h3>Thăng tiến</h3><p>Cấp 1 có nội tại riêng và chí mạng ×1,5 sát thương thường. Cấp 5 mở Crit I, cấp 10 mở nhóm nội tại, cấp 15 mở chiến kỹ đầu. Cấp 20 dùng một Ấn trong Quân phổ để chọn hướng chuyển chức và mở Crit II cùng chiến kỹ thứ hai. Cấp 25 sau chuyển chức mở Crit III. Cấp 30 tăng 50% hiệu lực nội tại riêng, làm tròn lên.</p>
  <h3>Khi chí mạng</h3><p>Trước chuyển chức, từ cấp 5 luôn dùng Crit I. Sau chuyển chức, tỷ lệ I / II / III là 40 / 60 / 0. Từ cấp 25 là 20 / 35 / 45. Từ cấp 30 là 10 / 30 / 60.</p>
- <h3>Chí mạng và phản kích</h3><p>Tướng có đủ 100 sĩ khí được chọn tuyệt kỹ nếu đánh trúng. Chủ soái khởi đầu đầy sĩ khí. Hiệu ứng lan của tuyệt kỹ sẽ chừa cho địch ít nhất 1 máu. Từ cấp 5, chiêu chí mạng nhân đôi tổng công trước khi trừ thủ. Đối phương chỉ phản kích trong tầm vũ khí. Tốc đánh bằng Tốc trừ trọng lượng. Tướng nhanh hơn ít nhất 5 điểm sẽ đánh thêm. Kiếm và đao khắc phủ, bổng và xích. Nhóm phủ khắc thương, kích và mâu. Nhóm thương khắc kiếm và đao. Lợi thế cộng 2 công và 10 điểm trúng, bên yếu bị trừ tương ứng. Cung và phép đứng ngoài. Tuyệt kỹ trượt giữ lại 70 sĩ khí. Quân địch cũng dùng tuyệt kỹ khi đủ 100. Sát thương tối đa 99. Con số trong ngoặc của dự báo là xác suất sau quy đổi.</p>
+ <h3>Chí mạng và phản kích</h3><p>Mỗi điểm Kỹ (SKL) cho 1% chí mạng khi đánh trúng, tối đa 100%. Vũ khí và Sát ý tăng sát thương chí mạng từ cấp 5. Mỗi đòn đánh trúng của cả hai phe, kể cả phản kích, tự xét chí mạng theo tỷ lệ dự báo. Sĩ khí dùng cho chiến kỹ bản đồ. Đầy sĩ khí không đảm bảo chí mạng. Chủ soái khởi đầu đầy sĩ khí. Hiệu ứng lan của tuyệt kỹ sẽ chừa cho địch ít nhất 1 máu. Từ cấp 5, chiêu chí mạng nhân đôi tổng công trước khi trừ thủ. Đối phương chỉ phản kích trong tầm vũ khí. Tốc đánh bằng Tốc trừ trọng lượng. Tướng nhanh hơn ít nhất 5 điểm sẽ đánh thêm. Kiếm và đao khắc phủ, bổng và xích. Nhóm phủ khắc thương, kích và mâu. Nhóm thương khắc kiếm và đao. Lợi thế cộng 2 công và 10 điểm trúng, bên yếu bị trừ tương ứng. Cung và phép đứng ngoài.  Sát thương tối đa 99. Con số trong ngoặc của dự báo là xác suất sau quy đổi.</p>
  <h3>Đối phó quân địch</h3><p>Chạm ⚠ Ô đỏ để lần lượt xem các đòn đang chuẩn bị. Địch chốt vùng khi niệm chiêu, đánh vào cuối lượt ta kế tiếp rồi mất hành động. Rời vùng đỏ hoặc hạ kẻ niệm để tránh đòn. Giữ thế giảm 4 sát thương, tăng thủ từ chiến kỹ giảm thêm 3, tối thiểu nhận 1. Huyết Vũ của Hắc Long có quy tắc riêng.</p>
  <p>Chủ tướng địch đổi thế tại 70%, 40% và 15% HP, mỗi giai đoạn cộng thêm 1 công. Lần đầu xuống 70% HP, chủ tướng gọi quân trong 6 ô nhập trận và cho họ 20 sĩ khí. Từ 40% vùng đánh rộng hơn và hồi chiêu nhanh hơn. Tử chiến gây 34% HP tối đa, thêm 3 điểm phần trăm ở Sinh tử. Hàn triều làm chậm, Xà Độc gây độc. Hắc Long chỉ chuyển thế sau khi phá đủ 4 ấn.</p>
  <p>Phù Sư cứu thương trong 3 ô. Thiết vệ và Đại Thuẫn che chắn quân kề bên. Cung nỏ nhắm cụm đông, kỵ binh săn quân hỗ trợ. Chọn địch để xem vai trò và chiêu.</p>
  <h3>Nội tại độc quyền</h3><p>56 danh tướng có 56 nội tại riêng từ cấp 1. Mở Hồ sơ để xem điều kiện. Không tốn sĩ khí, không chiếm ô bị động. Công, thủ, né, trúng và chí mạng áp dụng trong giao đấu bằng vũ khí, kể cả phản kích. Các hiệu ứng ghi chiến kỹ chỉ áp dụng khi dùng chiêu trên bản đồ. Dự báo đã tính nội tại. Dấu ◆ trong nhật ký báo hiệu ứng khi ra đòn.</p>
  <h3>Chiến kỹ trên bản đồ</h3><p>Mỗi tướng có hai chiêu. Chiêu đầu dùng từ cấp 15, chiêu thứ hai mở khi chuyển chức. Chọn tướng, có thể đi trước, rồi bấm ✦. Chạm ô sáng để đặt tâm hoặc chọn hướng. Vùng đỏ đánh địch, vùng xanh lá hỗ trợ đồng đội. Xem dự báo rồi bấm Thi triển.</p><p>Dùng chiêu kết thúc hành động, không hao vũ khí và không bị phản kích. Tốn 30 hoặc 60 sĩ khí, hồi sau 3 hoặc 5 lượt. Hiệu ứng cùng loại chỉ làm mới thời hạn. Chỉ lần dùng đầu của mỗi tướng trong trận nhận 20 EXP. Không thể dùng chiến kỹ để phá ấn Hắc Long.</p>
- <h3>Chiến trường 50 × 50</h3><p>Kéo bản đồ để quan sát. Mở Sa bàn để xem toàn cảnh. Chạm bản đồ nhỏ để nhảy tới một vùng, dùng + và − để đổi tầm nhìn. Chạm chân dung để về tướng. Nút Mục tiêu lần lượt chỉ từng điểm cần chiếm hoặc quân địch còn sống.</p>
+ <h3>Chiến trường 24 × 24 đến 50 × 50</h3><p>Kéo bản đồ để quan sát. Mở Sa bàn để xem toàn cảnh. Chạm bản đồ nhỏ để nhảy tới một vùng, dùng + và − để đổi tầm nhìn. Chạm chân dung để về tướng. Nút Mục tiêu lần lượt chỉ từng điểm cần chiếm hoặc quân địch còn sống.</p>
  <p>Xuất phát trên đường, cầu hoặc nền đá khi địch cách hơn 7 ô được thêm 2 bước nếu không bị đóng băng. Trong màn cố thủ, địch dừng trên thành nhà là thua. Quân địch có thể thức tỉnh sớm nếu ta áp sát một thành viên trong toán.</p>
  <p>Trong ba màn luyện quân cũ, dừng ở trại A hoặc B trước lượt ghi trên cờ để chặn viện binh. Lần chiếm đầu hồi 8 HP và 20 sĩ khí cho quân ta trong 4 ô, kể cả khi viện binh đã ra. Trại ở cánh xa có thể phải tiếp cận bằng đường vòng.</p>
  <p>Mỗi trại địch giữ giảm 20% sát thương cho chủ tướng địch, tối đa 40%. Hai bên đều được thêm 5 sát thương trước giảm trừ của trại nếu đánh cận chiến với đồng đội đứng ở ô đối diện qua mục tiêu. Núi và tường chắn đường bắn, rừng và nước không chắn.</p>
- <h3>Hành quân</h3><p>Hai tướng có liên kết cách nhau tối đa 3 ô được cộng 5 điểm trúng, né, chí mạng và kháng chí mạng cho mỗi liên kết. Cho hai đồng đội chưa thân đứng kề và Đàm thoại để mở liên kết. Chọn Hồ sơ để đổi vũ khí trước khi tấn công.</p>
+ <h3>Hành quân</h3><p>Hai tướng có liên kết cách nhau tối đa 3 ô được cộng 5 điểm trúng và né cho mỗi liên kết. Cho hai đồng đội chưa thân đứng kề và Đàm thoại để mở liên kết. Chọn Hồ sơ để đổi vũ khí trước khi tấn công.</p>
  <h3>Địa hình</h3><p>Rừng tăng 20 né và 1 thủ. Làng và thành hồi 6 máu khi sang lượt. Dừng tại rương để dùng chìa hoặc Mở khóa. Đài xanh truyền kỹ năng. Tế đàn tím bị phá khi tướng dừng trên đó. Kỵ binh vào nhà dùng kiếm dự phòng hoặc chiến lợi phẩm cận chiến nhẹ và đi 4 ô. Rương và đài chỉ dùng một lần mỗi màn. Tối đa 6 kỹ năng hoạt động, đổi kỹ năng dự bị trong Quân phổ. Cam Ninh chỉ hồi sinh bằng Câu Liêm Xích một lần mỗi trận. Mỗi tướng trữ tối đa 4 lần đỡ.</p>
  <h3>Chiến dịch</h3><p>Hội quân khi một phe vượt hồi 3, 6, 9 hoặc 12. Có thể đánh sớm sau một tuyến. Để mở đủ lựa chọn, hoàn thành bốn tuyến và hoán đổi tướng ít nhất hai lần. Tại Cửu U, mỗi đạo phải dừng trên ấn của mình để mở cầu. Khi hết bốn ấn, lần lượt dùng bốn chủ soái cầm đúng thánh kiếm đánh trúng Hắc Long. Hạ rồng trong 14 lượt.</p>
- <h3>Quân nhu</h3><p>Sau trận, vũ khí dự phòng được bổ sung. Vào Quân phổ để chuyển chức từ cấp 20, sửa vũ khí hoặc trang bị khiên. Thần binh ☆ chỉ sửa được bằng Trượng Thần Công. Từ mạng thứ 51, mỗi mạng cộng 1% chí mạng, tối đa 50%. Đạt 100 mạng có thể nhận sao đỏ gây phản phệ. Dùng Lễ giải nguyền trong Quân phổ để gỡ. Quân ngã trong chế độ Sinh tử cần Hoàn Hồn Phù tại đỉnh tháp của Ngô.</p>
+ <h3>Quân nhu</h3><p>Sau trận, vũ khí dự phòng được bổ sung. Vào Quân phổ để chuyển chức từ cấp 20, sửa vũ khí hoặc trang bị khiên. Thần binh ☆ chỉ sửa được bằng Trượng Thần Công. Từ mạng thứ 51, mỗi mạng cộng 1% sát thương chí mạng từ cấp 5, tối đa 50%. Đạt 100 mạng có thể nhận sao đỏ gây phản phệ. Dùng Lễ giải nguyền trong Quân phổ để gỡ. Quân ngã trong chế độ Sinh tử cần Hoàn Hồn Phù tại đỉnh tháp của Ngô.</p>
  <h3>Điều khiển</h3><p>Chạm hoặc bấm chuột. Dùng phím mũi tên để di con trỏ, Enter để chọn, Esc để hủy, Space để bỏ qua hoạt cảnh. Trong Menu có tùy chọn tốc độ, hoạt cảnh và tệp lưu.</p></section>`,true)
 }
 
@@ -6855,7 +6930,7 @@ const cam={left:0,top:0,w:11,h:8,level:1,goal:0}
 let minimapLayer=null,miniKey='',viewTicket=0
 function brief50(){
  const guide={sea:'Các cầu ván nối từng chiến thuyền. Cung thủ có thể bắn qua khoảng nước.',river:'Có ba tuyến vượt sông. Dùng rừng hoặc thành để giữ đầu cầu.',hill:'Đường núi ép đội hình vào cửa hẹp. Dò tầm bắn trước khi qua.',wood:'Rừng tăng né. Hãy dùng toán nhỏ đánh vòng sườn.',hall:'Tường chia hành lang. Kỵ binh xuống ngựa, hãy ưu tiên bộ binh.',cave:'Các ngách đá có nhiều góc khuất. Cẩn thận toán phục kích.',field:'Đường giữa ngắn. Hai cánh có trại tiếp tế và quân canh.',void:'Bốn đạo xuất phát riêng. Phối hợp thời điểm đánh vỡ ấn cuối.'}
- return '<div class="box opsBrief"><b class="warm">50 × 50 · '+team(1).length+' địch · '+B.map.limit+' lượt</b>'+(B.orderGate?'<p class="warm">Cửa ải khóa. Chiếm một trong hai trại để lấy hổ phù rồi tiến đến mục tiêu.</p>':'')+'<p>'+guide[B.map.area]+'</p><p>Chiếm trại A trước lượt '+B.camps[0].turn+' hoặc B trước lượt '+B.camps[1].turn+' để chặn viện binh. Mỗi trại địch giữ giảm 20% sát thương cho chủ tướng của chúng. Chiếm trại hồi 8 HP và 20 sĩ khí trong 4 ô.</p><p>Kẹp địch giữa hai đồng đội ở hai ô đối diện để đánh cận chiến thêm 5 sát thương. Địch cũng làm được điều này.</p><small>Kéo bản đồ hoặc chạm sa bàn. Đường, cầu và nền đá cho thêm 2 bước khi cách địch trên 7 ô và không bị đóng băng.</small></div>'
+ return '<div class="box opsBrief"><b class="warm">'+W+' × '+H+' · '+team(1).length+' địch · '+B.map.limit+' lượt</b>'+(B.orderGate?'<p class="warm">Cửa ải khóa. Chiếm một trong hai trại để lấy hổ phù rồi tiến đến mục tiêu.</p>':'')+'<p>'+guide[B.map.area]+'</p><p>Chiếm trại A trước lượt '+B.camps[0].turn+' hoặc B trước lượt '+B.camps[1].turn+' để chặn viện binh. Mỗi trại địch giữ giảm 20% sát thương cho chủ tướng của chúng. Chiếm trại hồi 8 HP và 20 sĩ khí trong 4 ô.</p><p>Kẹp địch giữa hai đồng đội ở hai ô đối diện để đánh cận chiến thêm 5 sát thương. Địch cũng làm được điều này.</p><small>Kéo bản đồ hoặc chạm sa bàn. Đường, cầu và nền đá cho thêm 2 bước khi cách địch trên 7 ô và không bị đóng băng.</small></div>'
 }
 function setupView(){
  cam.goal=0;cam.left=cam.top=0
@@ -6865,7 +6940,7 @@ function setupView(){
 }
 function viewSize(){
  if(!B.wide){cam.w=W;cam.h=H;return}
- cam.w=[9,13,17,23,31][cam.level]
+ cam.w=Math.min(W,[9,13,17,23,31][cam.level])
  const small=typeof matchMedia==='function'&&matchMedia('(max-width:540px)').matches
  cam.h=small?cam.w:Math.max(7,Math.round(cam.w*.68))
 }
@@ -6919,18 +6994,18 @@ function plan50(){
  if(!c?.getContext)return
  renderPlan50(c)
  c.onclick=e=>{
-  const r=c.getBoundingClientRect(),p=xy(clamp(Math.floor(50*(e.clientX-r.left)/r.width),0,49),clamp(Math.floor(50*(e.clientY-r.top)/r.height),0,49))
+  const r=c.getBoundingClientRect(),p=xy(clamp(Math.floor(W*(e.clientX-r.left)/r.width),0,W-1),clamp(Math.floor(H*(e.clientY-r.top)/r.height),0,H-1))
   closeBox();show50(p);$('board')?.scrollIntoView?.({block:'nearest'})
  }
 }
 function renderPlan50(c){
- const g=c.getContext('2d')
+ const g=c.getContext('2d');g.save();g.scale(50/W,50/H)
  g.imageSmoothingEnabled=true
  for(let p=0;p<N;p++){
   let t=B.tiles[p],a=x(p)*16,b=y(p)*16
   g.drawImage(images.tiles,t%4*128+2,Math.floor(t/4)*128+2,124,124,a,b,16,16)
  }
- g.fillStyle='#08122345';g.fillRect(0,0,800,800)
+ g.fillStyle='#08122345';g.fillRect(0,0,W*16,H*16)
  for(let i=0;i<=800;i+=80){
   g.fillStyle='#f7e8cd36';g.fillRect(i,0,1,800);g.fillRect(0,i,800,1)
  }
@@ -6971,7 +7046,7 @@ function renderPlan50(c){
    badge(label,tint,i?'B':'A')
   }else badge(c.p,tint,i?'B':'A')
  })
- g.strokeStyle='#ffffffde';g.lineWidth=2;g.strokeRect(cam.left*16+1,cam.top*16+1,cam.w*16-2,cam.h*16-2)
+ g.strokeStyle='#ffffffde';g.lineWidth=2;g.strokeRect(cam.left*16+1,cam.top*16+1,cam.w*16-2,cam.h*16-2);g.restore()
 }
 
 function navigator50(){
@@ -6980,16 +7055,16 @@ function navigator50(){
 function mini50(){
  const c=$('radar50')
  if(!B.wide||!c?.getContext)return
- const key=B.map.id+'/'+B.tiles.indexOf(10)+'/'+B.tiles.indexOf(11)+'/'+B.shrines.length
+ const key=W+'/'+B.map.id+'/'+B.tiles.indexOf(10)+'/'+B.tiles.indexOf(11)+'/'+B.shrines.length
  if(!minimapLayer||key!==miniKey){
   miniKey=key
   const a=minimapLayer??=document.createElement('canvas')
-  a.width=a.height=200
+  a.width=a.height=W*4
   const k=a.getContext('2d')
   const palette=['#646946','#757447','#c3a665','#235788','#284a3c','#2c2f37','#b6a58f','#faf3c1','#c7945a','#c7945a','#84ffa7','#f4b448','#79706b','#303039','#cf924b','#c582c0']
   for(let p=0;p<N;p++){k.fillStyle=palette[B.tiles[p]];k.fillRect(x(p)*4,y(p)*4,4,4)}
  }
- const g=c.getContext('2d');g.drawImage(minimapLayer,0,0)
+ const g=c.getContext('2d');g.save();g.scale(50/W,50/H);g.drawImage(minimapLayer,0,0)
  function dot(p,col,r=3){
   let a=x(p)*4+2,b=y(p)*4+2
   g.fillStyle='#0c1018';g.fillRect(a-r-1,b-r-1,2*r+2,2*r+2)
@@ -7005,7 +7080,7 @@ function mini50(){
    const button=$('fort'+i)
    if(button.textContent!==text)button.textContent=text
  })
- g.lineWidth=2;g.strokeStyle='#fff';g.strokeRect(cam.left*4+1,cam.top*4+1,cam.w*4-2,cam.h*4-2)
+ g.lineWidth=2;g.strokeStyle='#fff';g.strokeRect(cam.left*4+1,cam.top*4+1,cam.w*4-2,cam.h*4-2);g.restore()
  const label=(cam.left+1+Math.floor(cam.w/2))+', '+(cam.top+1+Math.floor(cam.h/2))
  if($('coords50').textContent!==label)$('coords50').textContent=label
 }
@@ -7086,7 +7161,7 @@ function install50(board){
 
 const tileSize=()=>B?.wide?Math.min(lite?60:S,Math.floor(1050/cam.w)):lite?60:S
 function mapBase(){
- const key=[B.map.id,cam.left,cam.top,cam.w,cam.h,tileSize(),B.tiles.indexOf(10),B.tiles.indexOf(11),B.shrines.length].join(':')
+ const key=[B.map.id,W,cam.left,cam.top,cam.w,cam.h,tileSize(),B.tiles.indexOf(10),B.tiles.indexOf(11),B.shrines.length].join(':')
  if(terrainLayer&&key===terrainKey)return
  terrainKey=key
  let c=terrainLayer??=document.createElement('canvas');c.width=cam.w*tileSize();c.height=cam.h*tileSize();let g=c.getContext('2d');g.scale(tileSize()/S,tileSize()/S);g.translate(-cam.left*S,-cam.top*S);g.imageSmoothingEnabled=false
@@ -7541,7 +7616,7 @@ function showForecast(u,v){
  ${f.innate!=null?'<b class="warm">◆ '+innate35[f.innate][0]+'</b>':''}
  ${f.pinch&&!f.locked?'<b class="warm">Gọng kìm +5</b>':''}${f.ward?'<div class="muted">Trại địch · −'+f.ward+'% sát thương</div>':''}
  <div class="between">Trúng <b>${f.hit}% (${lookup[f.hit]}%)</b></div>
- <div class="between">Chí mạng <b>${f.crit}% (${lookup[f.crit]}%)</b></div><div class="between">Khi chí mạng <b>${f.critical} HP</b></div>`}</div></div>`
+ <div class="between">Chí mạng khi trúng <b>${f.crit}%</b></div><div class="between">Khi chí mạng <b>${f.critical} HP</b></div>`}</div></div>`
 }
 function support375(u){let options=''
   if(G.bag.herb&&u.life<u.hp)options+=btn('Thuốc ×'+G.bag.herb,"assist('herb')",'mini')
@@ -7560,25 +7635,20 @@ function info(){
    const f=forecast(u,other)
    return `<div class="pad stack"><div class="between"><b class="label">Dự báo</b>${btn('Hủy','cancelMove()','mini')}</div>${showForecast(u,other)}
    ${showForecast(other,u)}${f.locked?'<small>Hắc Long miễn sát thương đến khi cả bốn chủ soái phá giáp.</small>':''}
-   ${u.rage>=100?btn('★ '+(basic380(u)?'Chí mạng ×1,5':u.promoted?'Tuyệt kỹ':ART[u.i].skill),'strike(true)','gold fill',false,basic380(u)?'Đánh thường mạnh hơn':signatures[u.i]):''}
-   ${btn('Tấn công','strike(false)',u.rage>=100?'':'gold fill')}
-   <p class="muted">${signatures[u.i]}<br>Số trong ngoặc là tỉ lệ thực.</p></div>`
+   ${btn('Tấn công','strike()','gold fill')}
+   <p class="muted">${basic380(u)?'Chí mạng ×1,5 sát thương':signatures[u.i]}<br>Số trong ngoặc là tỉ lệ thực.</p></div>`
  }
  const w=wp(u),idx=B.units.indexOf(u)
  let options=''
  if(!u.side&&!u.done&&!locked){
-  options+=scroll340[u.i].map(s=>{
-   const why=reason340(u,s)
-   return helpBtn379(s,btn('✦ '+s.name+' · '+(why||s.cost+' sĩ khí'),'choose340('+s.j+')','mini fill '+(why?'':'act'),!!why,detail340(s)))
-  }).join('')
   if(from!==null)options+=btn('Hủy bước','cancelMove()','mini')
   options+=support375(u)
  }
  return `<div class="banner pad ${u.i>=heroCount?'mob':''}">${portrait(u.i)}<div class="fill"><div class="label">${u.grounded?'Bộ binh':masterOf(u)?.rank||job(u).name} · Cấp ${u.lv}</div><div class="between"><h3>${u.name}</h3><b>${u.life}/${u.hp}</b></div>${gauge(u.life,u.hp,u.side?'enemy':'')}</div></div>
  <div class="pad stack">
- ${'<div><div class="between"><b class="warm">'+ART[u.i].skill+'</b><small>'+u.rage+'%</small></div>'+gauge(u.rage,100,'fire')+'</div>'}
+ ${'<div><div class="between"><b class="warm">Sĩ khí</b><small>'+u.rage+'%</small></div>'+gauge(u.rage,100,'fire')+'</div>'}
  <div class="between"><span class="muted">${wk(w)}<br>${w.uses}/${w.cap} · Tầm ${w.min}–${w.max}</span>${btn('Hồ sơ','inspect('+idx+')','mini',locked)}</div>
- ${!u.side?'<small class="warm">◆ '+native35(u)[0]+' · Nội tại riêng</small>':''}
+ ${skillTab383(u)}
  ${buff340(u)?'<small class="warm">'+buff340(u)+'</small>':''}
  <div class="stats">${['Công','Thủ','Bước','Tốc','Hỗ trợ','Né'].map((s,j)=>'<div>'+s+' <b>'+[(w.type==='m'?u.mag:u.str)+w.might+(active340(u,'a')?4:0)-(active340(u,'w')?4:0),Math.max(0,u.def+shield(u)+defense(B.tiles[u.pos])+(active340(u,'d')?5:0)-(active340(u,'b')?4:0))+(u.guard?4:0),steps50(u),speed(u),support(u),avo(B.tiles[u.pos])+Math.max(0,speed(u)*2)+u.lck+support(u)+(has(u,'wind')?12:0)][j]+'</b></div>').join('')}</div>
  ${u.side?lore36(u)+'<p>'+enemyIntro(u.i)+'</p>'+(B.wide?'<small class="warm">'+(u.boss?'Chủ tướng · Giảm '+supplyArmor(u)+'% sát thương':u.awake||!u.march||u.march<=B.turn?'Đang truy kích':'Xuất quân lượt '+u.march+' hoặc khi ta áp sát')+'</small>':''):u.done?'<p>Đã hành động.</p>':locked?'':`<p>${from===null?'Chọn ô xanh để đi hoặc chạm địch trong ô đỏ.':'Chạm địch trong tầm hoặc giữ thế để kết thúc.'}</p>
@@ -7626,15 +7696,14 @@ function hud375(){
  const u=selected,a=aiming340(),row=(...v)=>'<div>'+v.join('')+'</div>',detail=btn('Chi tiết','sheet375()','short375'),alert=alerts36().length||B.rain
  updatePart('bar375','<b>'+ (B.phase?'Địch':'Ta')+' · '+B.turn+'/'+B.map.limit+'</b>'+(B.wide?btn('−','zoom50(-1)')+btn('+','zoom50(1)')+btn('Sa bàn','plan50()','',locked):'')+btn(autoplay?'Dừng AI':alert?'⚠ Ô đỏ':'☰ Lệnh',autoplay?'toggleAI()':alerts36().length?'showWarning36()':'sheet375(true)',alert?'danger':'')+(alert||autoplay?btn('☰','sheet375(true)'):''))
  const brief=v=>v.name+' · '+v.life+'/'+v.hp+' HP · '+v.rage+'%'
- let h=row('<b>'+(u?brief(u):$('objective').textContent)+'</b>',detail)
+ let h=row(u&&!u.side?'<b class="hero383">'+u.name+'<small>'+u.life+'/'+u.hp+' HP · '+u.rage+' SK</small></b>':'<b>'+(u?brief(u):$('objective').textContent)+'</b>',skillTab383(u),detail)
  if(a){
  const msg=a.p<0?'Chạm ô sáng để nhắm chiêu':a.list.map(z=>z.v.name+' '+z.txt).join(' · ')||'Ngoài mục tiêu'
  h=row('<b>'+a.s.name+'</b>',detail)+row('<strong>'+msg+'</strong>')+row(btn('Hủy chiêu','cancel340()'),btn('Thi triển · '+a.list.length,'cast340()','gold',!a.list.length))
  }else if(u&&other&&!locked){
- const line=(v,d)=>{const f=forecast(v,d);return '<b>'+v.name+' · '+v.life+' HP</b><small>'+(!reach(v,v.pos,d.pos)?'Không phản đòn':f.locked?'Miễn sát thương':f.damage+'×'+Math.min(wp(v).uses,f.count)+' · Trúng '+f.hit+'% · Crit '+f.crit+'%')+'</small>'}
- h=row(line(u,other))+row(line(other,u))+row(detail,btn('Hủy','cancelMove()'),u.rage>=100?btn(basic380(u)?'★ ×1,5':'★ Tuyệt kỹ','strike(true)','act'):'',btn('Tấn công','strike(false)','gold'))
+ const line=(v,d)=>{const f=forecast(v,d);return '<b>'+v.name+' · '+v.life+' HP</b><small>'+(!reach(v,v.pos,d.pos)?'Không phản đòn':f.locked?'Miễn sát thương':f.damage+'×'+Math.min(wp(v).uses,f.count)+' · Trúng '+lookup[f.hit]+'% · Crit '+f.crit+'%')+'</small>'}
+ h=row(line(u,other))+row(line(other,u))+row(detail,btn('Hủy','cancelMove()'),btn('Tấn công','strike()','gold'))
  }else if(u&&!u.side&&!u.done&&!locked){
- h+=row(...scroll340[u.i].map(s=>{const why=reason340(u,s);return helpBtn379(s,btn('<span>✦ '+s.name+'</span><small>'+(why||s.cost+' sĩ khí')+'</small>','choose340('+s.j+')','skill375 '+(why?'':'act'),!!why,detail340(s)))}))
  h+=row(from!==null?btn('Hủy bước','cancelMove()'):btn('Vùng địch','danger()',reveal?'act':''),btn('Hỗ trợ','sheet375(2)','',!support375(u)),btn('Thủ +4',"assist('wait')"),btn('Hết lượt','askPass()','gold'))
  }else h+=row('<b>'+(locked?'Đang hành động…':u?.side?'Đang xem địch':u?'Đã hành động':'Chọn tướng trên bản đồ')+'</b>',btn('Vùng địch','danger()','',locked),btn('Hết lượt','askPass()','gold',locked))
  updatePart('dock375',h)
@@ -7686,10 +7755,10 @@ function cancelMove(){
  if(selected&&from!==null){selected.pos=from;focus50(from)}
  from=null;other=null;refresh()
 }
-async function strike(force){
+async function strike(){
  if(restricted()||!selected||!other||!reach(selected,selected.pos,other.pos))return
  remember30();locked=true;let u=selected,d=other;u.done=true
- duelLine(u,d);await cinema(exchange(u,d,force))
+ duelLine(u,d);await cinema(exchange(u,d))
  await finishAction(u)
 }
 async function assist(type,j){
@@ -7753,7 +7822,7 @@ async function aiAction(u){
  if(target&&!order&&p!==u.pos)warmDuel(u,target)
  if(p!==u.pos)await moveUnit(u,pathmap(u).get(p))
  if(order){applyOrder(u,order.kind,order.v);await wait(85/rate)}
- else if(target){u.fought=true;u.done=true;duelLine(u,target);await cinema(exchange(u,target,u.rage>=100))}
+ else if(target){u.fought=true;u.done=true;duelLine(u,target);await cinema(exchange(u,target))}
  else{u.guard=true;await wait((autoplay?35:125)/rate)}
  if(u.life)landing(u)
  u.done=true
@@ -7961,7 +8030,7 @@ function archive30(i=0,inBattle=false){
  box('Chuyện bên quân trướng · '+(i+1)+' / '+tales30.length,'<div class="stack">'+row(a,s)+row(b,t)+'<div class="actions">'+btn('‹ Trước','archive30('+((i+35)%36)+')')+btn('Tiếp ›','archive30('+((i+1)%36)+')','gold')+'</div></div>')
 }
 
-Object.assign(window,{skillHelp379,finale378,sheet375,showWarning36,book35,choose340,cast340,cancel340,plan50,zoom50,jump50,roster50,toggleMeter,togglePerformance,exportOld,archive30,rewind30,sellLoot,swapTrait,switchMusic,toggleCritStyle,hunt,bossDemo,showcase,pickEnemy,pickDuel,setGroup,demonstrate,home,options,guide,resume,closeBox,exportSave,openSave,confirmRetreat,retreat,audioToggle,newGame,createGame,pickFirst,mode,camp,council,meet,rescue,world,forkWay,toggleParty,market,buy,armyList,inspect,equip,useItem,launch,tap,journal,toggleAI,cycleScenes,pace,danger,askPass,pass,cancelMove,assist,strike,skipScene:()=>{skip=true}})
+Object.assign(window,{skills383,skillHelp379,finale378,sheet375,showWarning36,book35,choose340,cast340,cancel340,plan50,zoom50,jump50,roster50,toggleMeter,togglePerformance,exportOld,archive30,rewind30,sellLoot,swapTrait,switchMusic,toggleCritStyle,hunt,bossDemo,showcase,pickEnemy,pickDuel,setGroup,demonstrate,home,options,guide,resume,closeBox,exportSave,openSave,confirmRetreat,retreat,audioToggle,newGame,createGame,pickFirst,mode,camp,council,meet,rescue,world,forkWay,toggleParty,market,buy,armyList,inspect,equip,useItem,launch,tap,journal,toggleAI,cycleScenes,pace,danger,askPass,pass,cancelMove,assist,strike,skipScene:()=>{skip=true}})
 dlg.addEventListener('cancel',e=>{if(dlg.dataset.fixed==='1')e.preventDefault()})
 dlg.addEventListener('click',e=>{if(e.target===dlg&&dlg.dataset.fixed!=='1'){let b=dlg.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)closeBox()}})
 document.addEventListener('pointerdown',unlockSound,true)
@@ -8014,7 +8083,7 @@ $('importer').onchange=async e=>{
   if(/[<>\u0026\u0027\\]/u.test(safe)||![1,2,3].includes(u.version)||u.army.length!==[0,28,40,heroCount][u.version]||u.progress.length!==4||!R[u.route]||u.army.some((a,i)=>a.i!==i||!job(a)||!wp(a)||a.name!==ART[i].name)||obj.B&&(!obj.base||!Maps.some(m=>m.id===obj.B.map.id)))throw Error()
   if(locked)return toast('Trận đang chạy. Hãy nhập lại khi kết thúc lượt.')
   staged=migrate(obj);checkImport(staged)
-  if(!staged||!staged.G.bag||!staged.G.flags||staged.G.party?.length!==4||staged.G.party.some(g=>!Array.isArray(g))||staged.B&&(!Array.isArray(staged.B.units)||![88,140,2500].includes(staged.B.tiles?.length)||!staged.B.units.every(v=>ART[v.i]&&wp(v))))throw Error()
+  if(!staged||!staged.G.bag||!staged.G.flags||staged.G.party?.length!==4||staged.G.party.some(g=>!Array.isArray(g))||staged.B&&(!Array.isArray(staged.B.units)||![88,140,...sides384.map(n=>n*n)].includes(staged.B.tiles?.length)||!staged.B.units.every(v=>ART[v.i]&&wp(v))))throw Error()
   box('Nhập tiến độ?', '<p>Tệp được chọn sẽ thay thế tiến độ hiện tại.</p>'+btn('Dùng tệp đã chọn','acceptImport()','gold')+btn('Hủy','closeBox()'))
  }catch{staged=null;toast('Tệp lưu không hợp lệ.')}
 }

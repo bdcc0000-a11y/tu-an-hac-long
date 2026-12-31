@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="vi">
-<meta charset="utf-8"><link rel="manifest" href="app.webmanifest"><meta name="theme-color" content="#261a1d"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Tứ Ấn Hắc Long · V3.7.3 Mobile</title>
+<meta charset="utf-8"><link rel="manifest" href="app.webmanifest"><meta name="theme-color" content="#261a1d"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Tứ Ấn Hắc Long · V3.7.8 Mobile</title>
 <style>
 :root{color-scheme:dark;--paper:#f8edce;--text:#d9d3ca;--gold:#f5ca7c;--accent:#81e8be;--br:#71583a;--line:#ffffff23;--dim:#bcbac2;--sky:#77dcff;--red:#ff8f7c;--p:#121522;--back:#090b14;--coat:url('art/cover.webp')}
 *{box-sizing:border-box}html{min-height:100%;background:#090b14}body{margin:0;min-height:100svh;background:#080b17;color:var(--paper);font:16px/1.45 system-ui,"Segoe UI",sans-serif}
@@ -185,6 +185,48 @@ button,canvas,.unitbar img{user-select:none;-webkit-user-select:none;-webkit-tap
  .mobileGame .duelbar #ticker{overflow-wrap:anywhere}
 }
 .line373{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #d7b16d26}.line373 img{width:56px;height:62px;flex:none;object-fit:contain;image-rendering:pixelated}.line373 p{margin:0;line-height:1.55}.dialogBody details summary{cursor:pointer}.dialogBody details p{line-height:1.55}
+
+.titleScreen{height:100vh;height:100svh;height:100dvh;min-height:0;justify-content:center;align-items:flex-start;padding:0 8vw;padding-left:max(8vw,env(safe-area-inset-left))}
+.gate374{display:flex;flex-direction:column;align-items:center;width:min(44vw,530px);gap:clamp(8px,1.65vh,16px)}
+.gate374 .orn{letter-spacing:.28em;font-size:clamp(15px,2.6vh,25px)}
+.gate374 .orn:before,.gate374 .orn:after{width:clamp(50px,8vw,98px)}
+.gate374 h1{font:bold min(8.5vw,15vh,104px)/1.15 Georgia,serif;white-space:nowrap;margin:0 0 2vh;padding:.09em .08em}
+.gate374 button{width:min(100%,285px);min-height:46px;height:clamp(46px,7vh,60px);font-size:18px;letter-spacing:.04em;border-radius:9px}
+.gate374 button:not(.gold){background:#0b101ef2;border:1px solid #d7ae69;color:#ffe7b9}
+.gate374 button:disabled{opacity:.68}
+@media(orientation:portrait){
+.titleScreen{align-items:center;justify-content:flex-end;padding:0 0 max(9vh,calc(env(safe-area-inset-bottom) + 20px));background:linear-gradient(0deg,#060911 1%,#080a15ed 23%,#090b18a8 43%,transparent 66%),var(--coat) 72% center/cover}
+.gate374{width:90vw}.gate374 h1{font-size:min(17vw,10vh,100px)}.gate374 button{width:min(72vw,310px)}
+}
+
+.hud375{display:none}
+@media(max-width:980px),(max-height:600px) and (pointer:coarse){
+.frame.battle{position:fixed;inset:0;width:100%;max-width:none;height:100vh;height:100svh;height:100dvh;margin:0;padding:max(4px,env(safe-area-inset-top)) max(5px,env(safe-area-inset-right)) max(4px,env(safe-area-inset-bottom)) max(5px,env(safe-area-inset-left));box-sizing:border-box;overflow:clip;background:#101520}
+.battle #top,.battle .boardhead,.battle .nav50,.battle .arena>section.stack,.battle #army span{display:none}
+.battle .arena{height:100%;display:grid;grid-template-columns:100%;grid-template-rows:minmax(0,1fr) auto;gap:4px;align-items:stretch;margin:0}
+.battle .arena>section:first-child{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:3px;min-height:0}
+.battle .boardframe{container-type:size;width:100%;height:100%;box-sizing:border-box;margin:0;padding:0;display:grid;place-items:center;overflow:hidden;border:1px solid #80633e;background:radial-gradient(#273440,#101520)}
+.battle .boardStack{width:100%;width:min(100cqw,calc(100cqh * var(--ratio)));align-self:center}
+.battle #army{display:flex;flex-wrap:nowrap;overflow:auto;scrollbar-width:none;gap:3px;margin:0;padding:0;justify-content:safe center}
+.battle #army button{padding:1px;min-width:0;flex:0 0 39px;height:39px;min-height:0}
+.battle #army img{width:34px;height:34px}
+.battle .hud375{display:grid;gap:4px;min-width:0;align-content:center;font:600 13px/1.2 system-ui;color:#f7e7bf}
+.hud375>div,.battle #bar375{display:flex;align-items:center;gap:4px;min-width:0}
+.hud375 button{padding:3px 5px;min-height:36px;font:650 13px/1.18 system-ui;min-width:0;flex:1;margin:0}
+.hud375 b,.hud375 strong{flex:1;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+#bar375 button,.hud375 .short375{flex:none;min-width:35px}
+#bar375 b{font-size:12px}
+#dock375{background:#191f2a;padding:4px;border-top:1px solid #936e42}
+#dock375 small{font-size:11px;color:#efce8c}
+#dock375 .skill375{display:block;height:48px}
+.skill375 span{display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+#dock375 button:disabled{opacity:.68}
+@media(orientation:landscape) and (max-height:650px){
+.battle .arena{grid-template-columns:minmax(0,1fr) min(45%,345px);grid-template-rows:100%}
+#dock375{gap:8px}
+}
+@media(max-height:540px){.battle #army{display:none}.hud375 button{min-height:32px}}
+}
 </style>
 <body>
 <main id="game"></main><dialog id="dlg"></dialog><div id="snack" role="status"></div>
@@ -266,6 +308,12 @@ const TamQuoc=(()=>{
  function create(canvas,units,images,factory=(w,h)=>Object.assign(document.createElement('canvas'),{width:w,height:h})){
   canvas.width=512;canvas.height=288;
   const g=canvas.getContext('2d');g.imageSmoothingEnabled=false;
+  function arena377(){
+    g.save()
+    if(g.getTransform().a<0){g.translate(512,0);g.scale(-1,1)}
+    g.drawImage(images.arena,0,0)
+    g.restore()
+  }
   const foeSheetFor=i=>images.mirrorSheet?bindSheet(i,images.mirrorSheet):get(i,'battle')
   const get=(i,key)=>{
    const sheet=images[units[i].id+'/'+key]
@@ -409,7 +457,7 @@ const TamQuoc=(()=>{
    g.save()
    if(opt.flip){g.translate(512,0);g.scale(-1,1)}
    g.translate(round(hit*6*sin(t)),round(hit*3*cos(t)))
-   g.drawImage(images.arena,0,0);rect(0,0,512,288,'#0a071c',.54*span(t,0,250,last,last+400))
+   arena377();rect(0,0,512,288,'#0a071c',.54*span(t,0,250,last,last+400))
    for(let n=0;n<22;n++){
     const x=(n*181+t*.29)%620-60,y=25+(n*73)%206
     line(x,y,x+18+n*2,y-7,1,color,.32*a)
@@ -490,7 +538,7 @@ const TamQuoc=(()=>{
    let shake=impact*(fin?9:3.5),zoom=1+.093*F(1020,1830,4130,4520)+.11*F(4510,5310,5480,5930)
    g.translate(256+shake*sin(t*.138),144+shake*cos(t*.096));g.scale(zoom,zoom)
    g.translate(-256-51*F(1310,1970,4050,4500),-144)
-   g.drawImage(images.arena,0,0);rect(-12,-12,536,314,'#02151a',.71*dark)
+   arena377();rect(-12,-12,536,314,'#02151a',.71*dark)
    rect(-12,-12,536,314,'#020608',rage*.89)
    ellipse(117,234,47,6,'#02100f',.74*(1-F(1140,1470,6030,6380)))
    ellipse(ex,235,52-flight*.18,7,'#041011',.9)
@@ -661,7 +709,7 @@ const TamQuoc=(()=>{
    g.save();g.fillStyle='#0b0a18';g.fillRect(0,0,512,288)
    if(opt.flip){g.translate(512,0);g.scale(-1,1)}
    g.translate(round(8*shock*sin(t*.126)),round(6*shock*cos(t*.17)))
-   g.drawImage(images.arena,0,0)
+   arena377()
    rect(0,0,512,288,o===7?'#240a16':'#08081e',.12+.54*env)
    for(let j=0;j<46;j+=images.sparse?2:1){
     let x=(random(j*78)*540+t*.031*(j%4+1))%540-14,y=239-(random(j+73)*199+t*(.022+.011*(j%3)))%223
@@ -1209,7 +1257,8 @@ const TamQuoc=(()=>{
       const phase=Math.floor(t*.06);
       g.translate(round(shake*4*(random(phase)-.5)),round(shake*3*(random(phase+5)-.5)));
     }
-    g.drawImage(images.arena,0,0);rect(0,0,512,288,'#0c061c',.09+dark*.53);
+    arena377();rect(0,0,512,288,'#0c061c',.09+dark*.53);
+    if(!walk&&action!=='idle')g.translate(opt.flip?28:27,0)
     for(let j=0;j<23&&effects;j+=images.sparse?2:1)rect((j*171+t*.015)%512,(j*83+320-(t*.017)%300)%300,j%5?1:2,1,dark?color:'#ffca67',.59);
     if(action!=='idle'&&action!=='walk'){
       ellipse(them.x,Y,other===10?62:43,6,'#130e1b',.67);paint(g,foeSheetFor(other),them.k,them.x,them.y,-1);
@@ -1604,7 +1653,7 @@ const TamQuoc=(()=>{
    if(!raw){
     const z=1+.018*env,j=Math.floor(t/17)
     g.translate(256*(1-z)+round(shake*(random(j)-.5)*10),158*(1-z)+round(shake*(random(j+8)-.5)*10));g.scale(z,z)
-    g.drawImage(images.arena,0,0);rect(0,0,512,288,'#060922',.09+.61*env)
+    arena377();rect(0,0,512,288,'#060922',.09+.61*env)
     rect(0,0,512,288,C,env*.055)
     for(let n=0;n<30;n++)rect((random(n)*524+sin(t*.002+n)*13)%524,Y-(random(n+1)*246+t*.043)%237,1+n%2,2,n%3?C:W,env*.64)
     ellipse(ex,Y,39,6,'#090616',.72);ellipse(x,Y,39,6,'#090616',me.al*.68)
@@ -2079,7 +2128,7 @@ const TamQuoc=(()=>{
     if(!noBack){
       g.translate(round(256*(1-zoom)+shake*11*(random(2*jitter)-.5)),round(160*(1-zoom)+shake*10*(random(2*jitter+1)-.5)))
       g.scale(zoom,zoom)
-      g.drawImage(images.arena,0,0)
+      arena377()
       rect(0,0,512,288,'#0b091d',.08+.58*dark)
       rect(0,0,512,288,C,.075*grow)
       for(let j=1;j<=27;j++){
@@ -2428,7 +2477,7 @@ const TamQuoc=(()=>{
     let focus=240+(them.x+me.x-480)*.38;
     const jitter=on?shock*2.55:0;
     g.translate((1-z)*focus+jitter*sin(t*.13),(1-z)*153+jitter*cos(t*.16));g.scale(z,z);
-    g.drawImage(images.arena,0,0);
+    arena377();
     rect(0,0,512,288,'#0b081a',.07+dark*.48);
     if(on){
       rect(0,0,512,288,C,dark*.049);
@@ -4383,7 +4432,12 @@ function award373(old){
  if(finished()&&!G.flags.union373){G.flags.union373=true;a.push(meet37[3].at(-1))}
  }
  if(k===55)a.push(tower37[4][0])
- if(k>=58)a.push(hunts37[k-58])
+ if(k>=58&&!base.flags[flag(old.map,'win')]){
+ const n=countBeast37()
+ a.push(({62:'U Minh Đế · Mỗi lần các ngươi thắng, nó lại được tự do thêm một chút.',66:'Dưới lớp rêu, trên mai rùa khắc hai chữ “Trấn Long”.',67:'Bích Lân Long rơi xuống. Tiếng sét tắt đi, để lộ tiếng xích vỡ dưới lòng núi.'})[k]||hunts37[k-58])
+ a.push('Thập Phương Trấn Ấn · Đã đứt '+n+'/10 xiềng xích.')
+ if(n===10)a.push(hunts37[9])
+ }
  return a
 }
 function chronicle37(){
@@ -5155,7 +5209,7 @@ function target340(p){
  let a=aiming340();if(!a)return
  if(!a.valid.includes(p))return toast('Chọn ô sáng trong tầm hoặc hủy chiêu.')
  a.p=p;a.cells=zone340(selected,a.s,p);a.list=hits340(selected,a.s,a.cells)
- refresh();$('panel').scrollIntoView({block:'nearest'})
+ refresh()
 }
 function cancel340(){if(!locked){aim340=null;refresh()}}
 function panel340(a){
@@ -6095,11 +6149,11 @@ function hunt(j=huntPick){
  huntPick=j
  const d=tyrants[j],m=Maps[58+j],first=!G.flags[flag(m,'win')],cnt=tyrants.filter((_,n)=>G.flags[flag(Maps[58+n],'win')]).length
  
- box('Thảo phạt · '+cnt+'/10',`<div class="stack"><div class="muted">${R[G.route].name} · Dùng đội hình hiện tại. Tiến độ cốt truyện được giữ nguyên.</div>
+ box('Tái đấu · '+cnt+'/10',`<div class="stack"><div class="muted">${R[G.route].name} · Dùng đội hình hiện tại. Tiến độ cốt truyện được giữ nguyên.</div>
  <div class="bosspicks">${tyrants.map((row,n)=>btn('<img alt="" src="'+SRC[ART[bossIndex+n].path]+'"><span>'+(G.flags[flag(Maps[n+58],'win')]?'✓ ':'')+row[1]+'</span>','hunt('+n+')',n===j?'act':'')).join('')}</div>
- <div class="box"><div class="between"><h3 class="warm">${d[1]}</h3><small>${namesArea[m.area]} · 26 lượt</small></div>
+ <div class="box"><div class="between"><h3 class="warm">${d[1]}</h3><small>${namesArea[m.area]} · ${m.limit} lượt</small></div>
  <p class="gap"><b class="bad">${d[3]}</b> · ${d[4]}</p><div class="actions gap"><span class="muted grow">${first?'Thắng lần đầu nhận thêm 150 vàng và 1 ấn chuyển chức.':'Đã nhận thưởng lần đầu. Có thể tái đấu để luyện quân.'}</span>
- ${btn('Thử đòn','bossDemo('+j+')')+btn('Khiêu chiến','launch('+(58+j)+')','gold')}</div></div>
+ ${btn('Thử đòn','bossDemo('+j+')')+(first?btn(R[seals378[j][0]].name+' · Sau hồi '+seals378[j][1],'camp('+seals378[j][0]+')'):btn('Tái đấu','launch('+(58+j)+')','gold'))}</div></div>
  </div>`,true)
 }
 function bossDemo(j){showHero=G.party[G.route][0];quickMode=G.route+1;showEnemy=j+bossIndex;showcase()}
@@ -6165,7 +6219,7 @@ async function drawQuickSwing(s){
 const $=id=>document.getElementById(id),root=$('game'),dlg=$('dlg'),saveID='tu_an_hac_long_1'
 const icons={book:'M12 6Q8 3 2 5V20Q8 18 12 21Q16 18 22 20V5Q16 3 12 6V21',play:'M6 3L20 12L6 21Z',sound:'M3 10H7L12 5V19L7 14H3ZM16 8Q20 12 16 16M19 5Q25 12 19 19',mute:'M3 10H7L12 5V19L7 14H3ZM16 9L22 15M16 15L22 9',menu:'M3 6H21M3 12H21M3 18H21',sword:'M3 21L9 15M5 12L12 19M8 13L18 3H21V6L11 16M4 4L9 9M14 16L19 21M14 19L19 14',flag:'M5 22V3Q9 1 14 4T22 5V15Q18 17 14 14T5 13'}
 const icon=k=>`<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="${icons[k]}"/></svg>`
-const brand=`<div class="row brand"><span class="seal">龍</span>TAM QUỐC</div>`
+const brand=`<div class="row brand"><span class="seal">龍</span>HẮC LONG</div>`
 let lite=true,targetFPS=60,showFps=false
 const displayModes=[60,30,0]
 function toggleMeter(){
@@ -6392,12 +6446,12 @@ function options(){
  <div class="between"><b>Tốc độ hành quân</b>${btn(String(rate).replace('.',',')+'×','pace();options()')}</div>
  ${screen==='fight'?btn('Làm lại trận','confirmRetreat(true)')+btn('Rút về doanh trại','confirmRetreat(false)'):''}
  ${btn('Bản lưu cũ','exportOld()','mini')}
- ${stored?btn('Xuất tệp lưu','exportSave()'):''}${hasBackup()?btn('Tải bản lưu trước V3.7.3','exportSave(true)'):''}${btn('Nhập tệp lưu','openSave()')}
+ ${stored?btn('Xuất tệp lưu','exportSave()'):''}${hasBackup()?btn('Tải bản lưu trước V3.7.8','exportSave(true)'):''}${btn('Nhập tệp lưu','openSave()')}
  ${screen!=='home'?btn('Về màn hình chính','home()'):''}
  <p class="muted">Trò chơi tự lưu sau mỗi lệnh. Hãy xuất tệp để chuyển sang máy hoặc trình duyệt khác.</p></div>`)
 }
 function exportSave(old=false){
- const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([old?localStorage.getItem(backupKey):JSON.stringify(loadData())],{type:'application/json'}));a.download=old?'Tu-An-Truoc-V3.7.3.json':'Tu-An-Luu.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3500)
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([old?localStorage.getItem(backupKey):JSON.stringify(loadData())],{type:'application/json'}));a.download=old?'Tu-An-Truoc-V3.7.8.json':'Tu-An-Luu.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3500)
 }
 function openSave(){if(!locked)$('importer').click()}
 function confirmRetreat(retry){box('Rời chiến trường?',`<p>Đội hình, vật phẩm và chỉ số sẽ trở về lúc trước khi xuất quân.</p><div class="actions gap">${btn('Xác nhận','retreat('+retry+')','gold')}${btn('Ở lại','closeBox()')}</div>`)}
@@ -6409,22 +6463,18 @@ function home(r=rChoice){
  releaseArt();closeBox();screen='home';syncMusic();autoplay=false;rChoice=r;G=null;B=null;base=null;const cache=loadData();stored=!!cache;window.scrollTo(0,0)
  root.innerHTML=`<section class="titleScreen">
  <div class="embers">${Array.from({length:38},(_,i)=>'<i style="left:'+((i*41)%96)+'%;top:'+(40+i*59%60)+'%;animation-delay:-'+(i*13%10)+'s;animation-duration:'+(6+i%6)+'s"></i>').join('')}</div>
- <div class="between">${brand}<div class="row">${btn(icon('book')+'Cách chơi','guide()','ghost')}${btn(icon('menu'),'options()','ghost',false,'Tùy chọn')}</div></div>
- <div class="intro"><div class="orn">TỨ ẤN · V3.7.3 Mobile</div><small>${era373(cache?.G)}</small><h1>Hắc Long</h1>
- <p>${R[r].brief}</p><div class="actions">
- ${stored?btn(icon('play')+'Chơi tiếp','resume()','gold big'):''}
- ${btn((stored?'Chơi mới':icon('sword')+'Khởi binh')+' · '+R[r].short,'newGame()',(stored?'ghost':'gold')+' big')}
- ${btn('◆ Nội tại 56 tướng','book35('+r+')','big ghost')}
- ${btn('★ Quan Vũ · Thử chuyển chức','setGroup(10)','big ghost')}
- </div>${stored?'<div class="gap muted">Đã lưu · '+R[cache.G.route].name+' · '+(cache.B?'Lượt '+cache.B.turn:cache.G.progress[cache.G.route]+'/12 hồi')+'</div>':''}</div>
- <section><div class="between" style="margin-bottom:12px"><span class="label">Chọn phe khởi đầu</span><span class="muted">56 tướng · 48 hồi · 10 boss</span></div>${routes(r,'home')}</section>
+ <div class="gate374"><div class="orn">TỨ ẤN</div><h1>Hắc Long</h1>
+ ${btn('Chơi mới','newGame()',stored?'':'gold')}
+ ${btn('Chơi tiếp','resume()',stored?'gold':'',!stored)}
+ </div>
  </section>`
 }
 function newGame(){hard=false;pick=0;intro373()}
 function chooseStart(){
  const f=R[rChoice]
  box('Khởi binh · '+f.name,`<div class="stack"><div class="banner pad">${portrait(f.hero)}<div class="name" style="font-size:28px">${ART[f.hero].name}</div></div>
- ${routes(rChoice,'startRoute373')}<p>${Maps[rChoice*12].plot}</p>
+ ${routes(rChoice,'startRoute373')}<p>${Maps[rChoice*12].plot}
+<div class="actions">${btn('Nhập tệp lưu','openSave()','mini')}${btn('Tùy chọn','options()','mini')}</div></p>
  <div class="warm">Khởi binh · ${cast37[rChoice][0].map(i=>ART[i].name).join(' · ')}</div>
  <div class="statline">${btn('Du hành','mode(false)',hard?'':'act')}${btn('Sinh tử','mode(true)',hard?'act':'')}</div>
  <p class="muted">${hard?'Tử trận vĩnh viễn. Quân địch mạnh hơn. Chỉ đỉnh tháp mới cứu được người đã mất.':'Tướng gục sẽ hồi phục sau trận. Phù hợp cho lượt chơi đầu.'} Chủ soái gục sẽ thua trận.</p>
@@ -6446,6 +6496,29 @@ function formation(r){
  if(a.length<2&&pool.length>1)a.push(indices.find(i=>!a.includes(i)))
  return G.party[r]=a.slice(0,7)
 }
+const seals378=[
+ [0,3,'Trống vừa dứt, hổ vàng đã chặn đường đoàn xe cứu tế.','Lưu Bị · Cho xe lùi vào rừng. Ta sẽ dẫn nó ra khỏi đường quan.'],
+ [3,6,'Mấy tù binh vừa thoát khỏi lều trại đã ngã quỵ bên suối. Dưới làn nước, một chiếc vảy xanh đang tan ra.','Hoa Đà · Chặn đầu nguồn! Đừng để người trúng độc dìu nhau.'],
+ [2,5,'Dân đồn điền đào được một cánh cửa dưới lớp đất đóng băng. Từ bên trong vọng ra tiếng điểm quân.','Tào Tháo · Chừa một lối cho dân rút. Đừng để nó khóa chân cả đội ở cửa hầm.'],
+ [1,4,'Lửa Sài Tang đã tắt, nhưng vách đá sát bến vẫn nóng đỏ. Một đôi sừng nhô lên sau miệng hang.','Tôn Quyền · Thuyền còn mắc cạn. Dẫn nó xa bến trước khi nước lên.'],
+ [3,8,'Sau khi cổng Tây khép lại, dưới chân thành có kẻ gọi đúng tên từng người vừa chết.','U Minh Đế · Ngươi nghe tiếng họ, còn ta nghe tiếng con rồng đang cựa mình.'],
+ [2,7,'Một mũi tên bật ngược khỏi vách đồng. Cả quả đồi đứng dậy, để lộ cầu thang dẫn xuống lòng đất.','Tào Tháo · Mỗi lần nó khép tay, lớp giáp lại dày thêm. Đánh vào lúc nó mở tay!'],
+ [1,8,'Mũi thuyền vừa đổi hướng thì một cánh chim lửa sà xuống. Tro từ đôi cánh bén vào buồm.','Tôn Quyền · Hạ buồm! Cung thủ giữ lại một loạt tên, coi chừng nó sống dậy.'],
+ [3,10,'Từ Mộ Kiếm trở ra, toán tiên phong mất từng người một. Trên bùn chỉ in một hàng dấu chân hổ.','Điêu Thuyền · Đi từng đôi. Đừng quay lại một mình, dù nghe giọng ai gọi.'],
+ [1,10,'Sau đợt triều đen, một hòn đảo nổi lên giữa luồng. Vết nứt trên mai rùa khép lại theo từng con sóng.','Tôn Quyền · Giữ lửa trên đầu tên. Phải mở đường cho thuyền chở dân qua trước.'],
+ [0,10,'Vết chân rồng dẫn lên đỉnh núi. Sét chạy dọc những đường khắc trên đá, thẳng đến thềm ngọc.','Lưu Bị · Tản ra hai sườn. Đừng để một tia sét đánh trúng hai người.']
+]
+function due378(r){
+ return seals378.findIndex(([side,n],j)=>side===r&&G.progress[r]>=n&&!G.flags[flag(Maps[58+j],'win')])
+}
+function sealCard378(j){
+ const [r,n,plot]=seals378[j],m=Maps[58+j]
+ return '<div class="panel pad stack"><div class="label">'+R[r].name+' · Chính truyện sau hồi '+n+' · '+countBeast37()+'/10</div><div class="banner pad">'+portrait(m.skin)+'<h2>'+m.title+'</h2></div><p>'+plot+'</p><div class="box"><b class="warm">Hạ '+m.title+' · '+m.limit+' lượt</b><p>'+m.plot+'</p><small>Thưởng thêm 150 vàng và 1 ấn chuyển chức</small></div>'+btn('Xuất trận','launch('+m.k+')','gold big')+'</div>'
+}
+function finale378(){
+ if(countBeast37()===10)return muster373()
+ box('Thập Phương Trấn Ấn','<div class="stack"><p>Hạ đủ 10 thần thú để mở trận Cửu U. Đã hạ '+countBeast37()+'/10.</p>'+R.map((v,r)=>due378(r)<0?'':btn(v.name+' · '+Maps[58+due378(r)].title,'camp('+r+')','gold')).join('')+'</div>')
+}
 function camp(r){
  if(locked)return
  closeBox();B=null;screen='camp';syncMusic();G.route=r;let f=R[r],n=G.progress[r],pool=onField(r),party=formation(r),m=n<12?mainMap(r):null
@@ -6461,15 +6534,15 @@ function camp(r){
  </div></div>`
  const wait=()=>`<div class="panel stack pad"><span class="label">${final?'Chương cuối':'Hội quân · Đợt '+(G.council+1)}</span>
  <h2>${final?'Huyết vũ diệt thế':inCouncil?'Bốn đạo hợp quân':'Chờ quân đồng minh'}</h2>
- <p>${final?Maps[57].plot:inCouncil?'Chọn một cuộc điều quân, hoặc giữ đội hình. Thương đoàn sẽ tiếp tế cho cả bốn đạo.':'Anh hùng đã hoàn thành tuyến truyện. Đổi phe để mở thêm hội nghị hoặc quyết chiến sớm bên dưới.'}</p>
- ${final?btn('Tứ quân xuất trận','muster373()','gold big'):inCouncil?btn('Mở hội nghị','council()','gold big'):btn('Chuyển sang '+R[G.progress.indexOf(Math.min(...G.progress))].name,'camp('+G.progress.indexOf(Math.min(...G.progress))+')','gold big')}</div>`
+ <p>${final?Maps[57].plot:inCouncil?'Chọn một cuộc điều quân, hoặc giữ đội hình. Thương đoàn sẽ tiếp tế cho cả bốn đạo.':'Anh hùng đã hoàn thành tuyến truyện. Đổi phe để tiếp tục các tuyến còn lại.'}</p>
+ ${final?btn(countBeast37()===10?'Tứ quân xuất trận':'Tìm thần thú còn thiếu','finale378()','gold big'):inCouncil?btn('Mở hội nghị','council()','gold big'):btn('Chuyển sang '+R[G.progress.indexOf(Math.min(...G.progress))].name,'camp('+G.progress.indexOf(Math.min(...G.progress))+')','gold big')}</div>`
  root.innerHTML=`<div class="frame">${header('Doanh trại',`<span class="coin">${G.gold} vàng</span>`+btn('Quân nhu','market()')+btn('Quân phổ','armyList()'))}
- <div class="cols"><section class="stack">${!m?wait():stage()}
- ${n===12&&!final?'<div class="box stack"><b class="warm">Quyết chiến sớm</b><small>Các đạo đồng minh cử viện binh. Tướng của tuyến chưa hoàn tất được tăng tạm lên tối thiểu cấp 18. Kết quả không ghi đè đội hình và trang bị của họ.</small>'+btn('Cùng viện quân đánh Hắc Long','muster373()','gold')+'</div>':''}
+ <div class="cols"><section class="stack">${due378(r)>=0?sealCard378(due378(r)):!m?wait():stage()}
+ ${n===12&&!final?'<div class="box">Đã hoàn tất tuyến này. Hoàn thành bốn tuyến và hạ đủ 10 thần thú để mở Cửu U.</div>':''}
  ${inCouncil&&!m&&final?btn(G.council>=4?'Hội quân · Đổi tướng':'Hội quân · Nhận tiếp tế','council()','act'):''}
  ${inCouncil&&m?btn('Hội quân · Nhận tiếp tế','council()','act'):''}
  ${btn('Chuyện bên quân trướng · 38 cuộc đối đáp','chronicle37()','act')}
- ${btn('Thảo phạt · 10 boss','hunt()','act big')+btn('Diễn võ · Chuyển chức','setGroup(10)')}
+ ${btn('Tái đấu · Thần thú '+countBeast37()+'/10','hunt()','act big')+btn('Diễn võ · Chuyển chức','setGroup(10)')}
  ${btn('Giang Đông · Tháp Hoàn Hồn','world()','act big')}
  </section><div class="panel pad stack"><div class="between"><h3>Đội xuất trận</h3><span class="accent">${party.length}/7</span></div>
  <p class="muted">★ Chủ soái luôn xuất trận. Chọn tối đa 7 tướng. Quân dự bị nhận 30 EXP ở lần thắng đầu.</p>
@@ -6851,6 +6924,33 @@ function mini50(){
  const label=(cam.left+1+Math.floor(cam.w/2))+', '+(cam.top+1+Math.floor(cam.h/2))
  if($('coords50').textContent!==label)$('coords50').textContent=label
 }
+function ward376(g,v){
+ if(!visible50(v.p))return
+ const n=v.name,c=v.aux?'#80f6db':'#ffdb7c'
+ label50(g,v.p,n+(v.neutral?'':' '+v.hp),c)
+ if(at(v.p))return
+ g.save();g.translate(x(v.p)*S+40,y(v.p)*S+74)
+ g.imageSmoothingEnabled=false
+ g.fillStyle='#121421bb';g.beginPath();g.ellipse(0,-3,25,6,0,0,Math.PI*2);g.fill();g.strokeStyle=c;g.lineWidth=2;g.stroke()
+ const soldier=v.aux||/Dân binh|Hậu quân/.test(n)
+ const im=soldier&&images['enemy_'+(/Kỵ/.test(n)?5:/Thủy/.test(n)?2:0)]
+ if(im){
+ const sc=Math.min(65/im.width,46/im.height)
+ g.drawImage(im,-im.width*sc/2,-im.height*sc,im.width*sc,im.height*sc)
+ }else{
+ const i=+(n.match(/\d+$/)?.[0]||1)%3
+ const palette=['#181520','#764129','#d89446','#ffdc87','#ffbd86',['#498e9b','#ab6340','#758656'][i],'#faedc1','#422b29']
+ const rows=/Thuyền|Soái hạm/.test(n)?[
+ '.......0.......','......30.......','.....360.......','....3660.......','...36660.3.....','..333330.33....','.......0.333...','.......0.......','000000000000000','.0222222222220.','..01111111110..','...000000000...']:
+ /Kho|Cổng|Xe dân/.test(n)?[
+ '......33.....','....332233...','..3322222233.','0333333333330','.00000000000.','..021111120..','..020000020..','..020770020..','..020770020..','..020330020..','..020770020..','..000000000..']:
+ /Đèn/.test(n)?['...00...','..0000..','.011110.','02222220','02333320','02366320','02333320','02222220','.011110.','..0000..','...22...']:
+ ['.....00......','....0330.....','...033320....','..03332220...','.0333332220..','000000000000.','..07744440...','..07440440...','...0144410...','..05561650...','.055516550...','.0455565540..','..01111110...','..05555550...','.0555555550..','..00000000...','..07700770...','..000..000...']
+ const z=Math.floor(47/rows.length*2)/2
+ rows.forEach((r,j)=>[...r].forEach((k,l)=>{if(k!=='.'){g.fillStyle=palette[k];g.fillRect(Math.round((l-r.length/2)*z),Math.round((j-rows.length)*z),Math.ceil(z),Math.ceil(z))}}))
+ }
+ g.restore()
+}
 function label50(g,p,label,col){
  if(!visible50(p))return
  const a=x(p)*S,b=y(p)*S
@@ -6919,7 +7019,7 @@ function mapBase(){
 function boardPaint(t=performance.now(),ghost=[]){
  const c=$('board');if(!B||!c||!backgroundReady)return
  mapBase()
- if(c.width!==terrainLayer.width||c.height!==terrainLayer.height){c.width=terrainLayer.width;c.height=terrainLayer.height}
+ if(c.width!==terrainLayer.width||c.height!==terrainLayer.height){c.width=terrainLayer.width;c.height=terrainLayer.height;$('fit375')?.style?.setProperty("--ratio",cam.w/cam.h)}
  const g=c.getContext('2d')
  g.resetTransform();g.imageSmoothingEnabled=false;g.drawImage(terrainLayer,0,0)
  g.scale(tileSize()/S,tileSize()/S)
@@ -6955,7 +7055,7 @@ function boardPaint(t=performance.now(),ghost=[]){
  if(B.map.k===8)for(let i=0;i<50;i++)mark(xy(i,y(B.keep)),'#ffce5330','#ffce53',1,1)
  if(B.map.k===4)label50(g,B.escape,'Cổng Nam','#ff9986')
  for(let p of B.fog)if(visible50(p))mark(p,'#9e20c955','#a481df',2,1)
- for(let v of B.wards)if(v.hp)label50(g,v.p,v.name+(v.neutral?'':' '+v.hp),v.aux?'#80f6db':'#ffdb7c')
+ for(let v of B.wards)if(v.hp)ward376(g,v)
  for(let p of B.shrines)label50(g,p,B.map.k===57?R[B.initial.indexOf(p)].short:sites37[B.map.k][0],'#ffe68a')
  }
  for(const p of red36()){
@@ -7192,6 +7292,8 @@ async function cinema(seq){
    if(mirror)shared.push(mirrorKey)
    trackPair(a,d,shared)
    const dur=TamQuoc.lengthMs(ART[hero.i],action)
+   const link=!special&&!back&&s!==seq[seq.length-1]
+   const run377=link?Math.min(dur,1010):dur
    const sound=soundOn&&ac?soundBuffer(ART[hero.i],action,dur).catch(()=>null):null
    if(mirror){
     await Promise.all(shared.map(img).concat(combatArt(hero.i,!!masterOf(hero),true)))
@@ -7207,10 +7309,10 @@ async function cinema(seq){
    if(buf&&ac&&soundOn){
     audio=ac.createBufferSource();audio.renderScale=buf.renderScale;audio.buffer=buf;audio.connect(ac.destination)
    }
-   view.hidden=false
    hits.sort((a,b)=>a.at-b.at)
    let prior=-1,step=0
-   await playAttack(dur,audio,t=>{
+   await playAttack(run377,audio,t=>{
+     if(link&&t>720)t=720+(t-720)*(dur-720)/(run377-720)
      if(back){
       engine.draw(hero.i,'attack',Math.min(t,240),target.i,{flip:!!hero.side,numbers:false})
       const g=$('film').getContext('2d'),px=hero.side?398:114
@@ -7232,6 +7334,7 @@ async function cinema(seq){
        ctx.save();ctx.resetTransform();ctx.globalAlpha=Math.min(1,(540-age)/180);ctx.fillStyle=crit?'#ffdf6b':'#fff';ctx.font='bold '+(final&&crit?21:17)+'px system-ui';ctx.textAlign='center';ctx.strokeStyle='#22142c';ctx.lineWidth=4;ctx.strokeText(line,xpos,py);ctx.fillText(line,xpos,py);ctx.restore()
       }
      }
+     if(prior<0)view.hidden=false
      if(step!==prior){
       let stat=(u,v)=>'<div><div class="between"><b>'+u.name+'</b><span>'+v+'/'+u.hp+'</span></div>'+gauge(v,u.hp,u.side?'enemy':'')+'</div>'
       const part=hitTotal(damage,step,hits.length,action==='master')
@@ -7240,7 +7343,7 @@ async function cinema(seq){
       $('ticker').textContent=action==='master'?masterOf(a).title+' · '+step+'/'+hits.length+' đòn'+(final?' · −'+damage+' HP':''):final?((s.text||'Trúng đòn')+(hit?'  ·  −'+damage+' HP':'')):(action==='burst'?a.name+' · '+ART[a.i].animations.burst.title:action==='crit'?ART[a.i].skill:a.name+'  ·  '+(s.weapon||wp(a).name))
       prior=step
      }
-   },()=>skip||view.hidden)
+   },()=>skip||(prior>=0&&view.hidden))
   }catch(e){view.hidden=true;engine?.dispose?.();engine=null;console.error(e);if(B)await quickSwing(s);else toast('Chưa tải được hình. Hãy thử lại.')}
  }
  view.hidden=true
@@ -7268,6 +7371,12 @@ async function rewind30(){
 }
 async function launch(idx,retry=false){
  if(locked)return
+ const map378=Maps[idx]
+ if(!retry){
+  if(idx===57&&(!finished()||countBeast37()<10))return toast('Hoàn thành bốn tuyến và hạ đủ 10 thần thú.')
+  if(idx>=58&&!G.flags[flag(map378,'win')]&&idx!==58+due378(G.route))return toast('Chưa đến trận này trong chính truyện.')
+  if(map378.kind==='story'&&due378(map378.r)>=0)return camp(map378.r)
+ }
  let m=Maps[idx],army=m.kind==='hunt'||m.kind==='side'&&m.n>=3?formation(G.route):m.kind==='end'?finalArmy373():formation(m.r)
  if(m.kind==='side'&&m.n>=3&&(!G.hard||!G.army.some(v=>v.dead)||m.n>G.tower+3))return toast('Tháp chưa mở.')
  if(m.kind==='side'&&m.n<3)G.route=1
@@ -7282,12 +7391,12 @@ async function startBoard(){
  setupView()
  root.innerHTML=`<div class="frame battle"><div id="top"></div>
  <div class="arena"><section>
- <div class="between boardhead"><div><h2>${m.title}</h2><div class="muted gap" style="margin-top:5px" id="objective"></div></div><div style="text-align:right"><b class="warm" id="turn"></b><div class="muted" id="phase"></div></div></div>
- ${B.wide?navigator50():""}<div class="boardframe"><div class="boardStack"><canvas width="${cam.w*tileSize()}" height="${cam.h*tileSize()}" id="board" class="${B.wide?'large50':''}" tabindex="0" aria-label="Chiến trường ${W} cột ${H} hàng. Dùng phím mũi tên và Enter hoặc chạm để ra lệnh"></canvas><canvas id="motion" width="0" height="0" aria-hidden="true"></canvas></div></div>
+ <div class="hud375" id="bar375"></div><div class="between boardhead"><div><h2>${m.title}</h2><div class="muted gap" style="margin-top:5px" id="objective"></div></div><div style="text-align:right"><b class="warm" id="turn"></b><div class="muted" id="phase"></div></div></div>
+ ${B.wide?navigator50():""}<div class="boardframe" id="fit375" style="--ratio:${cam.w/cam.h}"><div class="boardStack"><canvas width="${cam.w*tileSize()}" height="${cam.h*tileSize()}" id="board" class="${B.wide?'large50':''}" tabindex="0" aria-label="Chiến trường ${W} cột ${H} hàng. Dùng phím mũi tên và Enter hoặc chạm để ra lệnh"></canvas><canvas id="motion" width="0" height="0" aria-hidden="true"></canvas></div></div>
  <div id="army" class="unitbar"></div>
  </section><section class="stack"><div id="commands" class="actions"></div><div id="panel" class="panel pad">Đang dàn trận…</div>
  <div class="box stack"><div class="between"><span class="label">Quân báo</span>${btn('Nhật ký','journal()','mini')}</div><div class="muted" id="log"></div><span id="ground" class="muted"></span></div>
- </section></div></div>`
+ </section><div class="hud375" id="dock375"></div></div></div>`
  window.scrollTo(0,0)
  backgroundReady=false
  try{releaseArt()
@@ -7344,6 +7453,15 @@ function showForecast(u,v){
  <div class="between">Trúng <b>${f.hit}% (${lookup[f.hit]}%)</b></div>
  <div class="between">Chí mạng <b>${f.crit}% (${lookup[f.crit]}%)</b></div><div class="between">Khi chí mạng <b>${f.critical} HP</b></div>`}</div></div>`
 }
+function support375(u){let options=''
+  if(G.bag.herb&&u.life<u.hp)options+=btn('Thuốc ×'+G.bag.herb,"assist('herb')",'mini')
+  for(let v of team(0))if(v!==u){
+   const j=B.units.indexOf(v),d=dist(u.pos,v.pos)
+   if(has(u,'heal')&&d<=2&&v.life<v.hp)options+=btn('Trị '+v.name,"assist('heal',"+j+")",'mini act')
+   if(d===1&&has(u,'song')&&v.done&&!v.refreshed&&!has(v,'song'))options+=btn('Tiếp sức '+v.name,"assist('song',"+j+")",'mini act')
+   if(d===1&&!bonded(u,v))options+=btn('Đàm thoại · '+v.name,"assist('talk',"+j+")",'mini')
+  }
+ return options}
 function info(){
  if(aiming340())return panel340(aim340)
  let u=selected
@@ -7364,13 +7482,7 @@ function info(){
    return btn('✦ '+s.name+' · '+(why||s.cost+' sĩ khí'),'choose340('+s.j+')','mini fill '+(why?'':'act'),!!why,detail340(s))
   }).join('')
   if(from!==null)options+=btn('Hủy bước','cancelMove()','mini')
-  if(G.bag.herb&&u.life<u.hp)options+=btn('Thuốc ×'+G.bag.herb,"assist('herb')",'mini')
-  for(let v of team(0))if(v!==u){
-   const j=B.units.indexOf(v),d=dist(u.pos,v.pos)
-   if(has(u,'heal')&&d<=2&&v.life<v.hp)options+=btn('Trị '+v.name,"assist('heal',"+j+")",'mini act')
-   if(d===1&&has(u,'song')&&v.done&&!v.refreshed&&!has(v,'song'))options+=btn('Tiếp sức '+v.name,"assist('song',"+j+")",'mini act')
-   if(d===1&&!bonded(u,v))options+=btn('Đàm thoại · '+v.name,"assist('talk',"+j+")",'mini')
-  }
+  options+=support375(u)
  }
  return `<div class="banner pad ${u.i>=heroCount?'mob':''}">${portrait(u.i)}<div class="fill"><div class="label">${u.grounded?'Bộ binh':masterOf(u)?.rank||job(u).name} · Cấp ${u.lv}</div><div class="between"><h3>${u.name}</h3><b>${u.life}/${u.hp}</b></div>${gauge(u.life,u.hp,u.side?'enemy':'')}</div></div>
  <div class="pad stack">
@@ -7410,6 +7522,33 @@ function updatePart(id,html){
  const node=$(id)
  if(fragments.get(node)!==html){node.innerHTML=html;fragments.set(node,html)}
 }
+
+function sheet375(menu=false){
+ if(!B)return
+ if(menu===2){
+ if(restricted()||!selected||selected.done||selected.side)return
+ return box('Hỗ trợ','<div class="stack">'+support375(selected).replaceAll('onclick="','onclick="closeBox();')+'</div>')
+ }
+ const content=menu?'<h3>'+B.map.title+'</h3><p>'+$('objective').textContent+'</p><div class="actions">'+$('commands').innerHTML+'</div><div class="actions">'+$('top').querySelector('.actions').innerHTML+'</div><p>'+$('ground').textContent+'</p><p>'+$('log').innerHTML+'</p>'+btn('Nhật ký','journal()'):info()
+ box(menu?'Quân lệnh':'Chi tiết',content.replaceAll('onclick="','onclick="closeBox();'))
+}
+function hud375(){
+ const u=selected,a=aiming340(),row=(...v)=>'<div>'+v.join('')+'</div>',detail=btn('Chi tiết','sheet375()','short375'),alert=alerts36().length||B.rain
+ updatePart('bar375','<b>'+ (B.phase?'Địch':'Ta')+' · '+B.turn+'/'+B.map.limit+'</b>'+(B.wide?btn('−','zoom50(-1)')+btn('+','zoom50(1)')+btn('Sa bàn','plan50()','',locked):'')+btn(autoplay?'Dừng AI':alert?'⚠ Ô đỏ':'☰ Lệnh',autoplay?'toggleAI()':alerts36().length?'showWarning36()':'sheet375(true)',alert?'danger':'')+(alert||autoplay?btn('☰','sheet375(true)'):''))
+ const brief=v=>v.name+' · '+v.life+'/'+v.hp+' HP · '+v.rage+'%'
+ let h=row('<b>'+(u?brief(u):$('objective').textContent)+'</b>',detail)
+ if(a){
+ const msg=a.p<0?'Chạm ô sáng để nhắm chiêu':a.list.map(z=>z.v.name+' '+z.txt).join(' · ')||'Ngoài mục tiêu'
+ h=row('<b>'+a.s.name+'</b>',detail)+row('<strong>'+msg+'</strong>')+row(btn('Hủy chiêu','cancel340()'),btn('Thi triển · '+a.list.length,'cast340()','gold',!a.list.length))
+ }else if(u&&other&&!locked){
+ const line=(v,d)=>{const f=forecast(v,d);return '<b>'+v.name+' · '+v.life+' HP</b><small>'+(!reach(v,v.pos,d.pos)?'Không phản đòn':f.locked?'Miễn sát thương':f.damage+'×'+Math.min(wp(v).uses,f.count)+' · Trúng '+f.hit+'% · Crit '+f.crit+'%')+'</small>'}
+ h=row(line(u,other))+row(line(other,u))+row(detail,btn('Hủy','cancelMove()'),u.rage>=100?btn('★ Tuyệt kỹ','strike(true)','act'):'',btn('Tấn công','strike(false)','gold'))
+ }else if(u&&!u.side&&!u.done&&!locked){
+ h+=row(...scroll340[u.i].map(s=>{const why=reason340(u,s);return btn('<span>✦ '+s.name+'</span><small>'+(why||s.cost+' sĩ khí')+'</small>','choose340('+s.j+')','skill375 '+(why?'':'act'),!!why,detail340(s))}))
+ h+=row(from!==null?btn('Hủy bước','cancelMove()'):btn('Vùng địch','danger()',reveal?'act':''),btn('Hỗ trợ','sheet375(2)','',!support375(u)),btn('Thủ +4',"assist('wait')"),btn('Hết lượt','askPass()','gold'))
+ }else h+=row('<b>'+(locked?'Đang hành động…':u?.side?'Đang xem địch':u?'Đã hành động':'Chọn tướng trên bản đồ')+'</b>',btn('Vùng địch','danger()','',locked),btn('Hết lượt','askPass()','gold',locked))
+ updatePart('dock375',h)
+}
 function refresh(auto=false){
  if(auto||!aiming340())aim340=null
  if(!B||!$('board'))return
@@ -7420,13 +7559,14 @@ function refresh(auto=false){
    dangerCells=new Set()
    for(let u of team(1))markThreats(u)
  }
- $('top').innerHTML=header(B.map.kind==='hunt'?'Thảo phạt':B.map.kind==='side'?'Giang Đông':B.map.kind==='end'?'Tứ linh':R[G.route].name,attackControls()+btn(cin(),'cycleScenes()','',false,'Hoạt cảnh')+btn(autoplay?'Dừng AI':'Tự đánh','toggleAI()',autoplay?'danger':'',locked&&!autoplay))
+ $('top').innerHTML=header(B.map.kind==='hunt'?(G.flags[flag(B.map,'win')]?'Tái đấu':'Chính truyện'):B.map.kind==='side'?'Giang Đông':B.map.kind==='end'?'Tứ linh':R[G.route].name,attackControls()+btn(cin(),'cycleScenes()','',false,'Hoạt cảnh')+btn(autoplay?'Dừng AI':'Tự đánh','toggleAI()',autoplay?'danger':'',locked&&!autoplay))
  $('turn').textContent='Lượt '+B.turn+'/'+B.map.limit
  $('phase').textContent=B.phase?'Lượt địch':'Lượt ta'
  $('objective').textContent=objectiveLabel()+' · Địch '+team(1).length+(alerts36().length?' · Né ô đỏ trước khi hết lượt '+alerts36()[0].intent36.turn:'')+(B.rain?' · CUỒNG NỘ · Rời ô đỏ trước lượt '+B.strikeTurn+' (−32% HP)':'')
  updatePart('army',team(0).map(u=>btn(portrait(u.i)+'<span>'+u.name+'</span><em>'+(u.rage===100?'★':'')+(u.guard?'盾':'')+(u.venom?'☠':'')+(u.status==='ice'?'❄':'')+'</em>','roster50('+u.pos+')',u===selected?'act':u.done?'spent':'',locked,u.name)).join(''))
  updatePart('commands',(alerts36().length?btn('⚠ Ô đỏ ×'+alerts36().length,'showWarning36()','danger mini',locked):'')+btn('↶ Hồi ngược '+(3-(B.rewinds||0))+'/3','rewind30()','mini',locked||autoplay||!history30.length||B.rewinds>=3)+btn('Vùng địch','danger()',reveal?'act mini':'mini',locked)+btn('Hết lượt','askPass()','gold grow',locked))
  const panel=$('panel');panel.className='panel';updatePart('panel',info())
+ hud375()
  updatePart('log',B.log.slice(-3).join('<br>'))
  hover(cursor)
 }
@@ -7439,7 +7579,7 @@ async function tap(p){
   let a=positions(selected,u,reachMap)
   if(!a.length){if(from!==null)return toast('Ngoài tầm. Hủy bước để di chuyển lại.');selected=u;other=null;reveal=true;refresh();return toast('Ngoài tầm. Đã hiện vùng uy hiếp của địch.')}
   if(a[0]!==selected.pos)await moveTo(a[0])
-  other=u;refresh();warmDuel(selected,u);if(matchMedia('(max-width:760px)').matches)$('panel').scrollIntoView({block:'nearest'});return
+  other=u;refresh();warmDuel(selected,u);return
  }
  if(u){selected=u;other=null;reveal=true;refresh();return}
  if(reachMap.has(p)&&from===null){await moveTo(p);refresh();return}
@@ -7622,6 +7762,7 @@ function speak(u,line){
 function briefing(){
  if(B.scripted){
  const m=B.map,s=stories37[m.k],a=words373(s?.pre||(m.k===55?[]:tower37[m.k-51])||[])
+ if(m.kind==='hunt'&&!G.flags[flag(m,'win')])a.push(...seals378[m.k-58].slice(2))
  B.dialogs.push(...a);save()
  return box(m.title,'<div class="stack"><p>'+m.plot+'</p><b class="warm">'+mission37()+' · '+m.limit+' lượt</b><p>'+tips37()+'</p><small>Quân ta · '+team(0).map(v=>v.name).join(', ')+'<br>Địch · '+m.boss+' cùng '+(team(1).length+B.queues.length-1)+' thuộc hạ</small>'+lines37(a)+btn('Tiến quân','closeBox()','gold big')+'</div>')
  }
@@ -7730,7 +7871,7 @@ function archive30(i=0,inBattle=false){
  box('Chuyện bên quân trướng · '+(i+1)+' / '+tales30.length,'<div class="stack">'+row(a,s)+row(b,t)+'<div class="actions">'+btn('‹ Trước','archive30('+((i+35)%36)+')')+btn('Tiếp ›','archive30('+((i+1)%36)+')','gold')+'</div></div>')
 }
 
-Object.assign(window,{showWarning36,book35,choose340,cast340,cancel340,plan50,zoom50,jump50,roster50,toggleMeter,togglePerformance,exportOld,archive30,rewind30,sellLoot,swapTrait,switchMusic,toggleCritStyle,hunt,bossDemo,showcase,pickEnemy,pickDuel,setGroup,demonstrate,home,options,guide,resume,closeBox,exportSave,openSave,confirmRetreat,retreat,audioToggle,newGame,createGame,pickFirst,mode,camp,council,meet,rescue,world,forkWay,toggleParty,market,buy,armyList,inspect,equip,useItem,launch,tap,journal,toggleAI,cycleScenes,pace,danger,askPass,pass,cancelMove,assist,strike,skipScene:()=>{skip=true}})
+Object.assign(window,{finale378,sheet375,showWarning36,book35,choose340,cast340,cancel340,plan50,zoom50,jump50,roster50,toggleMeter,togglePerformance,exportOld,archive30,rewind30,sellLoot,swapTrait,switchMusic,toggleCritStyle,hunt,bossDemo,showcase,pickEnemy,pickDuel,setGroup,demonstrate,home,options,guide,resume,closeBox,exportSave,openSave,confirmRetreat,retreat,audioToggle,newGame,createGame,pickFirst,mode,camp,council,meet,rescue,world,forkWay,toggleParty,market,buy,armyList,inspect,equip,useItem,launch,tap,journal,toggleAI,cycleScenes,pace,danger,askPass,pass,cancelMove,assist,strike,skipScene:()=>{skip=true}})
 dlg.addEventListener('cancel',e=>{if(dlg.dataset.fixed==='1')e.preventDefault()})
 dlg.addEventListener('click',e=>{if(e.target===dlg&&dlg.dataset.fixed!=='1'){let b=dlg.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)closeBox()}})
 document.addEventListener('pointerdown',unlockSound,true)

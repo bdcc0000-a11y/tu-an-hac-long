@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="vi">
-<meta charset="utf-8"><link rel="manifest" href="app.webmanifest"><meta name="theme-color" content="#261a1d"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Tứ Ấn Hắc Long · V3.6.0 Mobile</title>
+<meta charset="utf-8"><link rel="manifest" href="app.webmanifest"><meta name="theme-color" content="#261a1d"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Tứ Ấn Hắc Long · V3.7.3 Mobile</title>
 <style>
 :root{color-scheme:dark;--paper:#f8edce;--text:#d9d3ca;--gold:#f5ca7c;--accent:#81e8be;--br:#71583a;--line:#ffffff23;--dim:#bcbac2;--sky:#77dcff;--red:#ff8f7c;--p:#121522;--back:#090b14;--coat:url('art/cover.webp')}
 *{box-sizing:border-box}html{min-height:100%;background:#090b14}body{margin:0;min-height:100svh;background:#080b17;color:var(--paper);font:16px/1.45 system-ui,"Segoe UI",sans-serif}
@@ -184,6 +184,7 @@ button,canvas,.unitbar img{user-select:none;-webkit-user-select:none;-webkit-tap
  .mobileGame .duelbar button{min-height:36px}
  .mobileGame .duelbar #ticker{overflow-wrap:anywhere}
 }
+.line373{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #d7b16d26}.line373 img{width:56px;height:62px;flex:none;object-fit:contain;image-rendering:pixelated}.line373 p{margin:0;line-height:1.55}.dialogBody details summary{cursor:pointer}.dialogBody details p{line-height:1.55}
 </style>
 <body>
 <main id="game"></main><dialog id="dlg"></dialog><div id="snack" role="status"></div>
@@ -3584,8 +3585,8 @@ const ART=[{"id":"quan_vu","index":0,"name":"Quan Vũ","faction":"Thục","weapo
                                                                                                                                                 
                                                            
 const R=[
- {id:'shu',name:'Thục Hán',short:'Thục',hero:13,members:[13,0,1,3,4,10,12],sigil:'Thanh Long',sword:'Nhân Hoàng Kiếm',tag:'Nghĩa quân khai lộ',brief:'Chọn người đồng hành, cứu dân qua ải và tìm kẻ đã bán đứng nghĩa quân.',c:'#79e5b0'},
- {id:'wu',name:'Đông Ngô',short:'Ngô',hero:14,members:[14,16,8,7,20,21,22],sigil:'Chu Tước',sword:'Hải Triều Kiếm',tag:'Viễn chinh sông nước',brief:'Theo dòng Trường Giang, mở kho báu và chinh phục năm tầng Thái Hư Huyễn Tháp.',c:'#ff8d65'},
+ {id:'shu',name:'Thục Hán',short:'Thục',hero:13,members:[13,0,1,3,4,10,12],sigil:'Thanh Long',sword:'Nhân Hoàng Kiếm',tag:'Nghĩa quân khai lộ',brief:'Lưu Bị cùng Quan Vũ và Trương Phi phá vòng vây cứu dân Trác Quận.',c:'#79e5b0'},
+ {id:'wu',name:'Đông Ngô',short:'Ngô',hero:14,members:[14,16,8,7,20,21,22],sigil:'Chu Tước',sword:'Hải Triều Kiếm',tag:'Viễn chinh sông nước',brief:'Cắm lại cờ Giang Đông, truy dấu Tạ Thanh trên biển và giữ chuông Đại Kiều.',c:'#ff8d65'},
  {id:'wei',name:'Tào Ngụy',short:'Ngụy',hero:5,members:[5,6,11,15,17,18,19],sigil:'Huyền Vũ',sword:'Trấn Bắc Kiếm',tag:'Chính biến đêm dài',brief:'Lần theo mật chiếu, phá nghi trận trong cung và đối đầu với đội phi long.',c:'#8dbaff'},
  {id:'qun',name:'Quần Hùng',short:'Quần',hero:9,members:[9,2,26,24,23,25,27],sigil:'Bạch Hổ',sword:'Phá Quân Kiếm',tag:'Hán thất lưu vong',brief:'Đưa mật ấn khỏi kinh đô. Tập hợp hào kiệt giữa vòng vây của Hắc Đạo.',c:'#dfabff'}
 ]
@@ -3803,7 +3804,7 @@ const tales=[
 'Tuyết phủ Từ Châu|hill|exit|Mật sứ giấu mảnh ngọc trong áo choàng. Đưa chủ soái tới trạm dịch trước khi quân truy kích tới.',
 'Huyết thư trên lụa|hall|clear|Có kẻ viết mật lệnh bằng nét bút của Lưu Bị. Đừng để một tên giữ ngục nào mang thư ra ngoài.',
 'Cửa đá Bạch Hà|river|boss|Đô đốc Tạ Uyên đã mở đường tắt cho địch, dùng cờ cũ gọi kỵ binh đánh úp hậu quân. Hãy giữ sườn tây khi tiến về phía hắn.',
-'26A · Hẻm Thanh Phong|hill|exit|Theo lời người tiều phu, đi qua rừng trong đêm. Địch ở lối ra có kỵ binh, hãy giữ đội hình thật chặt.',
+'7A · Hẻm Thanh Phong|hill|exit|Theo lời người tiều phu, đi qua rừng trong đêm. Địch ở lối ra có kỵ binh, hãy giữ đội hình thật chặt.',
 'Gương vỡ thành Đô|hall|ritual|Tấm gương đồng hút sinh khí cả thành. Dập cả hai mắt trận trước khi nó thức dậy.',
 'Chặn sóng Trường Bản|river|hold|Thuyền đã ra khơi. Không ai được lui khỏi bờ khi mái chèo cuối chưa khuất.',
 'Vết chân rồng|wood|clear|Dưới rễ cây nghìn tuổi, toán giữ ngọc lần đầu hiện nguyên hình.',
@@ -3864,7 +3865,7 @@ function buildMap(line       ,r       ,n       ,seed       ,kind='story')       
  const [title,area,goal,plot]=line.split('|')
  return {id:'map_'+kind+'_'+R[r].id+'_'+(n+1),title,area,goal,plot,r,n,seed,limit:goal==='final'?20:goal==='hold'?4+Math.floor(n/5):goal==='exit'?9:15,kind}
 }
-const Maps=[...tales.flatMap((ls,r)=>ls.map((l,n)=>buildMap(l,r,n,1+n*7+r*71))),...bonus.map((l,n)=>buildMap(l,1,n,201+n*17,'side')),buildMap('26B · Hạ lưu Bạch Hà|river|boss|Theo thuyền buôn tiến thẳng vào doanh trại. Đánh bại tướng giữ bến để thu hồi lương thảo.',0,6,362,'fork'),buildMap('Cửu U · Huyết vũ|void|final|Bốn soái giữ bốn thanh thánh kiếm. Mỗi người phải đánh trúng Hắc Long bằng thánh kiếm của mình để phá một tầng giáp. Hạ nó trước khi trời đổ mưa máu.',0,0,999,'end')]
+const Maps=[...tales.flatMap((ls,r)=>ls.map((l,n)=>buildMap(l,r,n,1+n*7+r*71))),...bonus.map((l,n)=>buildMap(l,1,n,201+n*17,'side')),buildMap('7B · Hạ lưu Bạch Hà|river|boss|Theo thuyền buôn tiến thẳng vào doanh trại. Đánh bại tướng giữ bến để thu hồi lương thảo.',0,6,362,'fork'),buildMap('Cửu U · Huyết vũ|void|final|Bốn soái giữ bốn thanh thánh kiếm. Mỗi người phải đánh trúng Hắc Long bằng thánh kiếm của mình để phá một tầng giáp. Hạ nó trước khi trời đổ mưa máu.',0,0,999,'end')]
 for(const [j,b] of tyrants.entries()){
  const m=buildMap(b[1]+'|'+b[5]+'|boss|'+b[3]+' · '+b[4],0,j,411+j*13,'hunt')
  m.id='map_hunt_'+b[0];m.limit=12
@@ -3890,11 +3891,11 @@ const maps30=new Map                 ([
  [26,['Quan Độ · Ô Sào','...ff...#...../.....f..#..ff./..#.....#...../..#..vv....ff./.....##...#.../..ff.##...#.../.....ff......./..#....f.vv.../..#..ff..##.../.....f........']],
  [28,['Hợp Phì · Tiêu Diêu Tân','...~.....f..../...~..ff....../...=......vv../...~.~~~~~..../...~.~...~..../...~.=...=..../...~.~.f.~..../...~.~~~~~..../...=......ff../...~..........']],
  [34,['Hai cửa Hứa Đô','.....#...#..../.....#...#..../.....#......../...f...v.#..../.....#...#..../.....#...#..../.....#.v....../.........#..../.....#...#..../.....#...#....']],
- [51,['Thái Hư · Chuông','....#....#..../....#....#..../.........#..../....#.##....../....#....#..../....#....#..../......##.#..../....#........./....#....#..../....#....#....']],
- [52,['Thái Hư · Ảnh','...##....##.../.......#....../...##..#..#.../...#......#.../......##....../......##....../...#......#.../...#..#..##.../......#......./...##....##...']],
- [53,['Thái Hư · Kính','......##....../..##......##../.....#..#...../.....#..#...../...#......#.../...#......#.../.....#..#...../.....#..#...../..##......##../......##......']],
- [54,['Thái Hư · Vũ','....#.#..#..../......#..#..../....#........./....#.#..#..../..#...#....#../..#....#...#../....#..#.#..../.........#..../....#..#....../....#..#.#....']],
- [55,['Thái Hư · Hồn','...#......#.../...#.####.#.../.....#..#...../...#......#.../...#..##..#.../...#..##..#.../...#......#.../.....#..#...../...#.####.#.../...#......#...']],
+ [51,['Hoàn Hồn · Chuông','....#....#..../....#....#..../.........#..../....#.##....../....#....#..../....#....#..../......##.#..../....#........./....#....#..../....#....#....']],
+ [52,['Hoàn Hồn · Ảnh','...##....##.../.......#....../...##..#..#.../...#......#.../......##....../......##....../...#......#.../...#..#..##.../......#......./...##....##...']],
+ [53,['Hoàn Hồn · Kính','......##....../..##......##../.....#..#...../.....#..#...../...#......#.../...#......#.../.....#..#...../.....#..#...../..##......##../......##......']],
+ [54,['Hoàn Hồn · Vũ','....#.#..#..../......#..#..../....#........./....#.#..#..../..#...#....#../..#....#...#../....#..#.#..../.........#..../....#..#....../....#..#.#....']],
+ [55,['Hoàn Hồn · Hồn','...#......#.../...#.####.#.../.....#..#...../...#......#.../...#..##..#.../...#..##..#.../...#......#.../.....#..#...../...#.####.#.../...#......#...']],
  [57,['Đài Tứ Ấn','....#....#..../............../..#...##...#../....#....#..../............../............../....#....#..../..#...##...#../............../....#....#....']]
 ])
 for(const [i,[title]] of maps30){Maps[i].title=title;if(!['hold','final'].includes(Maps[i].goal))Maps[i].limit+=3}
@@ -3909,9 +3910,566 @@ const Terrain=['Đồng cỏ','Đồng hoa','Đường đất','Sông','Rừng',
 const defense=(t       )=>t===6?3:[4,7,10].includes(t)?1:0
 const avo=(t       )=>t===4?20:t===6?15:[7,10].includes(t)?10:0
 // Route graphs in local coordinates. Rotate the deployment axis together with the roads.
-function needsOrder(m){return [6,10,19,22,31,41,42,50].includes(Maps.findIndex(v=>v.id===m.id))}
+function needsOrder(m){return [50].includes(Maps.findIndex(v=>v.id===m.id))}
 function gateLocked(){return B.wide&&B.orderGate&&!B.camps.some(c=>c.closed)}
 for(let m of Maps)if(needsOrder(m))m.limit+=5
+const [stories37,meet37,ends37,hunts37,tower37,camp37,storyX]=[{"0": {"key": "SHU_01", "title": "Khói lửa Trác Quận", "plot": "Người lính nhận dây dưới gầm cầu là Mã Hạc. Hắn buộc dây vào càng xe, đẩy đứa bé lên bờ rồi giật chốt. Xích sắt căng ngang lối. Đoàn người phía sau dồn tới, lửa bén vào mui xe cuối cùng.", "obj": "Hạ Mã Hạc để mở cầu cho dân qua sông", "pre": ["Lưu Bị: \"Trác Quận là quê cũ của ta. Không thể để dân lành bị dồn vào biển lửa ngay trước mắt!\"", "Trương Phi: \"Tên khốn giữ cầu kia dám treo cờ đen giữa đầu cầu! Đại ca, để ta ra vặn cổ hắn mở đường!\"", "Quan Vũ: \"Cẩn thận, Tam đệ. Khói đêm nay có mùi tro rất lạ… không phải lửa cướp bóc thường đâu.\"", "Mã Hạc: \"Lưu Huyền Đức! Ngươi dám hứa đứa bé vừa qua cầu sẽ không phải cầm giáo cho ngươi không?\""], "post": ["Mã Hạc: (Vẫn giữ lấy đầu dây.) \"Kéo đi… Còn một xe nữa.\"", "Quan Vũ: \"Hắn chết rồi mà mắt vẫn mở trừng nhìn về phương Nam. Đại ca, trong người hắn không có lấy một nén bạc — chỉ có một mảnh gương đồng vỡ.\"", "Lưu Bị: \"Giữ lấy mảnh gương. Ghi tên hắn vào sổ những người kéo xe.\"", "Quan Vũ: \"Còn sổ những kẻ chặn cầu?\"", "Lưu Bị: (Cúi xuống gỡ từng ngón tay Mã Hạc khỏi sợi dây.) \"Cũng ghi.\""], "mid": {"t2": ["Trinh sát Thục: \"Báo chủ công! Phía đông cầu có toán áo đen dùng lửa dầu chặn đường dân!\""], "ward": ["Trinh sát Thục: \"Đoàn dân bờ nam vừa có người ngã xuống! Chủ công, áp sát giữ quân trong 1 ô quanh họ để che chắn ngay!\""], "boss": ["Mã Hạc: \"Ta thấy nó ở Trường Bản. Nó mặc áo lính của ngươi. Ta lật nó lên mới nhận ra cái sẹo ở bàn tay.\"", "Lưu Bị: \"Ta không biết mười năm nữa nó sẽ làm gì. Ta biết sau lưng nó đang có lửa. Vân Trường, chém xích! Đừng phạm vào ván cầu!\""]}, "turns": {}}, "1": {"key": "SHU_02", "title": "Gạo cứu Bình Nguyên", "plot": "Thành Bình Nguyên im phăng phắc như bãi tha ma. Trong thành vẫn còn ba kho lương, nhưng chừng nào lá cờ đen trên vọng lâu chưa ngã xuống, dân đói thà chết trong nhà chứ không dám bước ra một bước.", "obj": "Hạ Cờ Đen trên vọng lâu và giữ nguyên ít nhất 2/3 kho lương.", "pre": ["Trương Phi: \"Bọn Hắc Đạo giết người kiểu gì mà dân cả thành co rúm không dám ló mặt ra nhận gạo?\"", "Lưu Bị: \"Chúng không chỉ cướp lương — chúng gieo nỗi sợ. Phải chặt gãy cột cờ đen kia trước khi lửa bén tới ba kho gạo!\"", "Tôn Quỷ (Boss): \"Đốt sạch đi! Để dân Bình Nguyên no bụng hôm nay, ngày mai họ sẽ cầm giáo theo Lưu Bị đi chết!\""], "post": ["Trương Phi: \"Khoan đã đại ca! Mấy bao gạo trong kho này có đóng dấu Đồn điền phương Bắc — chẳng phải đất của Tào Tháo sao?\"", "Lưu Bị: (Nhíu mày) \"Dân binh phương Bắc đã lén chuyển gạo qua sông cứu Bình Nguyên… Xem ra trong thiên hạ này, kẻ muốn cứu dân không chỉ có mình ta.\""], "mid": {"t3": ["Trinh sát Thục: \"Báo! Địch đang châm đuốc áp sát kho lương phía Tây!\""], "ward": ["Trinh sát Thục: \"Lửa đã bén vào mái kho gạo rồi! Không áp sát che chắn kịp, dân Bình Nguyên sẽ chết đói mất!\""], "win": ["Quan Vũ: \"Cờ đen đã gãy! Dân chúng đang mở cửa bước ra — dồn quân ép chết tên chỉ huy!\""]}, "turns": {}}, "2": {"key": "SHU_03", "title": "Ba hồi trống", "plot": "Đoàn xe cuối cùng đang nghiến bánh qua khe núi hẹp. Trống rút quân phải gõ đủ ba hồi, quân hậu vệ mới được phép rời trận địa.", "obj": "Giữ Lưu Bị sống sót và chặn địch qua khe núi đủ 8 lượt (3 hồi trống rút quân).", "pre": ["Quan Vũ: \"Kỵ binh Hắc Đạo đuổi sát lưng rồi. Khe núi hẹp, ta và Tam đệ sẽ đứng đầu ải cản chúng.\"", "Triệu Vân (phi ngựa từ sườn núi tới): \"Lưu sứ quân! Thường Sơn Triệu Tử Long đến trợ chiến! Ta thấy khói lửa từ Bình Nguyên, xin cho phép ta bọc hậu cho đoàn xe dân lành!\"", "Lưu Bị: \"Gặp được Tử Long giữa lúc nguy nan thật là phúc của dân! Nghe lệnh: chưa đủ ba hồi trống, không một ai được lùi nửa bước!\""], "post": ["Quân báo: \"Hồi trống thứ ba vang rồi! Toàn bộ đoàn xe đã an toàn!\"", "Lưu Bị: \"Triệu Vân, cảm tạ tráng sĩ. Nhưng ta vừa nhặt được một mảnh ngọc vỡ dưới xác tên tướng địch… nó nóng rực như vừa nhúng máu.\"", "Triệu Vân: \"Sứ quân, phía trước ngã tư sông có bốn người áo xám đang đốt đèn chờ ngài.\""], "mid": {"t3": ["Quân báo: \"Hồi trống thứ nhất đã điểm! Một phần ba đoàn xe đã thoát khỏi khe núi!\""], "t6": ["Lục Nham (Boss): \"Tăng tốc kỵ binh! Không được để Lưu Bị mang mảnh ngọc thứ nhất rời khỏi đây!\""], "boss": ["Triệu Vân: \"Ngươi đeo mặt nạ sắt, nhưng thế thương của ngươi… sao giống hệt thương pháp của chính quân Hán?\"", "Lục Nham: \"Càng giết bọn ta, các ngươi càng nuôi lớn thứ nằm dưới lòng đất thôi!\""]}, "turns": {}}, "3": {"key": "SHU_04", "title": "Tuyết phủ Từ Châu", "plot": "Tuyết rơi trắng xóa Từ Châu. Một mật sứ áo choàng đẫm máu vừa mang mảnh ngọc thứ hai chạy về, sau lưng là bầy truy kích không để lại dấu chân trên tuyết.", "obj": "Đưa Lưu Bị và Mật sứ tới Trạm Dịch trước khi quân truy kích tiêu diệt.", "pre": ["Mật sứ Từ Châu: (Thở dốc) \"Lưu sứ quân… mảnh ngọc ở trong lớp lót áo ta… bọn chúng giết sạch cả trạm gác rồi…\"", "Quan Vũ: \"Khoan đã! Vết chém trên vai ngươi… mảnh và sắc, là kiểu đao pháp của thủy binh Giang Đông!\"", "Trương Phi: \"Cái gì? Quân Đông Ngô cấu kết với Hắc Đạo móc lốp chúng ta sao?\"", "Lưu Bị: \"Khoan kết luận vội! Đưa mật sứ về Trạm Dịch trước, tuyết dày rồi, địch đang khép vòng vây!\""], "post": ["Mật sứ (trao ngọc rồi ngất đi): \"Không phải… Đông Ngô đâu… kẻ chém ta khóc khi vung đao… hắn bảo… đừng để Tứ Ấn hội tụ…\"", "Quan Vũ: \"Khóc khi vung đao sao? Hắc Đạo rốt cuộc là thứ quái quỷ gì?\""], "mid": {"t3": ["Sát thủ Tuyết Ảnh (Boss): \"Giao mật sứ ra! Nếu mảnh ngọc đó chạm tay Lưu Bị, máu Từ Châu sẽ chảy không dứt!\""], "ward": ["Mật sứ Từ Châu: (Ôm vết thương gục nhẹ) \"Lưu sứ quân… đừng tách xa ta quá một ô, thích khách đang nhằm vào mảnh ngọc!\""], "near": ["Triệu Vân: \"Thấy mái trạm dịch rồi! Chủ công đi sát sau lưng ta!\""]}, "turns": {}}, "4": {"key": "SHU_05", "title": "Huyết thư trên lụa", "plot": "Trong đại lao Từ Châu xuất hiện những phong huyết thư đóng ấn Lưu Bị, ra lệnh đốt kho lương và bỏ mặc dân chúng. Điều đáng sợ hơn: nét bút trên lụa giống nét chữ Lưu Bị đến từng vết chấm.", "obj": "Hạ cả 3 tên giữ ngục mang thư trước khi bất kỳ tên nào thoát ra cổng Nam, sau đó hạ Trần Âm.", "pre": ["Pháp Chính: \"Lưu sứ quân! Tại hạ Pháp Chính. Đại lao phía bắc vừa có biến — ba tên cai ngục đang mang huyết thư giả danh ngài phát đi khắp các quận!\"", "Lưu Bị: \"Giả danh ta? Nét chữ của ta có thói quen hơi lệch ở nét phẩy vì vết thương cổ tay năm xưa, làm sao giả được?\"", "Pháp Chính: \"Đó mới là chỗ rùng rợn… bản sao ta vừa chặn được có đúng vết run ở cổ tay phải của ngài! Không thể để chúng mang nửa còn lại ra khỏi cổng!\""], "post": ["Pháp Chính: \"Tấm lụa này không chỉ giống nét bút — mực viết là máu khô… và ở góc rách có ghi niên hiệu của hai mươi năm sau.\"", "Trương Phi: \"Hai mươi năm sau? Ý tiên sinh là bọn Hắc Đạo bị điên hay chúng từ tương lai chui về?\"", "Lưu Bị: (Nhìn bàn tay phải mình khẽ run) \"Cất kín tấm lụa. Pháp Chính tiên sinh, xin hãy ở lại bên ta — ta cần người đầu óc tỉnh táo hơn lúc này.\""], "mid": {"t2": ["Trinh sát Thục: \"Báo! Một tên giữ ngục đang chạy sát tường đông về phía cổng thoát!\""], "letter": ["Pháp Chính: \"Bức lụa bị xé làm đôi! Nửa kia đã bị truyền về phương Bắc rồi…\""], "boss": ["Trần Âm: \"Ngài còn chưa nhận ra chữ của chính mình sao, Chiêu Liệt Hoàng Đế? Ngài tự viết bản án này bằng máu ở Di Lăng rồi gửi ngược về đây đấy!\"", "Lưu Bị: \"Chiêu Liệt Hoàng Đế? Ta chỉ là một kẻ bán dép cỏ, ngươi đang nói sảng gì vậy?\""]}, "turns": {}}, "5": {"key": "SHU_06", "title": "Cửa đá Bạch Hà", "plot": "Đô đốc Tạ Uyên — người từng cùng nghĩa quân mở đường qua sông — bất ngờ phất ngọn cờ cũ gọi kỵ binh Hắc Đạo đánh úp vào sườn tây. Cửa đá Bạch Hà biến thành cái bẫy chết người.", "obj": "Giữ vững sườn Tây không để hậu quân vỡ và hạ Đô đốc Tạ Uyên.", "pre": ["Pháp Chính: \"Không ổn rồi! Đô đốc Tạ Uyên đã mở đường tắt cửa đá! Hắn dùng đúng cờ lệnh cũ của ta để dẫn kỵ binh địch chọc vào hậu quân!\"", "Hoàng Trung (cầm đại đao đứng chắn sườn Tây): \"Lão phu Hoàng Trung xin giữ sườn tây! Kẻ nào dám bán đứng đồng đội, bước qua đao lão trước!\"", "Lưu Bị: \"Tạ Uyên! Ta chưa từng bạc đãi ngươi, vì sao ngươi nhận vàng Hắc Đạo?\"", "Tạ Uyên (Boss): \"Nhận vàng? Ha ha ha… Lưu sứ quân, ngài thật sự nghĩ ta bán mạng cả nhà chỉ vì vài nén vàng sao?\""], "post": ["Tạ Uyên: (Xé dải cờ làm đôi dọc theo đường khâu.) \"Cờ này thằng út may. Nó dặn, khi nào hết giặc, đem về vá buồm.\"", "@315|Tạ Uyên: \"Gửi nửa không dính máu cho nó. Nửa kia… ta xin giữ.\"", "@316|Tạ Uyên: \"Giờ nhà ta còn ai biết vá buồm?\"", "Hoàng Trung: \"Chủ công, lục người hắn chẳng có một đồng vàng nào. Chỉ có bức tranh than vẽ một bãi sông chất đầy xác trẻ con.\"", "Lưu Bị: (Lặng người) \"Chôn cất Tạ Uyên tử tế. Tiến về phía trước — ta phải tự mắt thấy tấm gương ở Thành Đô.\""], "mid": {"t2": ["Hoàng Trung: \"Kỵ binh địch đổ xuống rồi! Cung thủ theo ta khóa hẹp khe đá!\""], "ward": ["Hoàng Trung: \"Hậu quân sườn tây vừa trúng đòn tập kích! Dồn quân vào trong 1 ô quanh điểm hậu cần ngay!\""], "boss": ["Tạ Uyên: \"Trong tấm gương ở Thành Đô, ta đã thấy rồi! Ngài cứu dân hôm nay… để mười năm sau bắt con trai họ kéo xe lương lên Kỳ Sơn chết rét, đẩy vợ con họ ra Trường Bản làm mồi cho kỵ binh!\"", "Lưu Bị: \"Tương lai chưa từng xảy ra, ta tuyệt đối không để chuyện đó thành sự thật!\"", "Tạ Uyên: \"Lần nào ngài cũng thề đúng câu đó…\""]}, "turns": {}}, "6": {"key": "SHU_07A", "title": "Hẻm Thanh Phong", "plot": "Theo lời người tiều phu, nghĩa quân luồn qua Hẻm Thanh Phong trong đêm sương. Giữa rừng già vắng lặng, một tàn trại còn ấm tro lửa hiện ra — dấu vết của một vị khách mặc áo mưa vừa rời đi.", "obj": "Đưa Lưu Bị thoát qua lối ra rừng và phá tan đội kỵ binh phục kích.", "pre": ["Pháp Chính: \"Khoan đã, tro bếp ở đây còn ấm. Có một kiếm khách độc hành vừa cắm trại ở đây… trên thân cây có vết chém của Phương Thiên Họa Kích?\"", "Triệu Vân: \"Phía lối ra có tiếng vó ngựa! Kỵ binh Hắc Đạo đã giăng lưới sẵn rồi!\""], "post": ["Lưu Bị: \"Dù vị khách trong mưa đó là ai… hắn dường như đang đi tìm cùng một sự thật với chúng ta.\""], "mid": {"t3": ["Hắc Phong (Boss): \"Kẻ dẫn đường kia đã báo tin cho ta rồi! Nộp mảnh ngọc ra!\""], "down": ["Hoàng Trung: \"Không phải tiều phu phản bội — trên ngực tên tướng địch có một mũi kích gãy từ trước. Có kẻ bí ẩn nào đó đã vừa chém bị thương quân địch ngay trước khi ta tới!\""]}, "turns": {}}, "56": {"key": "SHU_07B", "title": "Hạ lưu Bạch Hà", "plot": "Nghĩa quân cải trang theo thuyền buôn xuôi Hạ lưu Bạch Hà, đánh thẳng vào bến nước của Hắc Đạo. Dưới làn sương dày, những chiếc thuyền gỗ không người lái lặng lẽ trôi dạt về phương Đông.", "obj": "Hạ Chu Liêm và thu hồi 2 kho lương thảo.", "pre": ["Quan Vũ: \"Nhìn kìa, Đại ca! Ba chiếc thuyền không người trôi từ thượng nguồn Hoàng Hà xuống, chất đầy phù đen và giáp trụ dính máu… chúng đang trôi thẳng về phía Giang Đông!\"", "Chu Liêm (Boss): \"Kẻ nào dám đột nhập bến Bạch Hà? Đốt hết lương thảo, đừng để một hạt gạo rơi vào tay Lưu Bị!\""], "post": ["Pháp Chính: \"Giáp cấm quân Hứa Đô trôi qua Bạch Hà xuống tận Ngô Quận… Hứa Đô vừa xảy ra đại biến, và cả bốn phương đang bị kéo chung vào một dòng nước.\""], "mid": {"s1": ["Trương Phi: \"Đoạt được lương rồi! Áo giáp trên mấy con thuyền ma kia là giáp cấm quân Hứa Đô!\""]}, "turns": {}}, "7": {"key": "SHU_08", "title": "Gương vỡ thành Đô", "plot": "Giữa quảng trường Thành Đô, một tấm gương đồng khổng lồ đang hút cạn sinh khí cả thành, khiến dân chúng chìm vào giấc ngủ mộng du. Hai mắt trận đỏ rực xoay tròn trước mặt gương.", "obj": "Phá hủy cả 2 Mắt Trận chậm nhất lượt 10 (trước khi Gương Đồng thức tỉnh hoàn toàn), rồi hạ Lữ Huyền.", "pre": ["Gia Cát Lượng (phất quạt bước ra): \"Lưu sứ quân, tại hạ Gia Cát Lượng. Tấm gương kia không phải yêu vật bình thường — nó được đúc từ cùng một khối đồng ở tầng Kính của Tháp Hoàn Hồn, nối thẳng với Hứa Đô!\"", "Quan Vũ: \"Khổng Minh tiên sinh! Mặt gương đang hiện hình ảnh gì vậy… Sao ta thấy… tuyết rơi trên Mạch Thành, và đầu của chính ta?\"", "(Gương lướt qua một mái chèo bọc vải trắng. Trên vải có vết mực hình con cá. Quan Vũ đưa tay chạm, hình ảnh vỡ tan.)", "Trương Phi: \"Nhị ca đừng nhìn vào gương! Nó chiếu ảo giác giết người đấy!\"", "Gia Cát Lượng: \"Không phải ảo giác — đó là vết sẹo của những kiếp đã qua! Phải đập nát hai mắt trận ngay trước khi nó mở cửa nối thẳng xuống Cửu U!\""], "post": ["Lưu Bị: (Nhìn mảnh gương đồng vỡ nát dưới chân, giọng trầm xuống) \"Trong gương vừa rồi… ta thấy mình khóc đến cạn nước mắt vì báo thù cho Nhị đệ và Tam đệ, đốt sạch sinh mạng mấy vạn lính trẻ…\"", "Gia Cát Lượng: \"Vậy thì chủ công càng không thể dừng lại. Muốn không giẫm lên vết xe đổ trong gương, ta phải đi tận Cửu U xem ai là kẻ đúc ra tấm gương này.\""], "mid": {"s1": ["Gia Cát Lượng: \"Một mắt trận đã tắt! Nhưng nhìn góc trên mặt gương kìa — có một vết nứt sẵn từ phương Bắc… Tào Tháo cũng vừa đập vỡ tấm gương ở Hứa Đô!\""], "s2": ["Lữ Huyền (Boss): \"Dù đập vỡ gương, những gì các ngươi vừa thấy trong đó vẫn sẽ xảy ra! Trại lửa bảy trăm dặm Di Lăng đang chờ ngươi, Lưu Bị!\""]}, "turns": {}}, "8": {"key": "SHU_09", "title": "Chặn sóng Trường Bản", "plot": "Sông Trường Bản dậy sóng đen. Ba con thuyền chở dân chạy nạn vừa rời bờ, còn phía sau lưng nghĩa quân là biển thiết kỵ Hắc Đạo tràn xuống như thác đổ. Không ai được lùi một bước khi mái chèo cuối chưa khuất sương.", "obj": "Không để bất kỳ địch nào chạm mép nước và giữ toàn bộ quân sống sót cho đến hết Lượt 7 (khi mái chèo cuối khuất bóng).", "pre": ["Trương Phi: \"Bờ sông này để Trương Dực Đức đứng chắn! Đứa nào muốn bắn thuyền dân, bước qua xác ta trước!\"", "Triệu Vân: \"Chủ công lên bờ cát phía sau chỉ huy! Ta và Nhị tướng quân sẽ chặn hai cánh!\"", "Lưu Bị: \"Không! Ta sẽ đứng ngay trên bờ cùng anh em! Thuyền dân chưa khuất, Lưu Bị không rời một tấc!\""], "post": ["Gia Cát Lượng: \"Mái chèo cuối cùng đã khuất bóng trong sương. Chủ công, rút quân được rồi!\"", "Triệu Vân: \"Dân chúng đã xuôi sông an toàn. Ít nhất đêm nay, lời tiên tri trong gương Thành Đô đã không thắng được chúng ta.\""], "mid": {"t3": ["Trinh sát Thục: \"Báo! Thuyền thứ nhất đã vượt qua vùng sương mù! Cung thủ địch đang tiến ra bãi đá!\""], "t5": ["Ông lái đò: \"Bờ Bắc có nhà con gái tôi. Đêm nào thấy ba ngọn đèn, các vị cứ chờ thêm một nhịp!\"", "(Một bàn tay có sẹo gõ thêm tiếng thứ tư. Chủ nhân bàn tay mặc áo vải, đang chèo chiếc đò cuối.)", "Lưu Bị: (Nhìn mảnh gương.) \"Mã Hạc, lần này ngươi nhìn nhầm áo rồi.\""], "boss": ["Hắc Tiêu: \"Cứu họ làm gì? Rồi chính trận chiến của các ngươi cũng sẽ nuốt sống họ thôi!\""]}, "turns": {}}, "9": {"key": "SHU_10", "title": "Vết chân rồng", "plot": "Dưới rễ cây cổ thụ nghìn tuổi là một vết chân rồng khổng lồ in sâu xuống đá. Toán giữ ngọc của Hắc Đạo lần đầu bỏ áo choàng đen, lộ ra nguyên hình khiến cả quân Thục chết lặng.", "obj": "Tiêu diệt toàn bộ toán giữ ngọc dưới rễ cây nghìn tuổi.", "pre": ["Ngụy Diên (vác đao bước tới): \"Chủ công! Ngụy Diên xin gia nhập! Nhưng trước khi chém… ngài nhìn kỹ bộ giáp bọn kia đang mặc đi!\"", "Quan Vũ: \"Chuyện gì thế này? Giáp sắt của chúng có khắc chữ 'Hán'… kiểu rèn y hệt giáp binh sĩ của chính chúng ta, chỉ là rỉ sét như đã chôn dưới đất mấy chục năm!\"", "Thủ Lĩnh Giữ Ngọc (Boss): \"Không phải giả mạo đâu, Quan tướng quân. Bọn ta chính là lính Thục đã chết mòn trong sáu lần ra Kỳ Sơn… giờ quay về giữ chặt mảnh ngọc để các ngươi không lặp lại kiếp này!\""], "post": ["Cựu Hiệu Úy (tan thành tro xanh): \"Vậy hãy đi lên Thềm Ngọc đi… tự mắt đọc xem tên mình khắc trên bia mộ từ bao giờ…\"", "Lưu Bị: (Trầm mặc) \"Kẻ địch hôm nay… chết mà không oán ta. Chỉ nhìn ta bằng ánh mắt thương hại.\""], "mid": {"t2": ["Ngụy Diên: \"Ma quỷ hay tiền kiếp mặc kệ! Đứa nào chắn đường thì chém!\""], "boss": ["Boss: \"Thừa tướng… trong kiếp trước ngài cũng chết rũ trên xe gỗ ở Ngũ Trượng Nguyên. Ngài không mệt sao?\"", "Gia Cát Lượng: (Siết chặt quạt lông) \"Cúc cung tận tụy, đến chết mới thôi — nhưng lần này ta không định chết trong vòng lặp của một con rồng!\""]}, "turns": {}}, "10": {"key": "SHU_11", "title": "Thềm ngọc Chiêu Liệt", "plot": "Mười tám bậc thềm ngọc dẫn vào ngôi cổ điện phủ đầy rêu đen. Trước cửa điện sừng sững tấm bia đá cổ xưa khắc bốn chữ rỉ máu: \"Chiêu Liệt Hoàng Đế\".", "obj": "Chiếm Điện Chính và để Lưu Bị chạm vào bàn thờ lấy Thanh Long Thánh Kiếm bị niêm phong.", "pre": ["Trương Phi: \"Đại ca, sao trong ngôi điện nghìn năm này lại có bia khắc tên hiệu 'Chiêu Liệt Hoàng Đế', bên dưới còn tạc tượng y hệt gương mặt Đại ca?\"", "Gia Cát Lượng: \"Ngôi điện này không tồn tại từ nghìn năm trước — nó được dựng từ tro tàn của [previous_loops] vòng lặp cũ. Thanh Long Thánh Kiếm đang bị niêm phong ngay trên bệ điện!\"", "Huyền Lân (Boss): \"Rút thanh kiếm đó ra, ngài sẽ chính thức bước lên con đường xưng đế… và đánh thức cơn đói của Hắc Long!\""], "post": ["Pháp Chính: \"Thánh Kiếm đã nhận chủ, nhưng hộ thần Thanh Long trên đỉnh núi vẫn đang hóa đá. Có một kẻ đeo mặt nạ đang đứng ôm lấy ấn Thanh Long chờ ngài ở trận kế tiếp.\""], "mid": {"down": ["Quan Vũ: \"Đường lên điện đã mở! Chủ công, lấy Thánh Kiếm đi!\""], "win": ["Lưu Bị: \"Kiếm này lạnh buốt… vừa chạm vào, ta như nghe thấy tiếng khóc của hàng vạn dân chúng gọi tên mình!\""]}, "turns": {}}, "11": {"key": "SHU_12", "title": "Lời thề non nước", "plot": "Sông cạn trơ đáy, đồng ruộng nứt nẻ. Trên đỉnh đá, hộ thần Thanh Long đã hóa thành tượng xám, còn trước tượng là một vị tướng khoác áo choàng đen rách nát, cầm song cổ kiếm giống hệt Lưu Bị.", "obj": "Hạ Tướng Giữ Ấn để giải hóa đá cho hộ thần Thanh Long.", "pre": ["Ảnh Lưu Bị (Boss — giọng khàn đặc sau mặt nạ): \"Cuối cùng ngươi cũng mang Thanh Long Thánh Kiếm tới đây rồi, Huyền Đức.\"", "Lưu Bị: \"Ngươi là kẻ đã viết bức huyết thư ở Từ Châu! Tháo mặt nạ ra, cho ta xem ngươi là ai!\"", "Ảnh Lưu Bị: \"Thắng được ta đi — rồi ngươi sẽ ước mình chưa từng đòi xem gương mặt này.\""], "post": ["Ảnh Lưu Bị (gục xuống, tan thành ánh sáng xanh đen): \"Nước sắp chảy về đồng rồi… Thanh Long đã tỉnh… Nhưng nhớ lời ta, Huyền Đức: đừng tin vào chiến thắng ở Cửu U chừng nào ngươi chưa biết Tào Tháo, Tôn Quyền và Điêu Thuyền đang cất giấu gì. Kẻ nuôi Hắc Long… là cả bốn chúng ta…\"", "Lưu Bị: \"Hôm nay ai muốn theo ta, tự tay ký tên. Ai về quê cũng được lĩnh gạo đi đường.\"", "Gia Cát Lượng: \"Kể cả người từng lĩnh gạo của ta ở Trác Quận?\"", "Lưu Bị: \"Nhất là họ.\""], "mid": {"half": ["Trương Phi: \"Cái… cái gì thế kia? Đôi mắt sau mặt nạ… Đại ca?\"", "Quan Vũ: \"Không thể nào! Hắn có gương mặt của Đại ca… nhưng già đi hai mươi tuổi và đầy vết sẹo lửa!\"", "Ảnh Lưu Bị: \"Ta chính là ngươi sau đêm Di Lăng! Ta đã thề 'cứu dân' [previous_loops] lần, để rồi [previous_loops] lần đẩy dân vào binh lửa chỉ vì hai chữ 'Hán thất'! Ta hóa đá Thanh Long để chấm dứt lời thề giả tạo đó!\""], "boss": ["Lưu Bị: \"Ta không chối bỏ tội lỗi ngươi đã phạm… nhưng nếu buông tay hôm nay để Hắc Long giam cầm thiên hạ trong vòng lặp, thì chẳng một ai còn cơ hội làm khác đi!\""]}, "turns": {}}, "12": {"key": "WU_01", "title": "Bến sương Ngô Quận", "plot": "Đêm trăng đen trên bến sương Ngô Quận. Những con thuyền gỗ không người lái lặng lẽ trôi từ thượng nguồn về bến, khoang thuyền chất đầy kho phù đen và áo giáp dính máu.", "obj": "Đưa Tôn Quyền cắm lại cờ Giang Đông trên cột cờ thủy trại và hạ Trần Đô.", "pre": ["Lữ Mông: \"Chủ công! Bọn Hắc Đạo đã lợi dụng sương dày nhổ cờ thủy trại rồi! Quái lạ là đám thuyền ma kia trôi từ phương Bắc xuống… trên mạn thuyền có vết kiếm của cấm quân Hứa Đô!\"", "Tôn Quyền: \"Mặc kệ chúng trôi từ đâu tới! Nếu Ngô Quận mất thủy trại đêm nay, cả Giang Đông sẽ loạn. Chu Thái bảo vệ sườn trái, ta đích thân lên bến cắm lại cờ họ Tôn!\"", "Chu Thái: \"Rõ! Kẻ nào lại gần chủ công, đao ta sẽ tiếp trước.\""], "post": ["Lữ Mông: \"Cờ Giang Đông đã tung bay trở lại! Nhưng chủ công xem lá phù đen này… trên đó vẽ một chiếc thuyền chiến đang bốc cháy giữa mùa đông.\"", "Tôn Quyền: (Nhíu mày) \"Ai đó ngoài khơi đang thổi sáo… tiếng sáo nghe như điệu gọi hồn của dân chài.\""], "mid": {"t2": ["Trinh sát Ngô: \"Báo chủ công! Phù đen trong khoang thuyền ma đang bốc khói, binh sĩ địch mới vừa tràn lên cầu cảng!\""], "boss": ["Trần Đô: \"Cắm cờ Giang Đông làm gì nữa, Tôn Trọng Mưu? Dòng Trường Giang này đã nhớ mùi thịt cháy của thủy quân ngươi rồi!\"", "Tôn Quyền: \"Hâm dọa trẻ con sao? Chém hắn xuống sông!\""]}, "turns": {}}, "13": {"key": "WU_02", "title": "Tiếng sáo ngoài khơi", "plot": "Giữa làn sương ngoài khơi vang lên tiếng sáo trúc ai oán. Bầy thủy thú mắt đỏ lao vọt từ đáy sông lên bờ, nhưng kỳ lạ thay chúng chỉ cắn xé chiến thuyền mà hoàn toàn né tránh thuyền dân chài.", "obj": "Đánh thẳng vào thuyền chỉ huy và đánh bại Tạ Thanh.", "pre": ["Tôn Quyền: \"Kẻ đứng đầu mũi thuyền đen kia đang dùng tiếng sáo điều khiển bầy thú! Phải áp sát thuyền chỉ huy chặn họng hắn!\"", "Lữ Mông: \"Chủ công nhìn kỹ kìa! Con thủy thú vừa lướt ngang thuyền bà lão đánh cá mà không hề chạm vào họ… chúng chỉ nhắm vào chiến thuyền mang cờ quân đội!\"", "Tạ Thanh (Boss — ngừng sáo một nhịp): \"Dân chài vô tội! Chỉ có chiến thuyền của các ngươi mới là mồi lửa thiêu rụi cả Trường Giang!\""], "post": ["Tạ Thanh: (Lặn xuống, bỏ lại ống sáo nứt.) \"Bên dưới Mắt Biển, ta vẫn nghe tiếng người đập vào đáy thuyền. Muốn biết vì sao, cứ theo ta.\"", "Lữ Mông: (Nhặt một mảnh áo trắng có hình cá.) \"Dấu thuyền chài quê ta. Nếu có ngày ta dùng áo này để giấu đao, từ hôm ấy ai còn dám cho dân chài cập bến?\"", "Chu Thái: \"Hắn lặn mất tăm. Chủ công, sao hắn lại biết về kế 'áo trắng qua sông' của Lữ tướng quân trong khi ta chưa từng bàn tới?\""], "mid": {"t3": ["Trinh sát Ngô: \"Tiếng sáo đổi nhịp rồi! Thú dữ từ mạn phải đang lao vào bọc hậu!\""], "boss": ["Lữ Mông: \"Giọng nói ngươi… ngươi từng là thủy binh dưới trướng ta sao?\"", "Tạ Thanh: \"Ta từng chết cháy ở Xích Bích — rồi lại chết khi đoàn thuyền áo trắng của Lữ tướng quân lẻn qua sông đánh úp đồng minh ở Kinh Châu! Đừng bắt anh em Giang Đông ra khơi nữa!\""]}, "turns": {}}, "14": {"key": "WU_03", "title": "Lau sậy đỏ", "plot": "Rừng lau sậy ven bờ nhuộm đỏ như máu dưới ánh hoàng hôn. Tôn Quyền vừa đoạt được tấm hải đồ cổ của Hắc Đạo thì tứ phía lau sậy đột ngột rung chuyển.", "obj": "Đoạt lấy Hải Đồ ở trại giữa rồi đưa Tôn Quyền thoát khỏi lưới phục binh ra điểm rút quân phía Nam.", "pre": ["Tôn Quyền: \"Hải đồ đã nằm trong tay! Nhưng bốn mặt lau sậy đều có ánh giáo — chúng cố tình dụ ta vào lưới!\"", "Cam Ninh (đeo chuông đồng xông ra chém gục lính phục kích): \"Ha ha! Tiếng chuông Cam Hưng Bá tới rồi đây! Tôn công tử, đi theo lối rừng phía Nam, ta mở đường máu cho ngài!\"", "Đinh Ám (Boss): \"Đừng để Tôn Quyền mang tấm hải đồ đó đi! Trên đó đánh dấu tọa độ bãi cọc Xích Bích!\""], "post": ["Lữ Mông: \"Thoát khỏi vòng vây rồi! Cảm ơn Cam Ninh tráng sĩ. Phía trước ngã tư sông có bốn người áo xám đang chờ trao đổi tin tức.\"", "Tôn Quyền: \"[previous_loops] lần cháy… Ta phải biết bọn chúng đang giấu cái gì trong mấy mảnh ngọc kia.\""], "mid": {"s1": ["Tôn Quyền: (Mở nhanh hải đồ) \"Cái gì đây… trên chỗ đánh dấu Xích Bích có hàng chữ viết bằng máu: 'Nơi đây đã từng cháy [previous_loops] lần'?\""], "gan": ["Cam Ninh: \"Đám áo đen này đánh kiểu gì mà cứ như biết trước từng chỗ ta sắp vung đao vậy!\""]}, "turns": {}}, "15": {"key": "WU_04", "title": "Lưới lửa Sài Tang", "plot": "Bến Sài Tang chìm trong tiếng xích sắt loảng xoảng. Đội thuyền lương của Giang Đông bị xích chặt vào nhau, còn toán phóng hỏa Hắc Đạo đang lao tới với những bó đuốc dầu đen.", "obj": "Quét sạch toàn bộ toán phóng hỏa trước khi 3 thuyền lương cháy rụi.", "pre": ["Thái Sử Từ (phi ngựa cầm song kích lao vào bến): \"Chủ công! Thái Sử Từ đến tiếp viện! Xích sắt đã khóa chết bánh lái thuyền lương, phải chém sạch lũ phóng hỏa trước khi chúng châm lửa!\"", "Cam Ninh: \"Khoan đã! Nhìn mấy tên cầm kiếm trên thuyền địch kìa — chúng dùng đao pháp Giang Đông nhưng mặt lại đeo khăn đen!\"", "Hỏa Độc (Boss): \"Đốt sạch khoang thứ hai đi! Kiện hàng chứa mảnh ngọc kia tuyệt đối không được rơi sang tay Từ Châu hay Sài Tang!\""], "post": ["Tôn Quyền: \"Lửa đã tắt, thuyền lương an toàn. Nhưng tên kiếm khách vừa rồi khóc khi vung đao… và hắn bảo muốn ngăn ta với Lưu Bị chém nhau.\"", "Thái Sử Từ: \"Hắc Đạo rõ ràng đang cố tình đổ máu Giang Đông lên tay Từ Châu, rồi lại cố đốt chính thứ chúng mang đi. Có một bàn tay lớn hơn đang giật dây phía sau.\""], "mid": {"t2": ["Trinh sát Ngô: \"Báo! Địch đang áp sát thuyền lương giữa, ngọn lửa đã bén vào dây xích!\""], "ward": ["Thái Sử Từ: \"Một chiếc thuyền lương đã bốc khói! Áp sát che chắn trước khi dây xích kéo cháy cả ba thuyền!\""], "sword": ["Thái Sử Từ: \"Các ngươi học đao pháp Giang Đông ở đâu mà lại đi hại đồng bào mình?\"", "Kiếm khách (khóc sau lớp khăn đen): \"Ta chỉ muốn đốt sạch mảnh ngọc này… trước khi nó đẩy chúng ta và quân Lưu Bị chém giết nhau!\""]}, "turns": {}}, "16": {"key": "WU_05", "title": "Hai con nước", "plot": "Một hiện tượng kinh hoàng xảy ra giữa ban ngày: toàn bộ dòng Trường Giang đột ngột gầm lên và chảy ngược về thượng nguồn. Trên hai doi cát giữa sông sừng sững hai tế đàn đen ngòm.", "obj": "Phá hủy cả 2 Đàn Trấn Thủy trên hai doi cát.", "pre": ["Lữ Mông: \"Ta lớn lên bên bến sông Giang Đông từ thuở cắp đao ra trận, chưa từng thấy Trường Giang chảy ngược! Thuyền chiến của ta bị nước đẩy lùi hết rồi!\"", "Tôn Quyền: \"Chia làm hai cánh đánh lên hai doi cát! Phá tan hai cái đàn yêu thuật kia để dòng nước trở lại bình thường!\"", "Hàn Ba (Boss): \"Ngu xuẩn! Hai cái đàn này không hút nước — chúng đang ngăn dòng sông chảy xuống miệng Cửu U! Phá nó đi, máu sẽ đổ về hạ lưu!\""], "post": ["Chu Thái: \"Nước đã chảy xuôi trở lại… nhưng mặt sông đỏ ngầu như ai vừa rửa hàng vạn thanh đao ở thượng nguồn.\"", "Tôn Quyền: (Nghe thấy tiếng chuông ngân dài từ bờ bên kia) \"Tiếng chuông kia… là từ gác chuông cổ! Giọng chuông đó chỉ có một người ở Giang Đông biết gõ — chị dâu Đại Kiều!\""], "mid": {"s1": ["Cam Ninh: \"Một đàn vỡ rồi! Dòng sông đang chậm lại… nhưng nước dưới đáy sông bỗng có màu đỏ lờ đờ!\""], "s2": ["Hàn Ba (gào lên): \"Các ngươi vừa mở van xả cho Hắc Long rồi! Đón nhận dòng nước máu đi!\""]}, "turns": {}}, "17": {"key": "WU_06", "title": "Gác chuông cổ", "plot": "Trên đỉnh gác chuông cổ nhìn ra sông, Đại Kiều mặc áo trắng đang gõ từng hồi chuông dài gọi tên những người mất tích ngoài khơi. Tiếng chuông vang không chỉ trên mặt sông, mà xuyên thẳng xuống tận lòng đất sâu thẳm.", "obj": "Bảo vệ Đại Kiều và giữ cho tiếng chuông ngân liên tục suốt 7 lượt không bị đứt quãng.", "pre": ["Đại Kiều: \"Trọng Mưu! Đừng ngăn ta! Mấy đêm nay ta cứ nghe thấy tiếng anh trai đệ… tiếng Bá Phù gọi tên ta từ dưới đáy sông!\"", "Tôn Quyền: \"Chị dâu, đại ca Tôn Sách đã mất rồi! Bọn Hắc Đạo đang tràn lên gác chuông — ta sẽ bảo vệ chị gõ hết hồi chuông này, nhưng sau đó chị phải theo ta về trướng!\"", "Vô Thanh (Boss): \"Cắt đứt tiếng chuông ngay! Mỗi tiếng chuông của nàng ta đang rung tới tận tầng thứ nhất của Tháp Hoàn Hồn, đánh thức toàn bộ linh hồn dưới lòng đất!\""], "post": ["Đại Kiều (tay rướm máu vì cầm chày chuông, nhìn Tôn Quyền): \"Trọng Mưu… trong tiếng chuông cuối cùng, ta nghe rõ giọng Bá Phù. Huynh ấy không gọi ta về đoàn tụ — huynh ấy khóc và bảo: 'Đừng để Trọng Mưu đi tới Xích Bích'…\"", "Tôn Quyền: (Im lặng rất lâu) \"Chị dâu, hãy đi cùng ta. Ta muốn tự mình hỏi xem ai đang mạo danh đại ca.\""], "mid": {"t3": ["Đại Kiều: \"Nghe kìa… dưới mặt đất có tiếng ai đó đáp lại… hàng vạn giọng nói của lính trẻ Giang Đông đang gọi tên nhau trong lửa!\""], "t5": ["Chu Thái: \"Bọn thích khách leo tường lên rồi! Thái Sử Từ, khóa chặt cầu thang phía Bắc!\""], "t7": ["Vô Thanh (hoảng loạn): \"Muộn rồi… tiếng chuông đã truyền thẳng tới Tây Nam, kẻ khâu hồn dưới đất đã thức dậy…\""]}, "turns": {}}, "18": {"key": "WU_07", "title": "Mắt biển", "plot": "Dưới đáy hang ngập nước gọi là Mắt Biển, một viên ngọc đỏ rực vẫn cháy hừng hực dù bị nhấn chìm dưới làn nước lạnh buốt. Người canh giữ nó chính là kẻ thổi sáo ngoài khơi năm nào.", "obj": "Hạ Tạ Thanh và thu lấy bí mật từ Viên Ngọc Cháy trong miệng hang.", "pre": ["Cam Ninh: \"Lạ thật, nước ngập tận đầu gối mà viên ngọc kia vẫn bốc lửa! Kìa — tên thổi sáo ngoài khơi đang đứng ngay trước miệng hang!\"", "Tạ Thanh (Boss — thân thể đã nửa hóa tro đen): \"Lữ tướng quân, Tôn Trọng Mưu… các ngươi vẫn tìm tới đây sao? Các ngươi nghĩ viên ngọc này là bảo vật của Chu Tước?\"", "Đại Kiều: \"Trong viên ngọc đó… ta nghe thấy tiếng la hét của người chết cháy!\"", "Tạ Thanh: \"Cầm thử đi. Than Xích Bích đấy. Ta đã nắm nó qua bao nhiêu kiếp, tới giờ vẫn chưa nguội.\""], "post": ["(Lữ Mông đặt ống sáo nhặt ngoài khơi vào tay Tạ Thanh. Hắn tháo chiếc khâu đồng khỏi đầu sáo.)", "@602|Tạ Thanh: \"Gửi cái khâu này cho thằng út. Bảo nó… lần ấy ta cố tình thổi sai.\"", "@603|Tạ Thanh: \"Ta thổi sai ba lần. Nó chẳng ngoái đầu lấy một lần.\"", "Lữ Mông: \"Ta sẽ nhớ nốt ấy.\""], "mid": {"boss": ["Tạ Thanh: \"Nhà ta bốn đứa, mỗi đứa trôi một ngả. Chỉ cần ta thổi sai một nốt là thằng út ở tận cuối bến cũng ngoái đầu.\"", "@599|Tạ Thanh: (Gào khóc) \"Ta vừa cảm nhận được anh cả Tạ Uyên đã ngã xuống dưới tay quân Thục rồi! Các ngươi đều giống nhau cả thôi!\""]}, "turns": {}}, "19": {"key": "WU_08", "title": "Thuyền mượn gió", "plot": "Gió đông đột ngột thổi ngược giữa tiết trời lạnh giá. Đoàn chiến thuyền Giang Đông đã giương buồm đầy gió, chỉ chờ chủ soái bước lên soái hạm xuất chinh.", "obj": "Mở đường đưa Tôn Quyền lên boong Soái Hạm.", "pre": ["Chu Du (phất áo choàng trắng đứng trên boong): \"Chủ công! Chu Du đã tập hợp xong hạm đội! Gió đông hôm nay thổi cực kỳ quái lạ — nhưng mượn gió này ta có thể xuyên thẳng lưới phong tỏa của Hắc Đạo!\"", "Lữ Mông: \"Đô đốc, mấy lão thủy binh trên thuyền đang run cầm cập… họ bảo cơn gió đông này y hệt cơn gió trong cơn ác mộng họ mơ thấy mình bị thiêu sống!\"", "Chu Du: (Ánh mắt thoáng tối lại) \"Ác mộng cũng chỉ là gió. Mở đường cho chủ công lên soái hạm ngay!\""], "post": ["Tôn Quyền (bước lên Soái Hạm): \"Toàn hạm đội đã vào vị trí! Chu Du, ngươi nhìn thấy bầu trời trên đỉnh Tổ Phượng kia không?\"", "Chu Du: \"Từng đàn phi kỵ mang giáp sắt phương Bắc đang giăng lưới trên đỉnh núi. Chúng muốn bịt đường triệu hồi Chu Tước!\""], "mid": {"t3": ["Hắc Lãng (Boss): \"Chu Du! Ngươi giỏi đánh hỏa công lắm đúng không? Vậy thử nếm chính ngọn lửa sẽ thiêu cháy tuổi thọ của ngươi xem!\""], "boss": ["Chu Du: \"Nếu mệnh ta phải đoản vì lửa, ta cũng sẽ tự tay đốt sạch bóng tối Cửu U trước khi nhắm mắt!\""]}, "turns": {}}, "20": {"key": "WU_09", "title": "Cánh đỏ giữa trời", "plot": "Đỉnh núi Tổ Phượng rực sắc đỏ hoàng hôn. Từng đàn phi kỵ cánh thép từ mây đen lao xuống giăng lưới vây kín cửa hang linh điểu.", "obj": "Bảo vệ lối vào Tổ Phượng, dùng cung thủ bắn hạ toàn bộ Phi Kỵ và Thiết Dực.", "pre": ["Tôn Thượng Hương (giương cung đứng trước cửa Tổ Phượng): \"Nhị ca! Muội giữ lối vào Tổ Phượng nãy giờ rồi! Bọn phi kỵ này bay thấp lắm, cứ để cung thủ của muội bắn rụng từng con một!\"", "Chu Du: \"Khoan đã! Nhìn mảnh giáp rơi dưới chân ta kìa… đó là ký hiệu Long Kỵ phương Bắc của vùng Nghiệp Thành!\"", "Tôn Quyền: \"Quân Hắc Đạo trên trời mặc giáp Tào Ngụy, dưới nước dùng đao Giang Đông… Chúng đang ghép cả ba nước lại làm một đạo quân ma!\""], "post": ["Tôn Thượng Hương: \"Lối vào Tổ Phượng đã thông! Nhưng trên bầu trời không hề có Chu Tước… chỉ có một chiếc lông đỏ cháy xém bay về phía bãi cọc Xích Bích.\"", "Chu Du: \"Trăng non sắp che khuất mặt sông rồi. Đêm nay thủy triều đen sẽ dâng cao — toàn quân lên thuyền!\""], "mid": {"bow": ["Tôn Thượng Hương: \"Trúng rồi! Bắn rụng cánh thép của chúng, đừng để một tên nào lọt vào Tổ Phượng!\""], "ward": ["Tôn Thượng Hương: \"Phi kỵ vừa lao sượt qua cổng Tổ Phượng! Giữ chặt 1 ô quanh cửa hang, đừng để chúng đột phá!\""], "boss": ["Thiết Dực: \"Chu Tước không chịu bay ra đâu, công chúa Đông Ngô — vì con chim đó đã chán nhìn các ngươi đem lửa đi đốt đồng loại rồi!\""]}, "turns": {}}, "21": {"key": "WU_10", "title": "Triều đen", "plot": "Trăng non nuốt chửng ánh sáng cuối cùng trên mặt sông. Triều đen cuồn cuộn dâng lên, quân địch không rõ số lượng từ bóng tối lao lên boong thuyền. Hy vọng duy nhất là ngọn đèn hiệu dẫn đường từ bờ bắc.", "obj": "Giữ thuyền sống sót không bị chìm và bảo vệ Tôn Quyền cho đến hết Lượt 7 (khi đèn hiệu bờ bắc sáng lên).", "pre": ["Cam Ninh: \"Tối như hũ nút! Không thấy đường rút thuyền, mà nước đen đang dâng ngập mạn tàu rồi!\"", "Chu Du: \"Giữ vững đội hình quanh boong giữa! Ta đã mất liên lạc với bờ bắc, nhưng chừng nào còn hy vọng, phải trụ lại tới khi trời hửng sáng!\"", "Mặc Triều (Boss): \"Sẽ chẳng có ngọn đèn nào sáng đâu! Bờ bắc là đất của kẻ thù các ngươi — ai thèm cứu quân Đông Ngô chứ?\""], "post": ["Tôn Quyền: (Nhìn hàng đuốc nhỏ bé đang lùi dần sau làn sương) \"Ghi nhớ đêm nay đi, Công Cẩn. Kẻ cứu mạng cả hạm đội Giang Đông không phải thần linh — mà là những người dân tay không ở bờ bên kia.\""], "mid": {"t4": ["Trinh sát Ngô: \"Báo! Đợt thuyền địch thứ hai vừa áp mạn! Thuyền đã thủng nửa khoang!\""], "t7": ["Tôn Thượng Hương: \"Nhị ca, tắt đèn trên soái hạm đi. Có người đang ra hiệu cho ta.\"", "(Ba ngọn đèn hiện trên bờ. Một nhịp sau, ngọn thứ tư sáng lên sát mặt nước.)", "Ông lái đò: \"Thuyền lớn chớ vào lạch! Cho thuyền con đến đón người!\"", "Mặc Triều: \"Cờ Thục trên bờ kia. Ngươi muốn cứu quân Ngô ư?\"", "Ông lái đò: \"Xa thế này, ta nghe được tiếng kêu chứ thấy cờ nào đâu.\""]}, "turns": {}}, "22": {"key": "WU_11", "title": "Tro tàn Xích Bích", "plot": "Bãi cọc gỗ Xích Bích phủ một lớp tro trắng dày đến mắt cá chân. Giữa bãi cọc cắm một lá cờ đỏ rách nát, xung quanh cắm chi chít hàng nghìn mũi tên rỉ sét cũ kỹ.", "obj": "Đưa Tôn Quyền hoặc Chu Du giành lại Lá Cờ Đỏ trên bãi cọc xưa để triệu hồi Chu Tước Thánh Kiếm.", "pre": ["Chu Du: (Cúi xuống nhặt một mũi tên rỉ sét) \"Chủ công… có điều gì đó sai kinh khủng. Trên bãi cọc này có hàng vạn mảnh thuyền cháy và mũi tên cũ cả trăm năm… trong khi chưa từng có trận thủy chiến nào diễn ra ở Xích Bích cả!\"", "Đại Kiều: \"Vì đây là tro của những vòng lặp trước… Lá cờ đỏ kia là nơi Chu Tước đang ngủ!\"", "Xích Hồn (Boss): \"Nhấc lá cờ đó lên đi, Tôn Quyền — để thấy thanh kiếm Chu Tước được tôi bằng bao nhiêu thùng máu thủy binh của chính ngươi!\""], "post": ["Chu Du: \"Một kẻ đeo mặt nạ đang đứng bên lò đúc. Chủ công, Đại Kiều phu nhân… hãy chuẩn bị tinh thần.\""], "mid": {"win": ["Tôn Quyền: \"Lá cờ nóng bỏng tay! Phía sau bãi cọc có ánh lửa từ một lò rèn khổng lồ đang bùng lên… và Chu Tước Thánh Kiếm đang nằm trong ngọn lửa đó!\""]}, "turns": {}}, "23": {"key": "WU_12", "title": "Chu Tước về nam", "plot": "Bên bờ sông đỏ rực là một lò đúc cổ khổng lồ. Kẻ chủ tế mặc áo bào cháy xém đứng giữa biển tro, tay cầm thanh bá vương thương rực lửa, đang đổ từng vạc máu thủy binh vào lò luyện kiếm.", "obj": "Hạ Chủ Tế Lò Đúc để giải thoát Chu Tước về nam.", "pre": ["Tôn Quyền: \"Tên súc sinh nào dám dùng máu thủy binh Giang Đông luyện kiếm? Hôm nay ta sẽ chôn ngươi cùng đống tro tàn này!\"", "Ảnh Tôn Sách (Boss — giọng cười khàn đặc, quen thuộc đến rợn người): \"Nóng nảy y hệt hồi còn bé, Trọng Mưu. Ngươi tưởng ta đang luyện kiếm cho Hắc Long sao? Ta đang rèn một thanh đao đủ tàn nhẫn để giết ngươi trước khi ngươi biến Giang Đông thành lò thiêu!\"", "Đại Kiều: (Đánh rơi chày chuông, toàn thân run rẩy) \"Giọng nói đó… thế cầm thương đó… Bá Phù?\""], "post": ["Ảnh Tôn Sách (ngã vào lòng Đại Kiều, hóa dần thành đàn đốm lửa đỏ bay lên trời): \"Xin lỗi nàng, Đại Kiều… tiếng chuông của nàng đẹp lắm… Trọng Mưu, cầm lấy Chu Tước Thánh Kiếm đi… nhưng nhớ lấy: đừng bước vào Cửu U một mình. Tìm hiểu xem Tào Tháo, Lưu Bị và Điêu Thuyền đang giấu vết sẹo nào trước đã…\"", "Tôn Quyền: (Trải tấm áo trắng lên boong.) \"Tử Minh, kho còn bao nhiêu bộ thế này?\"", "Lữ Mông: \"Đủ cho cả một đội quân.\"", "Tôn Quyền: \"Xé làm băng. Thuyền nào giương dấu cá, cho vào bến trước. Kể cả thuyền từ Kinh Châu.\""], "mid": {"half": ["Tôn Quyền: (Sững người đánh rơi kiếm một nhịp) \"Đại… đại ca? Không thể nào! Mặt huynh… sao toàn vết bỏng lửa?\"", "Ảnh Tôn Sách: \"Ta không chết vì mũi tên thích khách, Trọng Mưu — ta đã nhìn thấy [previous_loops] kiếp sau của họ Tôn! Đệ giữ được Giang Đông, nhưng để rồi về già đa nghi giết sạch công thần, con cháu tàn sát lẫn nhau, còn hàng chục vạn thanh niên Giang Đông chết không còn nắm xương trên mặt sông này!\"", "Đại Kiều: (Nước mắt giàn giụa) \"Bá Phù… đó là lý do tiếng chuông của thiếp gọi mãi mà huynh không chịu về sao?\""], "boss": ["Tôn Quyền: \"Đại ca, đệ biết đệ mãi không bằng huynh! Nhưng nếu huynh định đốt sạch hiện tại chỉ vì sợ tương lai thối nát, thì chính huynh mới là kẻ đang dâng Giang Đông cho Hắc Long!\"", "Ảnh Tôn Sách: \"Vậy chém ta đi, em trai! Chứng minh cho ta thấy Chu Tước về nam lần này không chỉ mang theo tro tàn!\""]}, "turns": {}}, "24": {"key": "WEI_01", "title": "Mật chiếu Hứa Đô", "plot": "Đêm trăng đen trên hoàng thành Hứa Đô. Một đạo mật chiếu vừa truyền ra khỏi nội cung — có đủ ấn son thiên tử nhưng kỳ lạ thay lại thiếu đúng nét móc cuối cùng.", "obj": "Bắt/hạ Tên Truyền Chỉ trước khi hắn chạy qua Cổng Triều khép lại (trước Lượt 7).", "pre": ["Tào Tháo: (Liếc nhìn bản sao mật chiếu, mắt nheo sắc lạnh) \"Ấn son thật. Giấy lụa thật. Chỉ thiếu đúng nét móc cuối của chữ… 'Tào'. Đóng chặt cổng triều lại, bắt sống tên truyền chỉ kia cho ta!\"", "Hạ Hầu Đôn: \"Cấm quân ở cổng phía Bắc đã quay giáo chặn chúng ta! Có kẻ trong triều đã mua chuộc chúng!\"", "Điển Vi: \"Chủ công cứ đứng sau lưng ta! Đôi thiết kích này sẽ mở đường đuổi kịp thằng truyền chỉ trước khi cổng đóng!\""], "post": ["Cố Ám (cắn thuốc độc tự sát, cười khẩy): \"Ngài bắt được ta rồi… nhưng cấm quân toàn thành đã đổi chủ. Pháp trường phía đông đang chờ đầu ngài đấy, Tào Mạnh Đức!\"", "Hạ Hầu Đôn: \"Chủ công! Đèn trong hoàng cung tắt phụt rồi — trăng đêm nay cũng bị mây đen nuốt sạch!\""], "mid": {"t3": ["Trinh sát Ngụy: \"Báo Thừa tướng! Tên truyền chỉ đã qua sân rồng, cổng triều bắt đầu hạ chốt sắt!\""], "boss": ["Cố Ám: \"Thừa tướng không nhận ra sao? Mật chiếu này không phải chiếu giả — đó là chiếu nhường ngôi bị bỏ dở mà chính tay ngài ký nhận ở kiếp trước!\"", "Tào Tháo: \"Ăn nói ngông cuồng! Ta chưa bao giờ đòi thiên tử nhường ngôi — chém gãy chân hắn, lôi về tra khảo!\""]}, "turns": {}}, "25": {"key": "WEI_02", "title": "Đêm dài không trăng", "plot": "Đêm không trăng ở Hứa Đô đặc quánh mùi máu. Cấm quân đã hoàn toàn đổi chủ, vây kín phủ Thừa tướng. Tào Tháo chỉ còn một con đường sống duy nhất: chọc thủng pháp trường phía đông.", "obj": "Mở đường máu đưa Tào Tháo thoát qua Pháp Trường phía Đông ra bến sông.", "pre": ["Điển Vi: \"Cấm quân tràn vào khắp các ngả rồi! Chủ công, phía Đông chỉ có một lối ra pháp trường cũ sát bờ sông!\"", "Tào Tháo: (Cười lạnh, rút Ỷ Thiên Kiếm) \"Dùng chính cấm quân của ta để vây giết ta? Kẻ đứng sau màn này hiểu rõ thói quen của Tào Tháo quá nhỉ! Giết sạch bọn chúng mở đường!\"", "Vương Khôi (Boss): \"Tào Tháo, đêm nay là ngày giỗ của ngươi! Nếu ngươi chết ở đây, trăm vạn sinh linh phương Bắc sẽ không phải làm bia đỡ đạn cho mộng bá chủ của ngươi!\""], "post": ["Điển Vi: \"Thoát khỏi Hứa Đô rồi! Nhưng chủ công, mấy con thuyền chở xác kia trôi về phía Đông Nam… e là sẽ dạt tận xuống Giang Đông.\"", "Tào Tháo: \"Kệ Tôn Quyền. Kẻ giật dây trong triều vẫn chưa lộ mặt — ta phải tới Nghiệp Thành cắt đứt lưới tin của hắn.\""], "mid": {"t3": ["Hạ Hầu Đôn: \"Địch dồn ép từ phía Tây! Chủ công đừng ngoái lại, tiến thẳng về pháp trường!\""], "down": ["Tào Tháo: \"Xác cấm quân mang phù đen chất đầy bến rồi. Đẩy hết mấy con thuyền chứa xác và kho phù đen của chúng xuôi sông đi — đừng để lưu lại dấu vết ở Hứa Đô!\""]}, "turns": {}}, "26": {"key": "WEI_03", "title": "Vòng vây Nghiệp Thành", "plot": "Nghiệp Thành bị bao phủ bởi một mạng lưới trạm đưa tin bí mật. Tào Tháo quyết định chặt đứt toàn bộ tai mắt để ép kẻ chấp bút mật chiếu phải tự thò đầu ra.", "obj": "Phá hủy cả 3 Trạm Đưa Tin quanh Nghiệp Thành và hạ Lưu Quỷ.", "pre": ["Quách Gia (ho nhẹ, tay cầm quyển mật báo): \"Chủ công! Quách Gia đã dò ra ba trạm truyền tin của Hắc Đạo quanh Nghiệp Thành. Đập tan cả ba, ta không chỉ bịt mắt kẻ giật dây mà còn bắt được thư từ chúng gửi đi phương Nam!\"", "Tào Tháo: \"Tốt lắm, Phụng Hiếu! Có ngươi ở đây, ta mới thấy ván cờ này thú vị trở lại.\"", "Lưu Quỷ (Boss): \"Đốt hết mật thư! Đừng để Tào Tháo đọc được nửa bức lụa từ Từ Châu gửi lên!\""], "post": ["Quách Gia: (Sắc mặt tái đi, ho một tiếng) \"Chủ công… trên tường trạm đưa tin còn vẽ hình một con rồng bốn tầng vảy. Bốn sứ giả áo xám đang hẹn gặp ở ngã tư sông.\""], "mid": {"s2": ["Quách Gia: \"Chủ công! Trong trạm này có nửa tấm huyết thư bị xé đôi, nét bút giống hệt Lưu Huyền Đức… nhưng ngày tháng ở cuối thư ghi là hai mươi năm sau, ký tên Hán Chiêu Liệt Đế!\""], "down": ["Tào Tháo: \"Lưu Bị hai mươi năm sau xưng đế ở Tây Thục, lại viết huyết thư gửi về quá khứ cản đường ta? Ha… Hắc Đạo hóa ra không phải hạng đạo sĩ vẽ bùa tầm thường.\""]}, "turns": {}}, "27": {"key": "WEI_04", "title": "Gương đồng Hán thất", "plot": "Trong thái miếu Hán thất xuất hiện hai mặt pháp kính đồng khổng lồ. Không ai nhìn thấy mặt mình trong gương — chỉ thấy khuôn mặt đẫm máu của những người đã chết, khiến nửa số triều thần phát điên quỳ lạy.", "obj": "Đập tan cả 2 Pháp Kính để giải mê cho triều thần và hạ Âm Diện.", "pre": ["Tuân Úc (đứng chắn trước đám triều thần): \"Chủ công! Văn Nhược không sao, nhưng hai tấm pháp kính kia đang chiếu những hình ảnh quỷ dị khiến bá quan mất trí! Mau đập vỡ chúng!\"", "Quách Gia: (Chợt khựng lại khi liếc qua mặt gương) \"Khoan đã… trong gương kia… ta thấy chính mình ho ra máu chết trên đường đi Liễu Thành khi chưa đầy bốn mươi tuổi…\"", "Tuân Úc: (Giọng run rẩy) \"Còn ta… ta thấy chủ công gửi cho ta một chiếc hộp thức ăn trống rỗng… rồi ta tự uống thuốc độc chết…\"", "Tào Tháo: (Gầm lên, mắt đỏ ngầu) \"Im hết đi! Yêu kính ly gián lòng người! Hạ Hầu Đôn, Điển Vi — đập nát cả hai mặt gương cho ta!\""], "post": ["Tào Tháo: (Quay đi, giọng lạnh băng nhưng ẩn giấu nỗi sợ hiếm thấy) \"Văn Nhược, ta không tin số mệnh. Còn ngươi, Phụng Hiếu — đừng hòng chết sớm trước khi cùng ta nhìn thấy đáy của Cửu U!\""], "mid": {"s1": ["Âm Diện (Boss): \"Đập vỡ gương ở Hứa Đô thì vết nứt cũng chỉ truyền sang tấm gương ở Thành Đô thôi! Sự thật không bao giờ chết vì ngươi đập vỡ gương, Tào Tháo!\""], "s2": ["Tuân Úc: \"Mặt gương vỡ rồi! Triều thần đang tỉnh lại… Nhưng chủ công, ánh mắt ngài nhìn ta lúc nãy… ngài cũng nhìn thấy chiếc hộp rỗng kia phải không?\""]}, "turns": {}}, "28": {"key": "WEI_05", "title": "Đồn điền phương bắc", "plot": "Phương bắc vừa vào vụ đông. Các đội dân binh đồn điền chỉ cần vài khắc nữa để giấu xong hạt giống cho mùa xuân sang năm, nhưng thiết kỵ Hắc Đạo đã tràn tới hòng triệt sạch nguồn lương.", "obj": "Chặn cuộc càn quét thiết kỵ, bảo vệ ít nhất 2/3 đội dân binh giấu xong hạt giống sau 6 lượt (hoặc diệt sạch địch).", "pre": ["Trương Liêu (phi ngựa chặn đầu thiết kỵ địch): \"Thừa tướng! Trương Văn Viễn xin lãnh tiên phong! Dân binh chỉ cần vài khắc nữa là lấp xong hầm hạt giống — tuyệt đối không để vó ngựa địch giẫm lên ruộng!\"", "Tào Tháo: \"Đồn điền là mạng sống của cả phương Bắc. Chặn đứng chúng lại!\"", "Hắc Thiết (Boss): \"Không có lúa gạo thì không nuôi được quân đội! Đốt sạch hạt giống, chấm dứt chiến tranh!\""], "post": ["Trương Liêu: \"Thiết kỵ địch rút sạch rồi! Chủ công, vừa có mật báo từ bờ Hoàng Hà — giáp trụ dưới đáy sông đang tự kết lại thành hình người!\""], "mid": {"ward": ["Trưởng đội dân binh: \"Thiết kỵ vừa chém rách xe hạt giống đầu tiên rồi! Tướng quân giữ sát hầm giống cứu mùa xuân sang năm với!\""], "t3": ["Trưởng đội dân binh: \"Bẩm Thừa tướng! Hầm giống đã giấu xong một nửa! Còn ba xe gạo cũ đóng dấu Đồn điền phương Bắc chúng thần lỡ chở lén qua sông cứu dân đói Bình Nguyên bên Lưu Bị rồi, xin ngài tha tội!\"", "Hạ Hầu Đôn: \"Cái gì? Lén chuyển lương sang đất Lưu Bị sao?\"", "Tào Tháo: (Im lặng một giây rồi quát) \"Dân đói Bình Nguyên cũng là dân Đại Hán! Giấu nốt hạt giống đi, xong trận ta thưởng chứ không phạt!\""]}, "turns": {}}, "29": {"key": "WEI_06", "title": "Quỷ tướng Hoàng Hà", "plot": "Mặt sông Hoàng Hà sủi bọt đen ngòm. Hàng chục bộ giáp trụ cũ rỉ từ đáy sông tự trồi lên, ghép lại thành hình những chiến binh không xác, dẫn đầu bởi một viên tướng đeo mặt nạ đầu lâu.", "obj": "Truy sát và hạ gục Quỷ Tướng đeo mặt nạ đầu lâu trước khi hắn rút xuống đáy sông.", "pre": ["Quách Gia: \"Những bộ giáp kia… có huy hiệu quân Viên Thiệu lẫn quân ta! Chúng dính bùn đáy sông như vừa bị chôn sống hàng vạn người!\"", "Tạ Minh (Boss — giọng vang vọng qua mặt nạ đầu lâu): \"Tào Mạnh Đức! Mười vạn hàng binh bị ngươi chôn sống ở Quan Độ kiếp trước vẫn còn lạnh dưới đáy Hoàng Hà này! Hôm nay ta vớt giáp họ lên đòi nợ ngươi!\"", "Tào Tháo: \"Quan Độ chưa hề có trận chôn sống nào cả! Yêu ma mượn xác hoàn hồn — Trương Liêu, Hạ Hầu Đôn, chặt nát mặt nạ hắn cho ta!\""], "post": ["@831|Tạ Minh: \"Nửa mặt nạ này… đưa thằng út. Bảo nó anh ba đã ghi đủ tên những người ở dưới sông.\"", "@832|Tạ Minh: \"Đưa bút đây. Danh sách còn thiếu một người.\"", "Tuân Úc: (Nhìn mảnh mặt nạ vỡ) \"Hắn không phải yêu quái… bên trong lớp giáp chỉ là thân xác một thanh niên người thường gầy gò đến trơ xương.\"", "Tào Tháo: (Lật mảnh giáp. Sau từng cái tên là ngày mất và số hiệu một đạo quân lệnh.) \"Lệnh bỏ bến, nhổ hết thuyền sau hồi trống thứ ba… Ta nhớ. Chính tay ta ký.\""], "mid": {"boss": ["Tạ Minh: \"Ta là Tạ Minh! Anh cả ta ở Bạch Hà, anh hai ta ngoài khơi Giang Đông, em út ta ở Lạc Dương — cả nhà họ Tạ chúng ta đều chết vì chiến tranh của các ngươi!\"", "@829|Tạ Minh: \"Trạm dịch báo tang mà chẳng biết người chết tên gì. Ta đã phải hỏi họ xem trên áo có khâu hình cánh buồm không.\""]}, "turns": {}}, "30": {"key": "WEI_07", "title": "Cánh thép", "plot": "Trên đỉnh đồi đá dựng đứng, đội Long Kỵ cánh thép của Hắc Đạo đã xây tổ quanh tháp canh cũ. Nếu để chúng kịp nổi hiệu còi, cả phương bắc sẽ chìm trong mưa tên từ bầu trời.", "obj": "Giành lấy Đỉnh Đồi Tháp Canh trước Lượt 7 (trước khi chúng kịp nổi còi báo động gọi toàn bộ đàn phi long).", "pre": ["Hạ Hầu Uyên (kéo căng cung đứng chân đồi): \"Huynh trưởng! Thừa tướng! Hạ Hầu Uyên tới rồi đây! Bọn Long Kỵ này sắp cất cánh bay về phương Nam rồi — phải đoạt đỉnh đồi trong sáu lượt!\"", "Quách Gia: \"Chúng chuẩn bị bay xuống đánh Tổ Phượng của Đông Ngô! Cắt đứt cánh của chúng ở đây cũng là tự cứu sườn nam của ta!\"", "Thiết Vũ (Boss): \"Thổi còi đi! Diệt sạch quân Tào ngay dưới chân đồi!\""], "post": ["Trinh sát Ngụy (chạy hớt hải tới): \"Khẩn cấp! Hắc Đạo vừa tập kích đại bản doanh phía sau, kho binh khí bị vây kín! Quân sư Tư Mã Ý đang chờ chủ công ở cửa đường ngầm dưới trướng!\""], "mid": {"t4": ["Trinh sát Ngụy: \"Báo! Địch đang châm khói báo hiệu trên đỉnh tháp canh!\""], "yuan": ["Hạ Hầu Uyên: \"Bắn gãy còi hiệu rồi! Đỉnh đồi đã thuộc về chúng ta!\""]}, "turns": {}}, "31": {"key": "WEI_08", "title": "Đường ngầm dưới trướng", "plot": "Phía dưới soái trướng có một địa đạo cổ không hề ghi trên bản đồ quân sự. Tư Mã Ý — người mới được Tào Tháo triệu dụng — bất ngờ dẫn đường xuyên thẳng vào kho binh khí.", "obj": "Đưa Tào Tháo vượt qua lối ngầm, qua cửa hang tiến thẳng vào Kho Binh Khí an toàn.", "pre": ["Tư Mã Ý (cúi đầu cung kính, ánh mắt sâu không thấy đáy): \"Thần Tư Mã Ý tham kiến Thừa tướng. Lối ngầm này chạy thẳng vào kho binh khí. Xin ngài đi theo thần, tuyệt đối đừng để quân Hắc Đạo bít cửa hang.\"", "Tào Tháo: (Liếc sâu vào gáy Tư Mã Ý — cái nhìn \"lang cố\") \"Trọng Đạt, ngay cả ta cũng không biết dưới trướng mình có lối ngầm này. Ngươi tìm ra nó từ bao giờ?\"", "Tư Mã Ý: (Khẽ cười) \"Thần chỉ tình cờ nghe thấy tiếng gió dưới nền đất thôi. Thần chỉ mở cửa kho binh khí… còn cửa ngai vàng, cứ để thời gian tự mở.\"", "Quách Gia: (Thì thầm với Tuân Úc) \"Văn Nhược… ngươi có thấy không? Từ đầu đến giờ, cả doanh trại đều run trước Hắc Long, duy chỉ có Tư Mã Ý là hoàn toàn không hề sợ hãi.\""], "post": ["Tào Tháo (ra khỏi cửa hang, cầm lại thanh kiếm mới): \"Kho binh khí đã thông! Nhưng Trọng Đạt… từ hôm nay ngươi cứ đi ngay trước tầm mắt ta. Đừng đi sau lưng ta.\"", "Tư Mã Ý: \"Tuân lệnh Thừa tướng.\""], "mid": {"t3": ["Hắc Độc (Boss): \"Tư Mã Ý! Ngươi dẫn Tào Tháo đi đường này… ngươi thật sự nghĩ bọn ta không biết kẻ ngồi cười cuối cùng ở [previous_loops] kiếp trước là họ Tư Mã sao?\"", "Tư Mã Ý: (Giọng lạnh ngắt) \"Nói nhiều quá rồi. Chém hắn đi để khỏi làm bẩn tai Thừa tướng.\""]}, "turns": {}}, "32": {"key": "WEI_09", "title": "Tội của kẻ trung", "plot": "Đội Thiết Vệ trung thành nhất triều đình bất ngờ dàn trận chặn đường Tào Tháo, tin rằng mình đang bảo vệ thiên tử khỏi kẻ soán ngôi. Trên ngực giáp mỗi người đều dán một đạo bùa vàng rỉ máu của Tạ Minh.", "obj": "Chém đứt bùa chú gắn trên giáp của cả 5 Thiết Vệ và hạ Trần Trung (không được giết chết quá 2 Thiết Vệ).", "pre": ["Trần Trung (Boss — nước mắt chảy dài sau mũ giáp): \"Tào Tháo! Ngươi đừng hòng tiến thêm một bước vào nội cung! Ta đã nhớ ra hết rồi — ngươi sẽ giết Phục Hoàng hậu, bức tử trung thần, cướp sạch giang sơn nhà Hán!\"", "Điển Vi: \"Chủ công! Đám Thiết Vệ này bị dán yêu phù trên giáp mất trí hết rồi!\"", "Tào Tháo: \"Không được giết họ! Chém đứt lá bùa trên ngực giáp họ để họ tỉnh lại!\""], "post": ["Trần Trung (bùa vỡ, quỳ xuống bằng ánh mắt trống rỗng): \"Thừa tướng… thuộc hạ có tội…\"", "Tào Tháo: \"Văn Nhược, chép lại lời người lính vừa nói. Một chữ cũng không được bớt.\"", "Tuân Úc: \"Lời buộc tội ấy, ai chịu đứng tên làm chứng?\"", "Tào Tháo: (Cầm bút.) \"Để trống. Ta còn phải nghĩ.\""], "mid": {"free": ["Thiết Vệ #1 (trước khi bùa đứt): \"Thừa tướng… chính ngài ký lệnh chém đầu gia quyến ta ở kiếp trước! Đừng chém bùa — ta không muốn quên nỗi đau đó nữa!\"", "Thiết Vệ #1 (sau khi bùa đứt — giọng vô hồn): \"…Tham kiến Thừa tướng. Thuộc hạ chờ lệnh.\"", "Tuân Úc: (Sững sờ) \"Chủ công… thứ bùa trên giáp họ không phải bùa tẩy não… nó là bùa trả lại ký ức thật! Chính lưỡi kiếm chém đứt bùa của chúng ta mới đang ép họ quên đi tội lỗi của ta!\"", "Tào Tháo: (Bàn tay cầm kiếm khẽ run lần đầu tiên trong đời) \"…Chém hết bùa đi. Nếu để họ nhớ, cả thiên hạ này sẽ chẳng còn ai dám đứng cùng ta.\""]}, "turns": {}}, "33": {"key": "WEI_10", "title": "Đàn tế trong tuyết", "plot": "Giữa bão tuyết trắng xóa trên đỉnh núi bắc, hai tế đàn đoạt hồn đang cháy ngọn lửa xanh lạnh lẽo. Xung quanh tế đàn xếp hàng chục chiếc quan tài gỗ mở nắp.", "obj": "Chia quân phá hủy cả 2 Tế Đàn trong tuyết trước khi hết Lượt 8.", "pre": ["Hạ Hầu Uyên: \"Chủ công! Xung quanh hai tế đàn không có xác dân thường — chỉ toàn quan tài trống!\"", "Điển Vi (bước lại gần, mắt trợn tròn): \"Nắp quan tài kia… khắc tên ta: Điển Vi! Bên cạnh là Quách Gia, Tuân Úc, Hạ Hầu Uyên!\"", "Âm Tuyết (Boss): \"Tế đàn này không giết các ngươi — nó đang gọi trước linh hồn những công thần nhà Ngụy vốn phải chết sớm trong lịch sử để họ khỏi phải chết vô ích vì dã tâm của Tào Tháo!\"", "Tào Tháo: (Gầm lên đầy kiêu ngạo nhưng đau đớn) \"Mạng tướng sĩ của Tào Tháo không thuộc về trời đất hay lịch sử! Chia hai cánh, đập nát cả hai tế đàn trước giờ Tý!\""], "post": ["Tư Mã Ý: \"Nhưng bão tuyết đã dẫn đàn phi long từ đỉnh núi đổ thẳng về phía tường thành Hứa Đô rồi. Chủ công, chúng ta chỉ còn một đêm nữa trước khi viện quân tới.\""], "mid": {"s1": ["Quách Gia: \"Một tế đàn vỡ rồi! Ngọn lửa xanh đang tắt!\""], "s2": ["Điển Vi: \"Cái quan tài khắc tên ta vỡ tan rồi! Ha ha, ta còn lâu mới chịu nằm vào đó!\""]}, "turns": {}}, "34": {"key": "WEI_11", "title": "Tường thành cuối", "plot": "Đêm cuối cùng trước khi mở cửa đại điện. Từng đàn phi long đen kịt lao xuống tường thành Hứa Đô dưới cơn mưa đá. Chỉ cần trụ qua một đêm này, binh viện sẽ tới.", "obj": "Bảo vệ Tào Tháo và giữ cổng tường thành không vỡ suốt 7 lượt chờ rạng sáng.", "pre": ["Hạ Hầu Đôn: \"Đàn phi long che kín cả bầu trời rồi! Chủ công lui vào trong thành đi!\"", "Tào Tháo: \"Ta mà lùi đêm nay thì ngày mai còn mặt mũi nào bước vào đại điện đối mặt kẻ chấp bút mật chiếu? Hổ Báo Kỵ theo ta giữ mặt thành!\""], "post": ["Tuân Úc: \"Đàn phi long tan rồi. Cửa Đại Điện Hứa Đô đang tự mở ra… Kẻ chấp bút mật chiếu thiếu nét móc cuối đang ngồi chờ ngài ngay trước ngai vàng.\""], "mid": {"t4": ["Điển Vi: \"Chúng đông quá! Khiên vỡ hết rồi!\""], "t7": ["@932|Trinh sát Ngụy: \"Báo Thừa tướng! Quân viện đã tới — không chỉ quân ta, trên cờ hiệu của họ còn có dấu tiếp tế chung từ Điểm Hẹn Hội Quân và kỵ binh phương Nam trợ chiến!\"", "@933|Tào Tháo: (Khẽ sững người, môi cong lên nụ cười hiếm hoi) \"Hóa ra… ta cũng không hoàn toàn cô độc như ta vẫn nghĩ.\""]}, "turns": {}}, "35": {"key": "WEI_12", "title": "Huyền Vũ tỉnh giấc", "plot": "Đại điện Hứa Đô lạnh lẽo không một bóng người. Ngay trước ngai vàng trống không, kẻ đã chấp bút đạo mật chiếu đêm nào chậm rãi đứng dậy, hai tay đặt lên thanh Huyền Vũ Thánh Kiếm đang rỉ ánh sáng xanh thẫm.", "obj": "Hạ Ảnh Tào Tháo và cướp lại Thần Binh Huyền Vũ ngay trước ngai vàng.", "pre": ["Tào Tháo: \"Cuối cùng ngươi cũng chịu lộ diện! Mật chiếu thiếu nét móc cuối, cấm quân phản biến, gương đồng Hán thất — tất cả là trò của ngươi! Tháo mặt nạ ra cho ta xem!\"", "Ảnh Tào Tháo (Boss — từ tốn tháo mặt nạ ngay trước trận, lộ gương mặt Tào Tháo 66 tuổi tóc bạc trắng, đầy vết sẹo và ánh mắt rỗng tuếch): \"Nhìn kỹ đi, Tào Mạnh Đức. Ngươi có nhận ra chính mình sau ba mươi năm nữa không?\"", "Hạ Hầu Đôn: \"Trời đất ơi… không thể nào! Hắn là… Chủ công lúc già?\"", "Ảnh Tào Tháo: \"Ta đã thắng [previous_loops] lần! Ta thống nhất phương Bắc bằng biển máu, gánh trọn tiếng xấu muôn đời để đổi lấy thái bình… để rồi chết trong đau đầu cô độc, trơ mắt nhìn họ Tư Mã bước lên cướp sạch cơ nghiệp và đẩy Trung Nguyên vào họa Ngũ Hồ loạn hoa!\"", "Tư Mã Ý: (Đứng phía sau đội hình Ngụy, mặt không đổi sắc, chỉ khẽ cụp mắt) \"…\""], "post": ["Ảnh Tào Tháo: (Đẩy kiếm về phía người sống.) \"Năm đó ta cũng bảo Văn Nhược chừa một dòng. Rồi ta cho đốt cả kho giấy.\"", "(Tào Tháo đặt bản cung lên mặt ngai. Ông ký tên, kéo nét móc cuối dài đến thủng giấy.)", "Tào Tháo: \"Sao thành năm bản. Trao tận tay người còn sống. Người đã khuất thì giao cho thân quyến.\"", "Quách Gia: \"Sau này họ có thể dùng nó để kiện ngài.\"", "Tào Tháo: \"Bởi thế mới phải sao năm bản.\""], "mid": {"half": ["Ảnh Tào Tháo: \"Nét móc cuối của chữ 'Tào' ta cố tình không viết xong trên mật chiếu Hứa Đô… là lời cầu xin cuối cùng của ta gửi cho chính mình: đừng bước lên bậc ngai vàng này nữa!\"", "Tào Tháo: \"Kẻ hèn nhát! Già rồi nên sợ tiếng xấu, sợ bị phản bội sao? Ta là Tào Mạnh Đức — dù phía trước là Cửu U hay phản trắc, ta thà tự tay nắm lấy Huyền Vũ Kiếm chứ không làm con chó giữ nhà cho Hắc Long!\""]}, "turns": {}}, "36": {"key": "QUN_01", "title": "Đèn tắt Lạc Dương", "plot": "Đêm trăng đen, toàn bộ đèn lồng thành Lạc Dương đột ngột phụt tắt cùng một lúc. Trong tay áo Điêu Thuyền, chiếc Mật Ấn hoàng thất nóng ran bất thường, rỉ ra những hạt bụi đen như vảy rồng.", "obj": "Đưa Điêu Thuyền cầm Mật Ấn thoát qua Cổng Đông trước khi vòng vây khép kín.", "pre": ["Nhan Lương (vung đại đao đứng chắn trước Điêu Thuyền): \"Cô nương! Cả kinh đô tối đen rồi — truy binh Hắc Đạo đang khép kín cổng Đông! Thanh đao của Nhan Lương này sẽ chém nát vòng vây mở đường cho cô nương!\"", "Trần Cung: \"Đừng đánh rơi Mật Ấn trong tay áo! Khoan đã… sao chiếc ấn đó lại rỉ ra hơi lạnh đen ngòm thế kia?\"", "Điêu Thuyền: \"Đêm nay đèn Lạc Dương tắt không phải vì gió… ta có cảm giác một thứ gì đó từng che chở Đại Hán suốt bốn trăm năm vừa chết ngạt dưới lòng đất.\""], "post": ["Điêu Thuyền (qua được Cổng Đông): \"Ta không phải con rối cho bất kỳ thái sư hay quân phiệt nào nữa. Ta giữ chiếc ấn này không phải để quỳ gối trước trời — mà để tự mình xem ai xứng đáng cầm nó.\""], "mid": {"t3": ["Trần Cung: \"Kìa! Có một vị khách lạ đứng trong mưa chỉ lối thoát tắt phía Bắc cổng Đông!\""], "boss": ["Lý Túc Đen: \"Đứng lại, nữ nhân không có tên trong sử sách! Ném chiếc Hoàng Ấn đó lại đây — giữ nó bên người là nàng đang kéo cả thiên hạ vào hố lửa!\""]}, "turns": {}}, "37": {"key": "QUN_02", "title": "Bóng thú ven thành", "plot": "Rời Lạc Dương chưa được mười dặm, dân chạy nạn phải dừng chân run rẩy bên bờ suối. Trong bụi rậm, hàng chục đôi mắt sói đỏ rực như than hồng đang rình mò.", "obj": "Quét sạch bầy sói dữ ven suối để dân chạy nạn băng rừng an toàn.", "pre": ["Nhan Lương: \"Ánh lửa đỏ trong mắt bầy sói này không giống thú rừng thường — nó tỏa ra mùi tro cháy y hệt hơi nóng từ đáy sông!\"", "Điêu Thuyền: \"Bà con không qua suối được nếu lũ sói còn ở đây. Giữ đội hình chặt, đẩy chúng khỏi bờ suối!\""], "post": ["Điêu Thuyền (cầm mảnh vải trẻ con): \"Lửa không chỉ cháy ở Lạc Dương… cả Trác Quận, Hứa Đô lẫn Giang Đông đều đang chìm trong cùng một đêm.\""], "mid": {"ward": ["Trần Cung: \"Sói dữ vừa vồ trúng rìa đoàn dân chạy nạn! Áp sát che chở trong phạm vi 1 ô ngay lập tức!\""], "down": ["Trần Cung: \"Khoan đã! Trên cổ con sói đầu đàn buộc một mảnh vải áo trẻ con… trên vải có thêu dấu cầu Trác Quận!\""]}, "turns": {}}, "38": {"key": "QUN_03", "title": "Thư tuyệt mệnh", "plot": "Một phong thư tuyệt mệnh gửi thẳng tới trướng Điêu Thuyền, hẹn giao trả nửa còn lại của Hoàng Ấn ngay giữa cầu đá. Đó rõ ràng là cái bẫy — nhưng cũng là cơ hội duy nhất lôi kẻ nội gián ra ánh sáng.", "obj": "Kéo dài thời gian giữ cầu đủ 4 lượt cho Trần Cung vạch mặt kẻ phản bội, sau đó hạ gục hắn.", "pre": ["Trần Cung: \"Cô nương nhìn mực viết trên phong thư tuyệt mệnh này đi! Mùi tanh nồng của máu khô — giống hệt loại mực dùng trong mấy đạo mật lệnh lạ đang lan truyền khắp Trung Nguyên!\"", "Điêu Thuyền: \"Kẻ hẹn ta giữa cầu đang trà trộn ngay trong ba sứ giả kia. Nhan Lương, cầm chân phục binh hai đầu cầu đủ bốn lượt để Trần tiên sinh buộc hắn lộ chân tướng!\""], "post": ["Mật Sứ Áo Đen (trăn trối): \"Nàng tưởng kẻ dẫn đường cho nàng đêm thoát Lạc Dương là bạn sao? Bước vào màn mưa phía trước đi… rồi nàng sẽ thấy hắn đang mặc bào của ai!\""], "mid": {"t4": ["Trần Cung: \"Chính là ngươi! Tay phải ngươi có vết mực máu khô! Xé áo hắn ra!\"", "Mật Sứ Áo Đen: \"Phát hiện rồi thì sao? Giết Điêu Thuyền, cướp Hoàng Ấn trước khi nàng kịp gặp Hoa Đà!\""]}, "turns": {}}, "39": {"key": "QUN_04", "title": "Vị khách trong mưa", "plot": "Mưa trút như thác đổ xuống khe núi. Người kiếm khách từng chỉ đường cho Điêu Thuyền đêm thoát khỏi Lạc Dương đang đứng chắn giữa lối đi — nhưng nay khoác trên vai tấm áo bào đen của Hắc Đạo, tay cầm thanh Phương Thiên Họa Kích rỉ máu.", "obj": "Cầm cự và đánh lùi Vị Khách Trong Mưa để mở đường qua khe núi.", "pre": ["Trần Cung: (Sững sờ đến đánh rơi nhịp thở) \"Tướng… tướng quân? Thế đứng đó… thanh Phương Thiên Họa Kích đó… sao ngài lại khoác bào Hắc Đạo?\"", "Nhan Lương: (Nắm chặt chuôi đại đao) \"Đường kích bá đạo nhường kia… khắp thiên hạ chỉ có một kẻ vung nổi — Lữ Phụng Tiên?\"", "Điêu Thuyền: \"Đêm Lạc Dương tắt đèn, chính ngươi đã chỉ lối cho ta thoát. Sao hôm nay ngươi lại chặn đường ta?\"", "Ảnh Lữ Bố (Boss — giọng trầm khàn, không hề sát khí với nàng): \"Ta chỉ lối cho nàng sống — không phải để nàng tiếp tục ôm chiếc Hoàng Ấn thối nát kia đi tìm cái chết! Giao nó ra đây!\""], "post": ["Ảnh Lữ Bố (nhảy lên vách đá khuất vào màn mưa): \"Nếu nàng vẫn không tin ta… hãy đi gặp Hoa Đà phía trước. Nghe xem những người chết dưới lòng đất đang nói gì về chiếc ấn nàng đang giữ!\""], "mid": {"boss": ["Trần Cung: \"Lạ thật! Mọi đường kích của hắn đều cố tình chệch khỏi chỗ hiểm của cô nương — hắn chỉ nhắm chém rách ống tay áo giữ Hoàng Ấn!\""], "half": ["Ảnh Lữ Bố: \"Ta đã chết một lần dưới chân lầu Bạch Môn để bảo vệ nàng… đừng bắt ta phải nhìn chiếc ấn đó nghiền nát nàng thêm một kiếp nữa!\"", "Điêu Thuyền: (Mắt mở lớn) \"Lầu Bạch Môn? Vết hằn trên cổ ngươi…\""]}, "turns": {}}, "40": {"key": "QUN_05", "title": "Người khâu hồn", "plot": "Giữa bãi đất trống rỗng dưới chân núi, thần y Hoa Đà đang quỳ áp tai xuống nền đá lạnh. Dưới lòng đất sâu văng vẳng hàng nghìn tiếng rên rỉ lẫn với tiếng chuông đồng từ tận phương Đông vọng lại.", "obj": "Phá hủy cả 2 Cột Khóa Hồn để giải thoát các linh hồn bị giam dưới lòng đất và đánh lui Ảnh Hoa Đà.", "pre": ["Hoa Đà: \"Điêu Thuyền cô nương! Đừng bước mạnh — dưới chân chúng ta có hàng vạn linh hồn bị xích lại! Kìa… tiếng chuông của Đại Kiều phu nhân từ Giang Đông đang vọng thẳng xuống lòng đất này!\"", "Điêu Thuyền: \"Kẻ đang đứng giữa hai cột khóa kia… hắn cầm kim chỉ khâu lại những bóng ma rách nát?\"", "Ảnh Hoa Đà (Boss — ngẩng mặt lên, lộ dung mạo giống hệt Hoa Đà với một vết chém dài đỏ ối ngang cổ): \"Ngươi đến rồi à… ta của quá khứ?\"", "Hoa Đà: (Lùi lại một bước, sắc mặt trắng bệch) \"Không thể nào… khuôn mặt đó… vết chém ngang cổ đó… là ta?\""], "post": ["Ảnh Hoa Đà (tan vào ánh sáng trắng lạnh): \"Được… vậy để ta xem ngươi và nữ nhân kia có cứu nổi họ bằng con đường khác không… Nhưng nhớ lấy: Tháp Hoàn Hồn có năm tầng Chuông – Ảnh – Kính – Vũ – Hồn. Nếu người điều khiển các ngươi dám bước vào đó gọi người chết về, chính các ngươi cũng chẳng khác gì ta!\""], "mid": {"s1": ["Ảnh Hoa Đà: \"Ta đã dùng cả đời cứu người, để rồi bị Tào Tháo chém đầu trong ngục chỉ vì hắn đa nghi! Sau khi chết, ta phát hiện ra Tháp Hoàn Hồn — ta khâu hồn bách tính lại thành binh sĩ Hắc Đạo để chúng tự đi đòi mạng các quân phiệt! Ta sai chỗ nào?\""], "s2": ["Hoa Đà: (Nước mắt rơi xuống tay áo) \"Y giả cứu người sống, không được phép dùng nỗi đau của người chết làm binh khí! Để họ yên nghỉ đi — ta xin ngươi!\""]}, "turns": {}}, "41": {"key": "QUN_06", "title": "Lều bạt Tây Lương", "plot": "Gió cát Tây Lương gào rít quanh những dãy lều bạt bị đốt cháy nham nhở. Hắc Đạo đã đánh úp trại ngựa nhằm ngăn Điêu Thuyền kết minh với các bộ tộc ngoài quan ải.", "obj": "Giành lại Trại Ngựa Tây Lương và giải cứu các thủ lĩnh ngoài quan ải.", "pre": ["Mã Siêu (vung thương đứng trên đồi cát): \"Tây Lương Mã Mạnh Khởi đây! Hắc Đạo dám cướp trại ngựa nhà họ Mã sao? Điêu Thuyền cô nương, cứ tiến vào giải cứu các thủ lĩnh, lũ kỵ binh đen này để ta nghiền nát!\"", "Hoa Đà: \"Khoan đã Mã tướng quân, trong lều chính của bọn Hắc Đạo có treo một tấm da thú vẽ hình mười con thần thú khổng lồ!\""], "post": ["Mã Siêu: \"Trại ngựa đã về tay ta! Các thủ lĩnh Tây Lương đồng ý ủng hộ cô nương. Đường về phương Nam phải đi qua vùng khí độc Nam Trung — nghe nói Chúc Dung phu nhân đang chờ sẵn ở cửa rừng.\""], "mid": {"win": ["Trần Cung: (Đọc chữ Khương cổ trên tấm da thú) \"Trời ơi… chữ Khương cổ khắc ở đây viết rằng: 'Kim Hổ, Bích Xà, Băng Cốt… mười vị thần thú ngoài biên ải không phải yêu quái — chúng là Thập Phương Trấn Ấn khóa chặt xiềng xích cho Hắc Long dưới Cửu U! Kẻ nào tham lam giết đủ mười con sẽ tự tay mở tung miệng rồng!'\"", "@1072|Hoa Đà: (Rùng mình) \"Chết rồi… chúng ta đã lỡ tay đi thảo phạt mấy con thần thú đó rồi sao?\""]}, "turns": {}}, "42": {"key": "QUN_07", "title": "Khói độc Nam Trung", "plot": "Rừng già Nam Trung chìm trong màn khói độc tím ngắt bốc lên từ những khe nứt dưới mặt đất. Chúc Dung đứng chờ ngay đầu rừng với ngọn đuốc lửa thiêng xua độc.", "obj": "Mở đường đưa Điêu Thuyền vượt qua vùng Khói Độc Nam Trung tới điểm thoát phía Đông.", "pre": ["Chúc Dung: \"Đi theo vết lửa của ta, đừng giẫm vào vũng khói tím! Mạnh Hoạch, dọn sạch đám thú độc chắn cầu dây đi!\"", "Mạnh Hoạch: \"Ha ha! Đám Hắc Đạo dám chui vào rừng nhà ta thả độc sao? Để xem da chúng dày hay chùy ta cứng!\"", "Điêu Thuyền: \"Đa tạ Chúc Dung phu nhân. Màn khói độc này… sao mùi giống hệt bụi đen rỉ ra từ chiếc Hoàng Ấn của ta?\"", "Chúc Dung: (Sắc mặt nghiêm lại) \"Vì nó không phải chướng khí rừng già — nó là hơi thở rò rỉ từ đáy Cửu U. Người Nam Trung chúng ta có câu cổ ngữ: 'Tứ Linh vốn là bốn ngón tay xẻ thịt Hoàng Long. Bốn chiếc ấn càng sáng, xác rồng dưới đất càng cựa mình.'\""], "post": ["Trần Cung (chạy tới báo gấp): \"Cô nương! Vừa có tin dữ từ cổng Tây: cận thần Tạ Trung đã mở cửa Tây cho kỵ binh Hắc Đạo tập kích trại hậu cần của ta! Quân báo nói hắn nhận vàng của Hắc Đạo!\""], "mid": {"t3": ["Man Hắc (Boss): \"Chúc Dung! Ngươi biết bí mật Tứ Ấn rồi mà vẫn dẫn đường cho kẻ cầm Hoàng Ấn sao?\"", "Chúc Dung: \"Ta không dẫn đường cho Hoàng Ấn — ta dẫn đường cho một người sống dám hỏi câu hỏi mà chưa vị vua nào dám hỏi!\""]}, "turns": {}}, "43": {"key": "QUN_08", "title": "Ván cờ thái sư", "plot": "Cổng Tây mở toang giữa đêm. Cận thần Tạ Trung — người từng theo hầu hoàng thất từ ngày rời Lạc Dương — đứng lặng trên bậc đá nhìn kỵ binh Hắc Đạo tràn vào, tay ôm chặt một chiếc túi vải nặng trĩu.", "obj": "Đẩy lùi cuộc tập kích Cổng Tây và hạ gục Cận Thần Tạ Trung.", "pre": ["Mã Siêu: \"Tên phản đồ Tạ Trung! Hắn ôm nguyên túi vàng Hắc Đạo thưởng mà vẫn còn mặt mũi đứng đó sao?\"", "Điêu Thuyền: \"Tạ Trung… ngươi từng khóc cùng ta đêm Lạc Dương cháy. Nói đi, chúng trả ngươi bao nhiêu vàng để bán đứng cả đoàn người này?\"", "Tạ Trung (Boss — không hề rút kiếm tấn công trước, chỉ cười mà nước mắt chảy ròng ròng): \"Vàng à? Cô nương cứ giết ta đi… rồi tự tay mở cái túi này ra mà xem 'vàng' của ta là gì…\""], "post": ["(Túi rơi xuống. Không một đồng tiền. Bốn ngăn vải, bốn cái tên thêu xiêu vẹo. Ngăn út có chiếc kim cong quấn chỉ đỏ.)", "Nhan Lương: \"Hắn mang túi tiền ra trận chỉ để đựng một cây kim?\"", "Tạ Trung: \"Anh cả xé buồm. Anh hai làm nứt sáo. Anh ba đeo mặt nạ đứt quai… Từ bé cái gì hỏng cũng đưa ta.\"", "Điêu Thuyền: \"Còn áo ngươi?\"", "Tạ Trung: (Nhìn đường chỉ xổ ở cổ tay.) \"Ta cứ tưởng còn kịp.\"", "(Điêu Thuyền xỏ kim. Đến mũi khâu thứ ba, bàn tay trong tay nàng đã lạnh.)", "Điêu Thuyền: \"Nhan Lương, đưa sổ đây. Chỗ người nhận tin, ghi tên ta.\""], "mid": {"ward": ["Trần Cung: \"Kỵ binh địch vừa chém tới xe hậu cần cổng Tây! Giữ chặt 1 ô quanh điểm trại, không được để chúng đốt sạch lương thảo!\""], "boss": ["Tạ Trung: \"Nhà họ Tạ ta có bốn anh em. Kiếp trước, anh cả chết đói theo quân Thục, anh hai chết cháy trên sông Đông Ngô, anh ba bị chôn sống dưới Hoàng Hà quân Ngụy… còn ta chết trong đống tro Lạc Dương!\"", "@1112|Tạ Trung: \"Ba anh ta còn sống. Nếu cô nương gặp họ, xin đừng bảo ta đã khóc.\"", "@1113|Tạ Trung: \"Bức báo tang đầu tiên đến, ta giấu đi. Sợ hai anh còn lại bỏ việc chạy về.\"", "@1114|Tạ Trung: \"Còn một người. Ta viết thư bảo anh đừng về. Ta lại sợ anh nghe lời.\"", "@1115|Tạ Trung: \"Ta đã ký nhận cả ba lần. Đến lượt ta, ai ký đây?\""]}, "turns": {}}, "44": {"key": "QUN_09", "title": "Những kẻ vô danh", "plot": "Giữa bình nguyên hoang vu, một đoàn người mặc áo vải rách, không treo bất kỳ ngọn cờ nào của Ngụy, Thục hay Ngô đang liều chết chống lại vòng vây Hắc Đạo.", "obj": "Cứu sống ít nhất 3 chiến binh không cờ hiệu và tiêu diệt Vô Diện Tướng.", "pre": ["Giả Hủ (bước ra từ đám khói, giọng tỉnh táo lạnh lùng): \"Giả Văn Hòa bái kiến cô nương. Đừng nhầm — đám người áo vải kia không phải tàn quân hoàng thất. Họ là dân lưu vong từ Bình Nguyên, Giang Đông, Hứa Đô gom lại… họ không còn tin Lưu, Tào hay Tôn nữa, họ chỉ đứng về phía kẻ nào chịu kết thúc vòng lặp này.\"", "Chiến Binh Vô Danh #1: \"Chúng tôi không cần hoàng đế! Chúng tôi chỉ muốn ngày mai mặt trời mọc lên mà không có quân phiệt nào tới bắt con trai tôi đi lính nữa!\"", "Điêu Thuyền: \"Không được để bất kỳ ai trong số họ chết trong vô vọng! Toàn quân xông lên bảo vệ họ!\""], "post": ["Giả Hủ: \"Đoàn người vô danh đã an toàn. Cô nương, phía trước là Mộ Kiếm — nơi Kiếm Thánh để lại bằng chứng về những kiếp trước.\""], "mid": {"ward": ["Giả Hủ: \"Một người áo vải vừa lấy thân mình chắn đao cho đứa trẻ! Đừng để họ chết trong vô vọng — áp sát che chắn ngay!\""], "t3": ["Giả Hủ: \"Hắc Đạo sợ nhất đám người không cờ hiệu này — vì họ không mang hận thù phe phái, Hắc Long không ăn được máu của họ!\""]}, "turns": {}}, "45": {"key": "QUN_10", "title": "Mộ kiếm", "plot": "Một thung lũng lặng như tờ, cắm chi chít hàng trăm thanh kiếm gãy rỉ sét. Điều khiến toàn quân sởn gai ốc: hình dáng của chúng giống hệt bốn thanh Thánh Kiếm của bốn vị chủ soái.", "obj": "Diệt sạch tà thú và thu thập mảnh vỡ của thanh kiếm gãy giữa Mộ Kiếm.", "pre": ["Mã Siêu: (Rút thử một thanh kiếm gãy dưới đất lên) \"Chuyện quái gì thế này? Thanh kiếm gãy này… khắc hình Thanh Long, bên kia là Chu Tước, Huyền Vũ… có tới hơn một trăm bộ Tứ Thánh Kiếm bị bẻ gãy nằm chồng chất ở đây!\"", "Giả Hủ: \"Mỗi bộ kiếm gãy là một vòng đã qua. Đếm đến bộ thứ [previous_loops] thì hết. Bên cạnh vẫn chừa một huyệt trống.\"", "Điêu Thuyền: \"Nhìn kìa — duy chỉ có thanh Bạch Hổ Kiếm là không có lấy một thanh nào gãy ở đây… Tà thú đang bị mảnh thép gọi tới, quét sạch chúng!\""], "post": ["Điêu Thuyền: \"Phía trước là Chín Bậc Bạch Ngọc dẫn vào cửa lăng. Chúng ta sắp biết vì sao tên ta bị xóa khỏi sử sách rồi.\""], "mid": {"down": ["Hoa Đà: \"Không có kiếm Bạch Hổ trong mộ. Vậy sau mỗi lần bại trận, ai đã đem nó đi?\""]}, "turns": {}}, "46": {"key": "QUN_11", "title": "Chín bậc bạch ngọc", "plot": "Chín bậc thềm bạch ngọc dẫn thẳng lên cửa cổ lăng. Trên mỗi bậc đều khắc lịch sử của thời Tam Quốc — nhưng càng lên cao, dòng chữ càng loang lổ máu. Hai đốm lửa xanh đang thiêu đốt cửa ngọc bích.", "obj": "Dập tắt cả 2 Đốm Lửa Xanh khóa cửa lăng chậm nhất lượt 8 và hạ Bạch Cốt.", "pre": ["Trần Cung: (Đọc nhanh các bậc đá) \"Bậc thứ nhất: Đổng Trác đốt Lạc Dương… Bậc thứ năm: Quan Độ, Xích Bích… Bậc thứ tám: Tư Mã thị soán Ngụy… Nhưng kìa — trên bậc thứ chín, dòng chữ khắc tên Điêu Thuyền bị ai đó dùng kiếm cạo đen sạch trơn!\"", "Bạch Cốt (Boss): \"Vì trong chính sử không hề có ngươi, Điêu Thuyền! Ngươi chỉ là một cái tên truyền thuyết — biến số duy nhất không bị Thiên Mệnh trói buộc! Tắt lửa xanh đi là ngươi sẽ mở khóa thanh Bạch Hổ Thánh Kiếm đấy!\""], "post": ["Giả Hủ: \"Hắn không mang thêm quân nào nữa. Hắn chỉ đứng một mình trên bậc đá cuối chờ câu trả lời của cô nương.\""], "mid": {"s1": ["Chúc Dung: \"Một ngọn lửa xanh tắt rồi! Cửa ngọc bích ngừng nứt!\""], "s2": ["Điêu Thuyền: \"Cửa lăng đã mở! Thanh Bạch Hổ Thánh Kiếm đang nằm ngay trên bậc đá cuối cùng… và Vị Khách Trong Mưa đang đứng chờ ta ở đó.\""]}, "turns": {}}, "47": {"key": "QUN_12", "title": "Bạch Hổ gầm vang", "plot": "Gió lớn gào thét qua chín bậc bạch ngọc như tiếng Bạch Hổ gầm vang giữa trời đất. Trên bậc đá cao nhất, Vị Khách Trong Mưa gỡ bỏ nón tơi, để lộ dung mạo uy vũ mà tiều tụy của Chiến Thần năm xưa.", "obj": "Đánh bại Ảnh Lữ Bố trong trận quyết đấu cuối cùng và nắm lấy Bạch Hổ Thánh Kiếm.", "pre": ["Ảnh Lữ Bố: \"Ta thấy nàng ngồi khâu áo cho người vừa rút kiếm chặn đường nàng. Đến lượt ta, nàng có chịu ngồi lại một lát không?\"", "Điêu Thuyền: \"Ta đã thấy hết. Và ta biết vì sao suốt 12 hồi qua ngươi chưa từng ra tay giết ta.\"", "Ảnh Lữ Bố: (Nâng Phương Thiên Họa Kích lên, hỏi câu hỏi định mệnh của cả trò chơi) \"Vậy trả lời ta bằng lưỡi kiếm đi: Giao ấn cho trời để chấm dứt mọi đau khổ — hay giữ vận mệnh trong tay người sống, dù ngày mai họ vẫn có thể đổ máu?\"", "Điêu Thuyền: (Rút kiếm bước qua bậc đá cuối, ánh mắt rực sáng) \"Ta sẽ không giao bất kỳ mạng sống nào cho trời đất hay con rồng dưới Cửu U nữa! Đỡ kiếm đi!\""], "post": ["Ảnh Lữ Bố: (Đặt Bạch Hổ Thánh Kiếm và mảnh ngọc của Quần Hùng xuống bậc đá.) \"Lần nào ta cũng chọn hộ nàng. Đưa nàng khỏi thành. Giấu nàng khỏi trận. Đến lúc quay lại, ta chẳng biết nàng muốn đi đâu.\"", "Điêu Thuyền: \"Ta muốn đi qua cửa ấy. Chàng ngồi lại với ta cho tới khi tạnh mưa, được không?\"", "(Hai người ngồi xuống. Mưa vẫn rơi. Lần đầu tiên, người cầm kích chịu buông tay trước.)", "Ảnh Lữ Bố: \"Đi đi. Ta biết nàng còn nhiều việc.\"", "Điêu Thuyền: \"Ta nói là tới khi tạnh.\"", "(Không tua nhanh. Giữ hai nhịp im lặng. Hạt mưa cuối rơi qua bàn tay người đã tan biến. Điêu Thuyền đứng dậy, tự mình nhặt kiếm. Ghi nhận sự thật của Quần Hùng.)", "@1209|Giả Hủ: \"Bạch Hổ đã mở cửa. Những chỗ trống trên bàn hội quân, cô nương muốn để ai ngồi?\"", "@1210|Giả Hủ: \"Đủ bốn người rồi. Chỉ còn đợi cô nương.\""], "mid": {"half": ["Trần Cung: \"Tướng quân… ngài đang nhường đường cho cô nương sao?\"", "Nhan Lương: \"Lữ Phụng Tiên! Ngươi cố tình thu lực nửa đường sao?\"", "Ảnh Lữ Bố: \"Ta không nhường! Ta đang thử xem đôi vai một nữ nhân không có tên trong sử sách có gánh nổi cả thời đại này không!\""]}, "turns": {}}, "57": {"key": "FINAL_01", "title": "Cửu U · Huyết Vũ", "plot": "Mây đen tụ lại thành một xoáy nước khổng lồ trên vực sâu Cửu U. Bốn đạo quân xuất phát từ bốn phương trời, bốn thanh Thánh Kiếm cùng tỏa sáng — còn dưới vực thẳm, xác thối của Hoàng Long Đại Hán đang cựa mình gào thét, kéo theo những giọt mưa máu đầu tiên.", "obj": "Phá 4 ấn phụ → dùng 4 thanh Thánh Kiếm phá 4 tầng giáp → hạ Hắc Long trước khi bộ đếm Huyết Vũ (14 lượt) đổ xuống nhấn chìm bản đồ.", "pre": ["Lưu Bị (Góc Đông): \"Cửa Cửu U đây rồi. Bốn đạo quân xuất phát riêng, hẹn nhau phá vỡ ấn phụ rồi hội tụ giữa đài rồng!\"", "Tào Tháo (Góc Bắc): \"Hừ, không ngờ có ngày Tào Tháo ta phải phối hợp thời điểm với Lưu Bị và Tôn Quyền. Đừng có chậm chân đấy!\"", "Tôn Quyền (Góc Nam): \"Bớt lời đi Tào Tháo! Mưa máu sắp đổ rồi, phá ấn trước rồi tính sổ sau!\"", "Điêu Thuyền (Góc Tây): (Giữ chặt Bạch Hổ Kiếm) \"Nghe kỹ đây cả ba vị — nhìn lên bốn tầng vảy của con rồng kia đi. Thứ chúng ta sắp chém không chỉ là một con quái vật.\"", "Hắc Long: \"Lần thứ [loop_counter]. Các ngươi vẫn đến đủ bốn người. Lần này, ai ở lại giữ thuyền?\""], "post": [], "mid": {}, "turns": {}, "seal": [["Hắc Long: \"Ngươi cứu đứa bé ấy. Ngày mai ngươi cần lính, nó có quyền từ chối không?\"", "Lưu Bị: \"Có. Nếu nó muốn chèo đò, ta trả tiền đò như mọi người.\""], ["Hắc Long: \"Thuyền treo áo trắng kia có thể giấu cả trăm tay đao. Ngươi dám mở bến sao?\"", "Tôn Quyền: \"Ta lên chiếc đầu tiên. Nếu ta đoán sai, mũi tên đầu cứ để ta nhận.\""], ["Hắc Long: \"Một nét bút đủ xóa lời khai. Mạnh Đức, cần ta mài mực cho không?\"", "Tào Tháo: \"Muộn rồi. Năm bản đều đã ra khỏi thành.\""], ["Hắc Long: \"Ngươi có thể để trời chọn thay mình. Chẳng ai trách ngươi cả.\"", "Điêu Thuyền: \"Ta đã hứa nhận tin. Đưa sổ đây.\""]]}}, [["Sứ Giả Đông: \"Ba trận vừa qua máu chảy đủ thấm vào ngọc rồi. Nhìn mặt sau đi — vảy thứ nhất đã tỉnh.\"", "Chủ Soái (tùy phe đang chơi): \"Đây là bản đồ dẫn tới sào huyệt Hắc Đạo sao?\"", "Sứ Giả Tây: \"Không phải bản đồ. Là hóa đơn máu của thiên hạ. Nếu bốn phe các ngươi cứ giữ riêng quân mình mà đi tới cuối đường, con rồng này sẽ nuốt trọn cả bốn.\"", "Sứ Giả Nam: \"Ta đề nghị một phép thử: trao đổi hai vị tướng giữa các phe, để người phương Bắc thấy nỗi đau phương Nam. Hoặc nếu ngài không tin kẻ khác, cứ nhận xe lương của thương đoàn rồi đi tiếp.\"", "Sứ Giả Bắc: \"Lạ thật… khi người khác phe đứng chung một ngọn cờ, vệt đen trên mặt ngọc lại mờ đi một tấc.\"", "Sứ Giả Tây: (Thở dài) \"Vẫn là câu trả lời quen thuộc của [previous_loops] lần trước. Cầm lấy lương thảo đi.\""], ["Sứ Giả Nam: \"Máu từ Bạch Hà, Sài Tang, Hoàng Hà và Tây Lương đều đang chảy về một chỗ.\"", "Sứ Giả Bắc: \"Các ngươi vừa hạ những kẻ phản bội ngay trong trướng mình. Có ai trong các ngươi kịp hỏi xem… vì sao chúng biết rõ quá khứ lẫn tương lai của các ngươi đến vậy không?\"", "Chủ Soái: \"Hắc Đạo cài gián điệp khắp nơi. Đánh tan chúng là xong.\"", "Sứ Giả Đông: \"Kẻ chết không cần gián điệp. Chúng chỉ cần ký ức. Nào — hôm nay ngài có dám gửi một vị tướng tin cẩn sang phe đối thủ, hay vẫn ôm lấy tiếp tế của thương đoàn?\"", "Sứ Giả Đông: \"Tốt. Hãy lắng nghe những gì vị tướng mới mang về bên quân trướng — đừng gạt đi dù nó nghe như lời nói dối.\"", "Sứ Giả Nam: \"Đội ngũ càng tinh nhuệ, vết chém sau này lên nhau càng ngọt.\""], ["Sứ Giả Tây: \"Tầng vảy thứ ba đã thành hình. Bốn vị chủ soái sắp chạm tay vào bốn thanh Thánh Kiếm rồi.\"", "Chủ Soái: \"Có Thánh Kiếm, chúng ta sẽ phong ấn Hắc Long và trả lại thái bình.\"", "Sứ Giả Bắc: \"Từng có rất nhiều người nói đúng từng chữ đó. Thế rồi ngay sáng hôm sau khi Hắc Long ngủ yên, bốn thanh Thánh Kiếm kia quay sang đâm thẳng vào ngực nhau.\"", "Sứ Giả Đông: \"Chỉ còn một lần hội quân nữa trước Cửu U. Hoán đổi tướng để đập tan nghi kỵ — hay giữ quân chờ ngày thanh toán?\"", "Sứ Giả Tây: \"Có một vết nứt nhỏ trên vảy rồng… lần đầu tiên sau trăm kiếp, bầu trời Cửu U không hoàn toàn tối đen.\"", "Sứ Giả Bắc: \"Lương thảo đủ rồi. Đường xuống Cửu U đang rộng mở chờ ngài.\""], ["Sứ Giả Đông: \"Khi chiếc mặt nạ rơi xuống, người ấy gọi ngài bằng tên gì?\"", "Chủ Soái: \"Dù hắn là ai, Hắc Long vẫn phải dừng lại ở Cửu U.\"", "Sứ Giả Tây: \"Cửa đã mở. Ngài có thể đi ngay. Những ghế còn trống ở đây, chúng ta sẽ giữ lại.\"", "Sứ Giả Nam: (Cảnh báo lạnh gáy) \"Nhớ kỹ: đi vào Cửu U khi chỉ mới hiểu một nửa sự thật, chiến thắng của ngài sẽ là lời nguyền tàn nhẫn nhất.\"", "Cả 4 Sứ Giả: \"Bốn mảnh sự thật đã đủ. Bốn thanh Thánh Kiếm đã sẵn sàng. Hẹn gặp lại tại Cửu U · Huyết Vũ — nơi chính các ngươi sẽ bị xét xử.\""]], [["Thiên hạ thái bình", "\"Bốn luồng kiếm quang xé toạc tầng mây. Trên bờ sông, đoàn thuyền chở dân trở lại quê nhà. Hắc Long đã bị phong ấn.\"", "Tào Tháo: \"Thuyền đi Kinh Châu, quân ai giữ?\"", "Lưu Bị: \"Trên ấy còn dân của ta.\"", "Tôn Quyền: \"Đấy là thuyền của Giang Đông.\"", "(Ba người cùng nắm sợi dây neo. Tiếng ván gỗ nứt át mất tiếng gõ thứ tư.)", "Điêu Thuyền: \"Buông ra. Có người dưới cầu!\"", "(Đêm Trác Quận. Mã Hạc ngửa mặt đón sợi dây. Trong mảnh gương, lần này hiện rõ ba bàn tay vừa giằng đứt nó. Hắn chụp lấy đầu dây, quay người kéo chốt xích.)", "Mã Hạc: \"Lần này ta sẽ không cho họ qua.\""], ["Giao ấn cho trời", "Điêu Thuyền: \"Nếu mai này họ còn nhớ một người trong bốn chúng ta, cái tên ấy sẽ lại thành một lá cờ. Phải xóa cả bốn.\"", "Tào Tháo: \"Cả tên trên bản cung?\"", "Điêu Thuyền: \"Cả tên ấy.\"", "Tào Tháo: (Gấp tờ giấy lại.) \"Vậy xin để nguyên lời người lính.\"", "Tôn Quyền: \"Cho ta nghe chuông thêm một lần.\"", "(Không có tiếng chuông. Một mái chèo khẽ gõ vào mạn thuyền.)", "Lưu Bị: \"Nghe rồi. Đủ cả bốn.\"", "Bốn thanh kiếm xuyên qua bốn mặt ấn. Hắc Long chìm xuống. Trong sổ quân, từng cái tên nhòe đi. Những lời khai vẫn còn. Trên bến, dây neo tự tuột khỏi cọc. Mưa tạnh.", "Mười năm sau. Bốn pho tượng không mặt bên gác chuông. Một người lái đò có sẹo ở bàn tay đặt bốn bát cơm trước tượng.", "Đứa trẻ: \"Cha nhớ họ là ai à?\"", "Người lái đò: \"Không. Cha chỉ nhớ hồi bé có người gỡ tay cha ra khỏi kẽ ván.\"", "(Anh nhìn bốn bát cơm, lấy thêm một bát đem xuống đặt dưới gầm cầu.)", "Người lái đò: \"Còn ông nữa, Mã Hạc.\""], ["Vận mệnh trong tay người sống", "Hắc Long: \"Đập đi. Ngày mai các ngươi sẽ lại giành nhau một tấc đất, một bến sông. Lúc ấy đừng gọi trời.\"", "Tào Tháo: \"Ta vẫn muốn Kinh Châu.\"", "Tôn Quyền: \"Ta vẫn không cho.\"", "(Lưu Bị bật cười. Dưới đài, hai chiếc thuyền đã áp mạn.)", "Điêu Thuyền: \"Thế thì mai các ông tự sang mà nói với nhau.\"", "(Nàng đập ấn trước. Ba người kia lần lượt làm theo. Ánh sáng dọc bốn cây cầu tắt phụt.)", "Trong bóng tối, tiếng gọi nhau lần lượt vang lên từ bốn bờ. Một chiếc đèn dầu được chuyền từ thuyền này sang thuyền khác. Đến khi ánh lửa soi tới đài đá, con rồng đã tan thành tro. Trên đài chỉ còn bốn lưỡi kiếm gãy.", "@boat", "Người lái đò có sẹo ở tay: \"Bốn vị sang đâu?\"", "Lưu Bị: \"Trác Quận. Bao nhiêu tiền?\"", "Người lái đò: \"Mỗi người hai đồng. Vũ khí tính riêng.\"", "Tào Tháo: (Nhìn bốn chuôi kiếm.) \"Gãy cả rồi, còn tính sao?\"", "Người lái đò: \"Gãy thì các vị tự chèo.\"", "Tôn Quyền xắn tay áo trước tiên. Điêu Thuyền mở sổ khách sang một trang mới. Nàng viết tên mình vào dòng đầu, rồi chuyền bút cho người bên cạnh.", "Ba tiếng gõ. Một nhịp chờ. Tiếng thứ tư vọng từ bờ. Cả bốn cùng quay thuyền lại."]], ["\"Trên cổ con hổ vàng không có vết thương chiến trận — chỉ có vết hằn rỉ máu của sợi xích đồng bốn trăm năm.\"", "\"Máu xanh của nó chảy ngược xuống khe đá, hướng thẳng về phía Cửu U như lời báo tang.\"", "\"Khi xương băng vỡ vụn, trên trán nó hiện ra ấn triện cổ của Hán Cao Tổ: 'Kẻ gác cửa thứ ba'.\"", "\"Nó không hề tấn công làng mạc — nó chỉ đứng yên trước hang động suốt hàng thế kỷ cho tới khi các ngươi tới giết nó.\"", "\"Ánh mắt cuối cùng của nó không có sát khí… chỉ có nỗi kinh hoàng: 'Các ngươi vừa chặt đứt nửa số xiềng khóa con rồng rồi!'\"", "\"Mười hai tượng đồng cổ nhà Tần đúc ra không phải để phô trương — mà để đè nắp hầm Cửu U.\"", "\"Lông lửa tắt ngấm. Phía chân trời Cửu U đột ngột lóe lên một tia chớp đỏ.\"", "\"Nó gầm lên một tiếng ai oán về hướng Tây Bắc — hướng Điêu Thuyền đang đi qua Mộ Kiếm.\"", "\"Trên mai rùa khổng lồ khắc đúng một câu: 'Chỉ còn một mắt xích nữa thôi… xin đừng giết ta.'\"", "\"Tiếng xích sắt cuối cùng đứt phăng vang dội khắp thiên hạ! Hoa Đà kinh hoàng thốt lên: 'Thập Phương Trấn Ấn đã hủy sạch — Hắc Long dưới Cửu U vừa lấy lại toàn bộ sức mạnh thật sự của nó!'\""], [["Thủ Vệ Thanh Âm: \"Ngươi nghe thấy tiếng chuông Đại Kiều gõ trên sông Giang Đông chưa? Bước qua tầng này là ngươi đang gõ vào cửa nhà người chết đấy.\""], ["Thủ Vệ Vô Diện: \"Họ đã ngã xuống rồi. Thứ ngươi sắp mang về chỉ là cái bóng mang gương mặt họ thôi — ngươi vẫn muốn đi tiếp sao?\""], ["Thủ Vệ Gương Đồng: \"Mảnh đồng ở đây từng đúc ra gương Thành Đô và gương Hứa Đô. Nhìn vào đi — ngươi thấy một vị minh chủ nhân từ, hay một kẻ ích kỷ giống hệt Hắc Đạo?\""], ["Thủ Vệ Huyết Vũ: \"Mỗi giọt mưa máu rơi ở đây sẽ chảy thẳng về trận cuối Cửu U. Tội lỗi ngươi vay hôm nay, Hắc Long sẽ đòi đủ lãi.\""], ["Người Gác Kim Khâu: \"Đài Hoàn Hồn đã mở. Chọn tối đa ba linh hồn ngươi không nỡ buông tay đi… Hẹn gặp lại ở Cửu U, nơi chính tên của họ sẽ vạch trần ngươi.\"", "Tướng vừa được hồi sinh: (Giọng hơi vang xa) \"…Ta về rồi, chủ công. Nhưng lạ lắm… sao ta không còn cảm thấy hơi ấm của gió nữa?\""]], [["Lưu Bị × Quan Vũ", [["SHU", "02"]], ["Quan Vũ: \"Đại ca, gạo cứu dân Bình Nguyên có dấu Đồn điền Tào Tháo. Ngài nghĩ Tào Mạnh Đức thật sự tốt bụng sao?\"", "Lưu Bị: \"Ta không biết Tào Tháo nghĩ gì. Nhưng người dân bình thường ở đâu cũng sợ đói như nhau thôi, Nhị đệ.\""]], ["Trương Phi × Triệu Vân", [["SHU", "04"]], ["Trương Phi: \"Tử Long, ngươi cứ bình tĩnh như mặt hồ thế không thấy lạnh sống lưng à? Bọn Hắc Đạo toàn đánh kiểu biết trước tương lai!\"", "Triệu Vân: \"Ta chỉ biết một điều: nếu phía trước là tường lửa, người cầm thương đứng đầu không được phép run tay.\""]], ["Pháp Chính × Hoàng Trung", [["SHU", "06"]], ["Hoàng Trung: \"Tạ Uyên chết mà không có một xu vàng trên người. Lão phu đánh trận nửa đời, lần đầu chém một kẻ phản bội mà lòng nặng như chì.\"", "Pháp Chính: \"Vì hắn không phản bội vì tiền, lão tướng quân. Hắn phản bội vì tin rằng chiến thắng của chúng ta sẽ giết chết con cháu hắn.\""]], ["Gia Cát Lượng × Ngụy Diên", [["SHU", "10"]], ["Ngụy Diên: \"Thừa tướng, mấy tên giữ ngọc mặc giáp Thục cũ rỉ đó nói ngài sẽ chết rũ trên xe gỗ ở Kỳ Sơn. Ngài không thấy rợn người sao?\"", "Gia Cát Lượng: \"Kẻ sợ chết thì đã ở lại Ngọa Long Cương cày ruộng rồi, Văn Trường. Điều ta sợ duy nhất là chết rồi mà vòng lặp vẫn quay tiếp.\""]], ["Tôn Quyền × Lữ Mông", [["WU", "02"]], ["Lữ Mông: \"Chủ công, tên thổi sáo ngoài khơi nhắc tới kế 'áo trắng qua sông đánh úp đồng minh' của mạt tướng. Mạt tướng thề cả đời chưa từng bàn kế đó với ai!\"", "Tôn Quyền: \"Nếu hắn biết cả kế chưa từng lập… vậy kẻ đứng sau Hắc Đạo đang đọc tương lai của Giang Đông như đọc sách.\""]], ["Cam Ninh × Thái Sử Từ", [["WU", "04"]], ["Cam Ninh: \"Này Tử Nghĩa, lúc chém tên giả dạng lính Giang Đông ở Sài Tang, ngươi có thấy nước mắt hắn chảy qua khăn đen không?\"", "Thái Sử Từ: \"Thấy. Một kẻ khóc khi đánh mình không thể là lũ đạo tặc hám lợi được.\""]], ["Đại Kiều × Tôn Thượng Hương", [["WU", "09"]], ["Tôn Thượng Hương: \"Chị dâu, từ lúc rời Gác Chuông Cổ, sao chị cứ giữ mãi cái chày chuông rướm máu ấy?\"", "Đại Kiều: \"Vì mỗi khi đêm xuống, chày chuông lại rung nhẹ… như có ai đó ở bãi cọc Xích Bích đang chờ chị gõ thêm một tiếng cuối cùng.\""]], ["Chu Du × Tôn Quyền", [["WU", "10"]], ["Chu Du: \"Đêm Triều Đen, nếu không có dân chạy nạn bờ bắc thắp đèn, cả hạm đội Giang Đông đã chìm rồi.\"", "Tôn Quyền: \"Từ nay trở đi, Công Cẩn, nếu có ngày ta đòi đánh sang bờ bắc… hãy nhắc ta nhớ ánh đuốc đêm nay.\""]], ["Tào Tháo × Hạ Hầu Đôn", [["WEI", "02"]], ["Hạ Hầu Đôn: \"Mạnh Đức, đêm Hứa Đô bị phản biến, ngài đẩy mấy thuyền xác cấm quân xuôi sông về Giang Đông. Không sợ Tôn Quyền lấy cớ gây sự sao?\"", "Tào Tháo: \"Để Tôn Quyền nhìn thấy lũ phù đen đó sớm một chút cũng tốt — khỏi để hắn tưởng Giang Đông đứng ngoài cuộc.\""]], ["Quách Gia × Tuân Úc", [["WEI", "04"]], ["Quách Gia: \"Văn Nhược… trong tấm gương đồng Hán thất, huynh thấy chiếc hộp trống rỗng chủ công gửi tặng phải không?\"", "Tuân Úc: (Cười buồn) \"Còn đệ thấy mình chết trẻ giữa đường hành quân. Nếu trời định hai ta đều chết vì đi theo Mạnh Đức… đệ có hối hận không?\"", "Quách Gia: \"Không. Nhưng ta muốn đập vỡ cái định mệnh chó má đó trước khi nhắm mắt.\""]], ["Điển Vi × Trương Liêu", [["WEI", "06"]], ["Điển Vi: \"Tên quỷ tướng Hoàng Hà kêu mười vạn hàng binh bị chôn sống! Chủ công nghiêm khắc thật, nhưng làm gì có chuyện chôn sống cả mười vạn người!\"", "Trương Liêu: \"Đó mới là điều đáng sợ, Điển Vi — nó khiến ta tự hỏi khi dồn vào đường cùng, liệu chủ công có thật sự không làm thế không?\""]], ["Hạ Hầu Uyên × Tư Mã Ý", [["WEI", "08"]], ["Hạ Hầu Uyên: \"Tư Mã Ý, lúc ngươi dẫn đường ngầm, sao tên tướng Hắc Đạo lại hét lên rằng kẻ ngồi cười cuối cùng ở [previous_loops] kiếp trước là họ Tư Mã?\"", "Tư Mã Ý: (Cúi đầu khiêm tốn) \"Kẻ sắp chết hay nói sảng để ly gián thôi, Diệu Tài tướng quân. Thần chỉ là một kẻ thư sinh sợ chết.\""]], ["Điêu Thuyền × Nhan Lương", [["QUN", "04"]], ["Nhan Lương: \"Cô nương… ta từng nghe danh Lữ Phụng Tiên là chiến thần vô tình. Vậy mà ta thấy rõ vết sẹo dây thừng trên cổ hắn… và mọi đường kích của hắn đều cố tình chém lệch chỗ hiểm của cô nương.\"", "Điêu Thuyền: \"Đừng nói thành lời, Nhan tướng quân. Ta chỉ sợ nếu gọi tên người ấy lúc này, ta sẽ không còn đủ nhẫn tâm đi tới cuối con đường.\""]], ["Trần Cung × Hoa Đà", [["QUN", "05"]], ["Trần Cung: \"Hoa tiên sinh, đối mặt với bản thể tương lai của chính mình mang vết chém ngang cổ… ông không sợ sao?\"", "Hoa Đà: \"Sợ chứ. Ta không sợ bị Tào Tháo chém đầu — ta sợ nỗi căm hận sau khi chết biến một thầy thuốc thành kẻ khâu xác người.\""]], ["Mã Siêu × Mạnh Hoạch", [["QUN", "07"]], ["Mạnh Hoạch: \"Này kỵ binh Tây Lương! Dân Trung Nguyên các ngươi cứ tranh nhau mấy cái ấn rồng ấn hổ mãi không chán à?\"", "Mã Siêu: \"Trước đây ta cũng chỉ biết báo thù. Nhưng sau khi đọc tấm da thú khắc 10 vị thần giữ cửa Cửu U… ta bắt đầu thấy sợ chữ 'Thiên Mệnh' rồi.\""]], ["Chúc Dung × Giả Hủ", [["QUN", "09"]], ["Chúc Dung: \"Lão hồ ly Giả Hủ, cả đời ngươi chỉ chọn phe nào mạnh nhất để sống sót. Sao lần này lại theo một đoàn dân không cờ hiệu?\"", "Giả Hủ: \"Vì tính đi tính lại trăm nước cờ, phe duy nhất có cửa sống sót qua cơn mưa máu Cửu U lại chính là những kẻ không chịu quỳ trước Tứ Ấn.\""]], ["Lưu Bị (SHU) × Trương Liêu (WEI)", [["SHU", "02"], ["WEI", "05"]], ["Trương Liêu: \"Lưu sứ quân, mấy bao gạo cứu dân Bình Nguyên đúng là do dân binh Đồn điền phương Bắc lén chuyển sang — và Tào Thừa tướng biết chuyện đó nhưng đã tha cho họ.\"", "Lưu Bị: (Bàng hoàng) \"Tào Mạnh Đức biết mà vẫn thả cho gạo tới tay dân ta? Xem ra ta đã nhìn quá hẹp về ông ta rồi.\""]], ["Quan Vũ (SHU) × Tào Tháo (WEI)", [["SHU", "05"], ["WEI", "03"]], ["Tào Tháo: \"Vân Trường, ta nhặt được nửa bức huyết thư nét bút Lưu Bị ở Nghiệp Thành, ghi niên hiệu hai mươi năm sau. Nếu hai mươi năm nữa anh ngươi xưng đế, ngươi có đi theo hắn đánh ta không?\"", "Quan Vũ: \"Nghĩa đệ theo huynh trưởng là đạo trời. Nhưng nếu kẻ cầm quyền chỉ nuôi béo Hắc Long, thanh Thanh Long Đao này thà chém rồng trước khi chém người.\""]], ["Triệu Vân (SHU) × Tôn Quyền (WU)", [["SHU", "09"], ["WU", "10"]], ["Triệu Vân: \"Chủ công Đông Ngô, đêm Triều Đen ngài nhìn thấy hàng đuốc cứu hạm đội trên bờ bắc chứ? Chính là những bà con mà nghĩa quân chúng ta liều chết chặn sóng Trường Bản đưa qua sông đấy.\"", "Tôn Quyền: (Gật đầu đầy kính trọng) \"Thế mới thấy, thứ nối liền Giang Đông với Trường Bản không phải Tứ Ấn — mà là lòng người.\""]], ["Gia Cát Lượng (SHU) × Tuân Úc (WEI)", [["SHU", "08"], ["WEI", "04"]], ["Tuân Úc: \"Khổng Minh tiên sinh, khi ta đập vỡ pháp kính Hứa Đô, gương ở Thành Đô cũng nứt theo. Cả hai đều soi ra cái chết bi thảm của chúng ta.\"", "Gia Cát Lượng: \"Hắc Long muốn ta sợ tương lai đến mức phải giết nhau trước. Hai ta đứng chung một trướng thế này — chính là điều mặt gương không bao giờ chiếu ra được.\""]], ["Đại Kiều (WU) × Hoa Đà (QUN)", [["WU", "06"], ["QUN", "05"]], ["Đại Kiều: \"Hoa tiên sinh… tiếng chuông ta gõ bên sông Giang Đông thực sự vang xuống tận dưới lòng đất chỗ ông sao?\"", "Hoa Đà: \"Vang rất rõ, phu nhân. Và những linh hồn dưới đó không oán phu nhân — họ chỉ cầu xin người sống đừng để Xích Bích cháy thêm một lần nào nữa.\""]], ["Chu Du (WU) × Gia Cát Lượng (SHU)", [["WU", "11"], ["SHU", "08"]], ["Chu Du: \"Khổng Minh, ở bãi cọc Xích Bích ta nhặt được hàng nghìn mũi tên rỉ sét từ một trận đánh chưa hề xảy ra — trên lông tên có cả dấu quân Thục lẫn quân Ngô.\"", "Gia Cát Lượng: \"Trong [previous_loops] kiếp trước, ta và Công Cẩn đã từng hợp lực đốt sông rồi lại quay sang nghi kỵ nhau đến chết. Kiếp này… ta chỉ mượn gió để đốt Cửu U thôi.\""]], ["Cam Ninh (WU) × Điển Vi (WEI)", [["WU", "01"], ["WEI", "02"]], ["Cam Ninh: \"Này gã hộ vệ mặt sắt! Hóa ra mấy con thuyền ma chở phù đen trôi xuống Ngô Quận là do chủ công các ngươi đẩy xác cấm quân Hứa Đô xuống sông à?\"", "Điển Vi: \"Khụ… đêm đó gấp quá! Ít nhất giờ ta đang đứng cạnh ngươi chặn bọn Hắc Đạo rồi, đừng tính toán mấy con thuyền cũ nữa!\""]], ["Tôn Thượng Hương (WU) × Lưu Bị (SHU)", [["WU", "09"], ["SHU", "04"]], ["Tôn Thượng Hương: \"Lưu sứ quân, vết đao Giang Đông trên vai mật sứ Từ Châu không phải quân nhị ca ta làm đâu — ở Sài Tang bọn ta cũng gặp bọn giả dạng khóc khi vung đao.\"", "Lưu Bị: \"Ta tin cô nương. Có kẻ cố tình rắc mối thù giữa Thục và Ngô ngay từ lúc hai ta chưa từng gặp mặt.\""]], ["Quách Gia (WEI) × Pháp Chính (SHU)", [["WEI", "03"], ["SHU", "05"]], ["Pháp Chính: \"Phụng Hiếu tiên sinh, khi ghép nửa bức huyết thư ở Từ Châu với nửa ông thu được ở Nghiệp Thành… chúng ta vừa đọc được nguyên văn câu cuối cùng.\"", "Quách Gia: \"Đọc đi: 'Kẻ thắng ở Tam Quốc không phải Lưu, Tào hay Tôn — mà là con rồng đang há miệng dưới đáy sông.' Đáng sợ thật…\""]], ["Hạ Hầu Uyên (WEI) × Tôn Thượng Hương (WU)", [["WEI", "07"], ["WU", "09"]], ["Hạ Hầu Uyên: \"Bọn Long Kỵ ta bắn rụng ở phương Bắc có cùng huy hiệu với lũ Phi Kỵ bay xuống đánh Tổ Phượng nhà ngươi!\"", "Tôn Thượng Hương: \"Vậy coi như hai cung thủ Bắc Nam ta vừa giúp nhau che lưng rồi. Tới Cửu U, thi xem ai bắn rụng nhiều vảy rồng hơn nhé!\""]], ["Hoàng Trung (SHU) × Điêu Thuyền (QUN)", [["SHU", "06"], ["QUN", "08"]], ["Hoàng Trung: \"Đường chỉ trên chiếc túi này… Tạ Uyên cứ miết tay lên một đường chỉ y như thế lúc nằm bên Bạch Hà.\"", "Điêu Thuyền: (Khẽ nhắm mắt) \"Bốn anh em nhà họ Tạ đã dùng cả mạng sống để gửi thư cho nhau giữa bốn chiến tuyến… mà chúng ta lại đọc bức thư đó bằng lưỡi kiếm.\""]], ["Mã Siêu (QUN) × Trương Phi (SHU)", [["QUN", "06"], ["SHU", "07"]], ["Trương Phi: \"Tên Tây Lương kia! Ngươi nhìn thấy tàn tích của gã Vị Khách Trong Mưa ở Hẻm Thanh Phong chưa? Mũi kích đó đâm xuyên cả đá!\"", "Mã Siêu: \"Người duy nhất trên đời đâm nổi đường kích đó đã chết dưới lầu Bạch Môn ở kiếp trước rồi — nhưng lòng chấp niệm bảo vệ Điêu Thuyền của hắn thì vẫn chưa chịu chết.\""]], ["Trần Cung (QUN) × Tào Tháo (WEI)", [["QUN", "01"], ["WEI", "01"]], ["Trần Cung: \"Tào Mạnh Đức, ta từng bỏ ngươi mà đi vì sợ sự tàn nhẫn của ngươi. Vậy mà giờ ta lại đứng cùng trướng với ngươi đánh Hắc Long.\"", "Tào Tháo: \"Bởi vì ngươi thừa thông minh để hiểu: dưới tay Tào Tháo, ngươi còn cơ hội cãi lại ta — còn dưới bụng Hắc Long, cả thiên hạ chỉ là đồ ăn.\""]], ["Chúc Dung (QUN) × Lữ Mông (WU)", [["QUN", "07"], ["WU", "07"]], ["Chúc Dung: \"Lữ tướng quân, tro trong hang Mắt Biển và khói độc Nam Trung có cùng một mùi. Đất dưới chân hai ta thông xuống cùng một vực.\"", "Lữ Mông: \"Ta từng nghĩ Tứ Linh là phúc của bốn phe. Hóa ra cả bốn chúng ta chỉ đang ôm bốn mảnh xác chết làm báu vật.\""]], ["Tư Mã Ý × [Tướng Bất Kỳ Từng Hồi Sinh Ở Tháp Hoàn Hồn]", [], ["Tư Mã Ý: \"Ngươi bước ra từ tầng thứ năm của Tháp Hoàn Hồn. Nói ta nghe, dưới đáy Cửu U… có bao nhiêu bộ xương đang nằm dưới đó?\"", "Tướng Hồi Sinh: \"Ta không đếm nổi. Ta chỉ nhớ dưới đó rất lạnh… và có một bóng người giống hệt ngươi đang ngồi nhặt từng mảnh ấn vỡ.\""]], ["Hoa Đà × [Tướng Bất Kỳ Từng Hồi Sinh Ở Tháp Hoàn Hồn]", [], ["Hoa Đà: (Bắt mạch cho vị tướng, tay khẽ run) \"Mạch của ngươi không đập… Ngươi sống lại được là nhờ sợi chỉ đen từ tầng thứ năm buộc chặt linh hồn ngươi vào Cửu U.\"", "Tướng Hồi Sinh: \"Đừng nói cho chủ công biết, tiên sinh. Ngài đã quá đau khổ khi thấy ta ngã xuống rồi.\""]], ["Giả Hủ × Hoa Đà", [], ["Hoa Đà: \"Văn Hòa, ta đem mảnh xích nhặt ở Tây Lương rửa sạch. Mặt trong khắc tên những con thú chúng ta vừa giết.\"", "Giả Hủ: \"Tên con vật ở mặt trong… Vậy thứ bị nhốt ở đầu xích bên kia lớn đến chừng nào?\"", "Hoa Đà: \"Ta nhớ rồi. Kiếp trước, chính tay ta đóng chiếc đinh cuối cùng. Ta đã khắc tên chúng ở mặt trong, sợ kẻ xấu biết được. Thành ra người cần biết nhất lại chẳng nhìn thấy.\""]], ["Điêu Thuyền × Đại Kiều", [["QUN", "08"], ["WU", "12"]], ["Đại Kiều: \"Điêu Thuyền cô nương… khi Bá Phù tan biến bên lò đúc, ta nghĩ mình sẽ không còn sức đứng dậy nữa. Sao cô nương vẫn bước đi được sau khi nhìn thấy tất cả những chuyện này?\"", "Điêu Thuyền: \"Vì ta biết nếu ta gục xuống, tiếng chuông của chị sẽ còn phải gõ thêm vô số kiếp nữa. Lần này, hai chúng ta sẽ là người tắt ngọn lửa đó.\""]], ["Lưu Bị × Tào Tháo × Tôn Quyền", [["SHU", "12"], ["WEI", "12"], ["WU", "12"]], ["Tào Tháo: \"Ta vừa chém chính bản thân mình lúc sáu mươi sáu tuổi ngay trước ngai vàng Hứa Đô. Hai người các ngươi chắc cũng vừa thấy cái bóng thảm hại của mình rồi chứ?\"", "Lưu Bị: \"Ta thấy ta sau đêm Di Lăng — già nua và đầy hối hận.\"", "Tôn Quyền: \"Còn ta phải tự tay chém đại ca mình bên lò đúc Xích Bích. Xem ra dưới Cửu U chẳng có anh hùng nào sạch sẽ cả.\""]], ["Bốn Chủ Soái (Lưu Bị · Tôn Quyền · Tào Tháo · Điêu Thuyền)", [], ["Điêu Thuyền: (Đặt túi bốn ngăn lên bàn.) \"Nếu ngày mai quân hai bên cùng rơi xuống sông, các vị bảo lính cứu ai trước?\"", "Lưu Bị: \"Người gần chìm nhất.\"", "Tôn Quyền: \"Người ở đầu dòng. Để trôi qua mũi thuyền là mất cả hai.\"", "Tào Tháo: \"Ai trong ba người chúng ta đang cầm lái?\"", "(Không ai trả lời. Điêu Thuyền kéo chiếc ghế thứ năm đến bên bàn.)", "Điêu Thuyền: \"Vậy mời người lái đò vào.\""]], ["Khương Duy (SHU hậu tuyến) × Gia Cát Lượng (SHU)", [["SHU", "12"]], ["Khương Duy: (Đứng ngoài trướng, tay cầm bát thuốc đã nguội.) \"Thừa tướng… đêm cuối ở Ngũ Trượng Nguyên, mạt tướng cũng bưng bát thuốc này. Khi vào tới nơi đã muộn.\"", "Gia Cát Lượng: (Đón bát thuốc, uống một hơi rồi nhăn mặt.) \"Bá Ước, lần sau bớt hoàng liên đi.\"", "(Khương Duy cúi đầu. Một lúc lâu sau mới đáp.) Khương Duy: \"Vâng. Lần sau.\""]], ["Lục Tốn (WU hậu tuyến) × Chu Du (WU)", [["WU", "12"]], ["Lục Tốn: \"Đại đô đốc, đêm trước khi hạ lệnh đốt trại ở Di Lăng, ta đã tính hướng gió suốt ba canh. Ta không tính xem có bao nhiêu người ngủ trong trại.\"", "Chu Du: (Đẩy bản đồ tới.) \"Ở Xích Bích, ta cũng quên một việc. Bá Ngôn, nếu gió đổi ngay lúc này, người trên bờ chạy lối nào?\"", "(Hai ngọn đèn cháy đến sáng. Trên bản đồ chi chít những con đường ra khỏi biển lửa.)"]]], {"intro": ["Trước khi chọn phe. Màn hình đen. Tiếng bánh xe kẹt giữa hai tấm ván. Một người gõ ba tiếng ngắn, ngừng một nhịp, rồi gõ thêm một tiếng.", "Đứa bé — Ông ơi, sao phải gõ thêm?", "Ông lái đò — Ba tiếng là báo đã đủ người, được nhổ sào. Tiếng sau là còn người ở bờ.", "Đứa bé — Thế ông gõ cả hai làm gì?", "Ông kéo tay đứa bé ra khỏi kẽ ván. Một vệt máu mảnh rịn ngang lòng bàn tay. Dưới chân cầu, một người đàn ông mặc giáp đen đang cố đẩy chiếc xe lên bằng vai. Ông lái đò quăng dây xuống. Mảnh gương trong ngực người lính lóe lên. Trong gương, bến đò đã cháy rụi.", "Người lính — Lão đưa đứa bé đi đâu?", "Ông lái đò — Qua sông đã. Chuyện sau để nó tính.", "Người lính cầm lấy dây. Cắt cảnh ngay trước khi bàn tay anh siết lại. Tên bốn phe hiện trên mặt nước."], "swap": ["Lần đầu — Một lính chèo thuyền nghe ba tiếng gõ bèn rút sào. Viên tướng mới đến ấn tay anh xuống. “Khoan. Ở quê ta còn phải đợi một nhịp.”", "Lần thứ hai — Một tiếng gõ lẻ vang lên trong sương. Chưa ai kịp ra lệnh, thuyền đã quay đầu. Lính chèo thuyền — “Tôi biết. Bên ấy vẫn còn người.”"], "relic": ["Cảnh nối · Vá buồm — Điêu Thuyền dùng kim cong khâu dải cờ vào túi, luồn chỉ qua khâu sáo rồi buộc vào lỗ xỏ quai mặt nạ. Trong gió, chiếc túi căng lên như một cánh buồm nhỏ. Mặt sau bốn ngăn hiện ra hàng chữ do bốn bàn tay khác nhau thêu.", "Điêu Thuyền — “Chừa… cho… em… chỗ.”"], "entry": [[], ["Cảnh nhập trại · Ngô — Sau khi nhận Tôn Sách, nếu Tôn Quyền còn ở doanh. Người mới đến nhìn quanh tìm nơi treo giáp. Tôn Quyền vẫn nắm chặt mảnh vải trắng.", "Tôn Quyền — “Đại ca còn nhớ tiếng chuông không?”", "Tôn Sách — “Chuông nào? Ta vừa xuống ngựa. Sao mắt đệ đỏ thế?”", "Tôn Quyền bước tới, tháo giáp giúp anh. Lần này chàng không hỏi nữa."], [], ["Cảnh nhập trại · Quần Hùng — Lữ Bố đến trước trướng. Điêu Thuyền nhìn lưỡi kích còn mới, không có vết mẻ nàng vừa thấy trong lăng.", "Lữ Bố — “Ta đã gặp nàng ở đâu chưa?”", "Điêu Thuyền — “Có một người rất giống tướng quân. Ta đã từ biệt người ấy rồi.”", "Nàng vén rèm trướng. Điêu Thuyền — “Ta là Điêu Thuyền. Mời vào.”"]], "unlock": ["\"Tầng vảy Thanh Long đã nứt — những kẻ kế thừa di nguyện Bắc Phạt (Khương Duy cùng chư tướng Thục Hán) vừa bước ra khỏi dòng thời gian gãy vỡ để đứng chung ngọn cờ với Lưu Bị.\"", "\"Tro tàn Xích Bích mở lối — thế hệ trấn giữ Giang Đông sau này (Lục Tốn cùng chư tướng Đông Ngô) mang theo ký ức lửa Di Lăng bước vào hàng ngũ để chuộc lỗi cho biển lửa.\"", "\"Ngai vàng Hứa Đô rạn nứt — các trụ cột phương Bắc qua nhiều thế hệ bước ra khỏi bóng tối mật chiếu, tụ hội dưới cờ Huyền Vũ.\"", "\"Chín bậc bạch ngọc mở rộng — những hào kiệt ngoài vòng chính sử nghe tiếng Bạch Hổ gầm vang đã tìm về đứng sau lưng Điêu Thuyền.\""], "choice": ["Đủ bốn mảnh, người chơi thấy bốn bóng trên mặt nước. Khi một người buông ấn, dòng nước xóa mất tên người ấy. Khi cả bốn thử đập ấn, những chiếc thuyền bên dưới lập tức mất ánh sáng dẫn đường.", "Điêu Thuyền — “Giao ấn thì bến còn, tên chúng ta mất. Đập ấn thì người dưới kia phải tự tìm đường giữa đêm.”", "Một tiếng gõ lẻ vọng từ bờ tối. Hai đạo quân từng nhận tướng của nhau cùng thả thuyền. Không ai trên đài rồng hạ lệnh.", "Tôn Quyền — “Họ biết đường rồi.”"], "beast": "Hắc Long: \"Ta buộc mười sợi xích vào cổ mình ư? Chính các ngươi đã chặt [guardian_bosses_slain] sợi. Ta còn phải cảm ơn.\"", "rise": ["Hắc Long: \"Khi [revived_hero_name] chết, ai đã trèo hết năm tầng tháp, quỳ trước cửa ta, xin được sửa đúng một việc?\"", "Tướng hồi sinh: \"Là chủ công ta. Còn người chọn trở lại là ta.\""], "bonus": "Trên bờ còn một tấm bia khắc tên những người không về. Nước triều đã lên đến chân bia. Dòng tên cuối cùng vẫn đọc được.", "pulse": "Hoa Đà hoặc quân y (đặt tay lên cổ tay người từng được cứu) — “Khoan. Để ta đếm lại.” Ba nhịp tim, rồi một nhịp nữa. Lần này không có tiếng xích.", "train": ["\"Bãi luyện binh cổ bên sông Kiến Nghiệp không ngừng tụ lại những bóng quân vô chủ từ các vòng lặp cũ. Đánh chiếm các trại để khóa đường tiếp viện và rèn đội hình.\"", "\"Đàn sói mắt đỏ từ bến Lạc Dương và Nam Trung dạt ra đảo hoang lập ổ. Hạ con Lang Vương có sao đỏ trước khi hơi thở Cửu U lan sang bờ.\"", "\"Kho quân nhu bị Hắc Đạo vứt bỏ sau những kiếp trước vẫn còn niêm phong. Cướp lấy hổ phù tại trại A hoặc B trước khi cắm cờ chiếm kho.\""]}];
+// Scripted chapters keep the stable save ids and the 50 × 50 camera.
+const cast37=[
+ [[13,0,3],[],[1],[],[43],[4],[],[12],[],[29],[],[]],
+ [[14,33,44],[],[16],[21],[],[22],[],[8],[7],[],[],[]],
+ [[5,6,15],[],[35],[50],[17],[],[34],[11],[],[],[],[]],
+ [[9,39,38],[],[],[],[26],[10],[27,37],[],[53],[],[],[]]
+]
+for(const f of R)f.sword=f.sigil+' Thánh Kiếm'
+const core37=cast37.flat(2),branch37=i=>cast37.findIndex(t=>t.flat().includes(i))
+function open37(u){
+ const r=branch37(u.i)
+ if(r<0)return G.progress[R.findIndex(f=>f.members.includes(u.i))]>=12
+ return G.progress[r]>=cast37[r].findIndex(t=>t.includes(u.i))
+}
+function adapt37(){
+ if(G.canon37)return
+ G.canon37=true
+ if(G.progress[1]<6)G.army[22].team=1
+ if(G.progress[3]<6||G.army[10].team===0)G.army[10].team=3
+ G.party.forEach((a,r)=>G.party[r]=[...new Set([...cast37[r][0],...a])].filter(i=>G.army[i].team===r&&open37(G.army[i])).slice(0,7))
+}
+const scriptRows37=`Mã Hạc|56|river|boss|56:4 67:2
+Tôn Quỷ|58|hall|take|58:3 56:2 73:2
+Lục Nham|61|hill|hold|61:5 56:4|8
+Sát thủ Tuyết Ảnh|67|wood|exit|61:3 58:3
+Trần Âm|57|hall|boss|64:3 57:5
+Tạ Uyên|61|river|boss|61:4 56:5
+Hắc Phong|61|hill|exit|61:4 67:4
+Lữ Huyền|59|hall|boss|59:2 57:4
+Hắc Tiêu|61|river|hold|61:5 58:3|7
+Cựu Hiệu Úy|57|wood|clear|57:5
+Huyền Lân|66|hall|take|57:4 59:2
+Ảnh Lưu Bị|13|hall|boss|56:6 59:2
+Trần Đô|70|sea|take|70:5
+Tạ Thanh|59|sea|boss|60:4 70:3
+Đinh Ám|58|wood|exit|58:4 65:3
+Hỏa Độc|73|river|clear|73:5 56:3
+Hàn Ba|59|river|ritual|70:4 59:2
+Vô Thanh|67|hall|hold|67:5 58:3|7
+Tạ Thanh|59|cave|boss|60:4 56:4
+Hắc Lãng|70|sea|exit|70:4 58:3
+Thiết Dực|62|hill|clear|62:6 58:4
+Mặc Triều|70|sea|hold|70:5 67:3|7
+Xích Hồn|57|sea|take|56:7
+Ảnh Tôn Sách|31|hall|boss|56:6
+Cố Ám|67|hall|boss|56:5 58:2|6
+Vương Khôi|57|hall|exit|56:8
+Lưu Quỷ|61|field|boss|61:3 56:3
+Âm Diện|59|hall|boss|57:6
+Hắc Thiết|61|field|hold|61:7|6
+Tạ Minh|57|river|boss|57:6 59:2|12
+Thiết Vũ|62|hill|take|62:6|6
+Hắc Độc|67|cave|exit|67:4 57:3
+Trần Trung|57|hall|boss|57:5
+Âm Tuyết|59|hill|ritual|59:2 57:4|8
+Hắc Dực|62|hall|hold|62:4 61:4|7
+Ảnh Tào Tháo|5|hall|boss|57:6
+Lý Túc Đen|61|hall|exit|61:3 65:3
+Lang Vương Mắt Đỏ|60|wood|clear|60:7
+Mật Sứ Áo Đen|67|river|boss|67:6
+Ảnh Lữ Bố|2|hill|boss|61:5|6
+Ảnh Hoa Đà|26|cave|boss|56:6
+Hắc Kỵ|61|field|take|61:7
+Man Hắc|59|wood|exit|59:4 60:4
+Tạ Trung|67|hall|boss|61:4 67:3
+Vô Diện Tướng|57|field|boss|56:8
+Thiết Ngục Lang|60|cave|clear|60:7
+Bạch Cốt|57|hall|boss|57:4 59:2
+Ảnh Lữ Bố|2|hall|boss|65:4`.split('\n')
+scriptRows37[56]='Chu Liêm|70|river|boss|70:5 58:3'
+scriptRows37[57]='Cửu U Hắc Long|63|void|final|56:8|14'
+;['Thủ Vệ Thanh Âm|59|hall|boss|56:4','Thủ Vệ Vô Diện|67|hall|boss|67:5','Thủ Vệ Gương Đồng|59|hall|boss|56:4','Thủ Vệ Huyết Vũ|57|hall|boss|56:6','Người Gác Kim Khâu|26|hall|boss|'].forEach((v,j)=>scriptRows37[51+j]=v)
+for(let i=58;i<68;i++)scriptRows37[i]=[ART[74+i-58].name,74+i-58,Maps[i].area,'boss',['60:2 73:2','59:2 60:2','57:2 59:2','66:2 73:2','69:2 67:2','66:2 72:2','62:2 73:2','67:2 60:2','66:2 57:2','56:2 69:2'][i-58],16].join('|')
+scriptRows37.forEach((line,k)=>{
+ const m=Maps[k],s=stories37[k], [boss,skin,area,goal,army,time]=line.split('|')
+ Object.assign(m,{k,boss,skin:+skin,area,goal,army,limit:+time||24})
+ if(s)Object.assign(m,{title:s.title,plot:s.plot})
+})
+const sites37={7:['Mắt trận',2,10],14:['Hải đồ',1],16:['Đàn nước',2],18:['Ngọc cháy',1],23:['Lò máu',2],26:['Trạm tin',3],27:['Pháp kính',2],33:['Tế đàn',2,8],40:['Cột hồn',2],45:['Kiếm gãy',1],46:['Lửa xanh',2,8],56:['Kho lương',2],57:['Ấn phụ',4]}
+const wards37={0:['Dân',3,1],1:['Kho',3,2],3:['Mật sứ',1,1],5:['Hậu quân',1,1],15:['Thuyền',3,1],20:['Tổ phượng',1,1],28:['Dân binh',3,2],37:['Dân',3,1],43:['Cổng Tây',1,1],44:['Vô danh',5,3]}
+function terrain37(m){
+ grid(2500)
+ const k=m.k,d=dice(m.seed*137+9),inside=dark(m),sea=m.area==='sea',river=m.area==='river',hold=m.goal==='hold',last=k===57
+ const tilt=[0,8,24,30,33,34].includes(k)?3:[4,14].includes(k)?1:[5,43].includes(k)?2:0
+ const P=(a,b)=>[xy(a,b),xy(49-b,a),xy(49-a,49-b),xy(b,49-a)][tilt]
+ const t=Array(N).fill(sea?3:inside||last?12:0),floor=inside||last?12:2
+ const fill=(a,b,w,h,z)=>{for(let i=a;i<a+w;i++)for(let j=b;j<b+h;j++)if(i>=0&&j>=0&&i<50&&j<50)t[P(i,j)]=z}
+ if(!sea&&!inside&&!last)for(let j=0;j<112;j++)fill(~~(d()*49),~~(d()*49),2+~~(d()*4),1+~~(d()*4),d()<.18?1:d()<(m.area==='hill'?.64:.17)?5:4)
+ if(river)fill(19,0,7,50,3)
+ if(inside)for(let i of [5,16,29,41])for(let j of [5,17,30,41]){fill(i,j,8,9,13);fill(i+1,j+1,6,7,12);fill(i+3,j,2,9,12);fill(i,j+4,8,1,12)}
+ if(sea)for(let i of [4,14,24,34,43])for(let j of [9,22,34]){fill(i-2,j,7,8,12);fill(i,j-1,3,10,2)}
+ if(m.area==='hill')for(let i of [14,28])fill(i,0,3,50,5)
+ const sy=k===38?21:hold?23:8,gx=k===0?22:k===30?21:k>=51&&k!==56?27:k===24?27:hold?42:34
+ if(k===2||k===6||k===30){
+  for(let i=0;i<50;i++)for(let j=0;j<50;j++)if(Math.abs(j-25)>5+Math.round(3*Math.sin(i*.4+k)))t[P(i,j)]=5
+ }
+ if(k===17||k===10||k===27||k===35)for(let a of [11,19,29,37])for(let b of [18,23,28])fill(a,b,2,2,13)
+ if(k===41||k===1||k===44){fill(11,15,1,21,13);fill(11,15,16,1,13);fill(11,35,16,1,13)}
+ if(k===38||k===0)fill(19,0,7,50,3)
+ const road=(a,b,h,l)=>{for(let i=a;i<a+h;i++)for(let j=b;j<b+l;j++){let p=P(i,j);t[p]=t[p]===3?(h>l?8:9):floor}}
+ const lanes=[0,38].includes(k)?[25]:[2,6,30].includes(k)?[21,25,29]:[11+k%4,25,36-k%3]
+ for(let j of lanes)road(3,j,43,j===25&&![0,2,8,38].includes(k)?2:1)
+ for(let a of [8,13,18,27,34,42]){
+  let margin=[2,6,30].includes(k)?19:sea?9:8+(a*k)%6
+  road(a,margin,1,51-margin*2)
+ }
+ if(k===38)road(18,23,9,5)
+ if(k===0)road(18,25,9,2)
+ if(k===16){fill(16,15,5,5,0);fill(16,31,5,5,0)}
+ if(!last&&!hold&&k!==0&&k!==24){fill(gx-3,21,7,9,13);fill(gx-2,22,5,7,floor);road(gx-3,25,7,1);road(gx,19,1,13)}
+ const open=(a,b)=>{let p=P(a,b);if([3,5,13].includes(t[p]))t[p]=t[p]===3?8:floor;return p}
+ const starts=[[0,0],[-1,-1],[-1,1],[-2,0],[0,-2],[0,2],[1,0]].map(([a,b])=>open(sy+a,25+b))
+ fill(sy-2,23,4,5,floor)
+ let gate=P(gx,25),keep=hold?P(sy,25):null
+ const shrines=[],wards=[],fog=[],posts=[],queues=[]
+ if(last){
+  gate=xy(25,25);starts.length=0
+  for(let p=0;p<N;p++)if(Math.max(Math.abs(x(p)-25),Math.abs(y(p)-25))>=8)t[p]=13
+  for(let [a,b] of [[1,0],[0,1],[0,-1],[-1,0]])for(let l=11;l<=19;l++)for(let h=-3;h<=3;h++)t[xy(25+l*a+h*b,25+l*b+h*a)]=12
+  for(let [i,[a,b]] of [[1,0],[0,1],[0,-1],[-1,0]].entries()){
+   starts.push(xy(25+16*a,25+16*b),xy(25+16*a+b,25+16*b+a));shrines.push(xy(25+11*a,25+11*b))
+   for(let l=8;l<=10;l++)for(let h=-1;h<=1;h++)t[xy(25+l*a+h*b,25+l*b+h*a)]=13
+   for(const j of [-1,1])posts.push(xy(25+7*a+2*j*b,25+7*b+2*j*a))
+  }
+ }else{
+  const c=sites37[k]?.[1]||0
+  if(c===1)shrines.push(P(k===45?27:18,25))
+  if(c>=2)for(let j of [-1,1])shrines.push(open(18,25+8*j))
+  if(c===3)shrines.push(open(27,25))
+  if(wards37[k]){
+   const [name,n]=wards37[k]
+   for(let i=0;i<n;i++){
+    let a=[0,3,5,37,43].includes(k)?6:k===28?21:13,b=25+(i-(n-1)/2)*3
+    road(a,b,Math.max(1,Math.abs(18-a)+1),1);road(a,Math.min(25,b),1,Math.abs(b-25)+1)
+    wards.push({name:name+(n>1?i+1:''),p:open(a,b),hp:3})
+   }
+  }
+  if(k===42)for(let a=11;a<32;a++)for(let b=9;b<41;b++)if(b!==25&&Math.abs(a-18)>1&&d()<.55)fog.push(P(a,b))
+  const join={2:[20,18],4:[11,22],5:[12,25],7:[11,25],9:[10,19],14:[10,17],15:[15,25],19:[11,25],20:[13,25],26:[10,17],27:[14,25],28:[26,20],30:[12,25],31:[11,25],40:[12,25],41:[14,25],42:[11,25],44:[13,25]}[k]
+  if(join){let [a,b]=join;road(a,Math.min(25,b),1,Math.abs(25-b)+1);starts[1]=open(a,b)}
+  if(k===42)starts[2]=P(12,25)
+  if(k===17){starts[1]=keep;starts[0]=P(sy+1,25);starts[6]=P(sy+2,25)}
+  if(k===21)starts.forEach((p,i)=>{if(i%2)starts[i]=open(27,22+i)})
+  if(k===3||k===19){gate=P(34,12);road(34,12,1,14)}
+  for(let j=0;j<m.army.split(' ').reduce((n,t)=>n+(+t.split(':')[1]||0),0);j++){
+   const row=Math.floor(j/3),col=j%3
+   let a=hold?33+row*2:17+row*3,b=25+(col-1)*(row%2?7:3)
+   if(hold){a=31+row*2;b=25+(col-1)*4}
+   if(k===0){a=j<4?20+(j>>1):15;b=j<4?25+j%2:25+(j===4?-4:4)}
+   if(k===24){a=14+3*row;b=25+2*(col-1)}
+   if(k===4&&j<3){a=13;b=23+j*2}
+   if(k===5&&j<4){a=16;b=22+2*j}
+   if(k===6&&j<4){a=31;b=22+2*j}
+   if(k===32){a=14+4*(j%5);b=25}
+   if(k>=51&&k!==56){a=20+2*row;b=25+(col-1)*3}
+   if(k===38){a=j%2?13:30;b=22+3*row}else if(k===25||k===36){if(j%2){a=3;b=24+row}}
+   if(k===15||k===44||k===1){a=21+row*3;b=25+(col-1)*6}
+   if(k===28){a=30+row*2;b=25+(col-1)*3}
+   if(k===29&&j<6){a=19+j;b=25}
+   if(![0,38].includes(k)||j<8)road(a,Math.min(b,25),1,Math.abs(b-25)+1);posts.push(open(a,b))
+  }
+ }
+ t[gate]=6;if(hold)t[keep]=6
+ for(const p of shrines)t[p]=15
+ if(!last){road(13,lanes[0],1,26-lanes[0]);road(27,25,1,lanes.at(-1)-24);t[P(13,lanes[0])]=11;t[P(27,lanes.at(-1))]=10}
+ for(const p of shrines)t[p]=15
+ const seen=new Set([starts[0]])
+ for(const p of seen)for(const q of adj(p))if(![3,5,13].includes(t[q]))seen.add(q)
+ for(let p=0;p<N;p++)if(!last&&!seen.has(p)&&![3,5,13].includes(t[p]))t[p]=inside?13:sea?3:5
+ return {wide:true,scripted:true,tiles:t,starts,gate,keep,wards,fog,posts,queues,shrines,initial:[...shrines],camps:[],bossAt:k===38?P(23,25):k===24?P(17,25):k===39?P(17,25):gate,escape:k===4?P(27,25):gate}
+}
+function lineup37(m,army){
+ if(m.k==null||m.k>=48&&m.k!==56)return army
+ let start=cast37[m.r][m.n],must=[R[m.r].hero,...(m.k===17?[22]:[]),...start,...(m.k===20?[8]:[])]
+ return [...new Set([...must,...army])].filter(i=>!G.army[i].dead&&G.army[i].team===m.r).slice(0,7)
+}
+function deploy37(spawn,rank){
+ const {map:m}=B,k=m.k
+ const push=(i,p,name,boss=false,turn=1)=>{
+  spawn(i,p,boss)
+  const u=B.units.at(-1)
+  u.name=name||u.name;u.side=1;u.leader=false;u.guard=false;u.squad=B.units.length;u.awake=!boss||m.goal==='hold';u.post=u.pos;u.march=boss?4:1
+  if(i<56){u.gear.forEach(w=>w.immortal=false);u.hp+=5;u.life=u.hp}
+  if(turn>1){B.units.pop();u.arrival=turn;u.id+='_late'+B.queues.length;B.queues.push(u)}
+  return u
+ }
+ const boss=push(m.skin,B.bossAt,m.boss,true,k===38?4:1)
+ if(k===13)boss.withdraw37=true
+ if(k===24){boss.runner=true;boss.awake=true;boss.mov=2}
+ if(k===57&&countBeast37()===10){boss.str+=3;boss.mag+=3;boss.name+=' · Đứt Xích'}
+ if(k===57)for(const u of team(0))if(u.leader)u.gear[u.eq].name=R[u.team].sigil+' Thánh Kiếm'
+ if(k===17){let q=team(0).find(v=>v.i===22);if(q)q.bell=true}
+ if([0,12,24,36].includes(k))for(let j of [1,2])B.wards.push({name:['Nghĩa binh','Thủy binh','Hổ Báo Kỵ','Hãm Trận'][m.r]+j,hp:4,p:B.starts[j+3],aux:true})
+ const passive=(name,p)=>B.wards.push({name,hp:1,p,neutral:true})
+ if(k===2)passive('Xe dân',B.keep-4)
+ if(k===8)for(let j of [-1,0,1])passive('Thuyền',xy(25+j*3,30))
+ if(k===13)for(let j of [16,33])passive('Ngư dân',xy(9,j))
+ if(k===19)passive('Soái hạm',B.gate)
+ if(k===21)passive('Đèn tắt',xy(24,9))
+ if(k===27)for(let j of [-2,-1,1,2])passive('Triều thần',xy(14,25+j))
+ if(k===38)for(let j=0;j<3;j++)B.wards.push({name:'Sứ giả '+(j+1),hp:1,p:xy(22+j,25),neutral:true})
+ if(k===41)for(let j of [-1,1])B.wards.push({name:'Tù binh',hp:1,p:B.gate+j*W,neutral:true})
+ let n=0
+ for(const part of m.army.split(' ').filter(Boolean)){
+  let [id,num]=part.split(':').map(Number)
+  for(let a=0;a<num;a++,n++){
+   if(k===52&&G.army.some(v=>v.dead))id=G.army.filter(v=>v.dead)[n%G.army.filter(v=>v.dead).length].i
+   if(k===53)id=team(0)[n%team(0).length].i
+   const t=k===2?1+Math.floor(n/3)*3:k===5&&id===61?2:[8,21,34].includes(k)?[1,4,6][Math.floor(n/3)]:[3,25,31].includes(k)&&n>=4?3:k===38?2:1
+   const u=push(id,B.posts[n],k===32?'Thiết Vệ '+(n+1):k===4&&id===64?'Ngục tốt mang thư':k===57||k===67&&id===56?'Hắc Long Vệ':id===73&&[1,15].includes(k)?'Lính phóng hỏa':k===53||k===52?'Ảnh '+ART[id].name:'',false,t)
+   if(k===53)u.skills=team(0)[n%team(0).length].skills.slice()
+   if(k===4&&id===64){u.runner=true;u.mov=1}
+   if(k===32)u.charmed=true
+   if(k===6&&id===61)u.ambush=true
+   if(k===15&&id===73)u.fire=true
+  }
+ }
+ if(k===57)B.queues.length=0
+ B.initialTeam=team(0).length
+ say(stories37[k]?.obj||m.title)
+}
+function countBeast37(){return Maps.slice(58).filter(m=>G.flags[flag(m,'win')]).length}
+function free37(v){
+ emit373('free')
+ v.charmed=false;v.freed=true;v.life=0;v.dead=false;delete v.intent36
+ B.wards.push({name:'Vệ quân',hp:3,p:v.pos,aux:true})
+ say('Gỡ bùa thành công · '+v.name+' quay về bảo vệ Hán thất.')
+}
+function step37(u){
+ if(!B.scripted)return
+ const k=B.map.k
+ if(k===32)for(let v of team(1))if(v.charmed&&dist(v.pos,u.pos)<=1)free37(v)
+ if(k===3&&u.leader)B.wards[0].p=u.pos
+ if(k===27&&B.shrines.length===1&&B.shrines.includes(u.pos))for(let a of B.wards){a.aux=true;a.neutral=false;a.name='Hán thần'}
+ if(k===57&&B.shrines.includes(u.pos)&&B.initial.indexOf(u.pos)!==u.team)return false
+ if(k===57&&B.shrines.includes(u.pos)){
+ const [a,b]=[[1,0],[0,1],[0,-1],[-1,0]][u.team]
+ for(let l=8;l<=10;l++)for(let h=-1;h<=1;h++)B.tiles[xy(25+l*a+h*b,25+l*b+h*a)]=8
+ fields50.clear();terrainKey=''
+ }
+ if(k===23&&B.shrines.includes(u.pos))say('Lò máu đã tắt.')
+ return true
+}
+function check37(){
+ checkEvents373();if(B.choice373)return 1
+ if(B.map.k===32)for(let v of team(1))if(v.charmed&&v.life*10<v.hp*3)free37(v)
+ const k=B.map.k,m=B.map,b=team(1).find(v=>v.boss),boss=!b&&!B.queues.some(v=>v.boss),end=B.turn>m.limit,c=at(B.gate),take=c&&!c.side,lead=take&&c.leader
+ const lost=t=>{B.loss37=t;return -1}
+ if(wards37[k]&&B.wards.filter(a=>!a.aux&&a.hp).length<wards37[k][2])return lost('Không còn đủ '+wards37[k][0].toLowerCase()+' để bảo vệ.')
+ if(k!==28&&B.keep!=null&&at(B.keep)?.side===1)return lost('Địch đã vượt qua phòng tuyến.')
+ if(k===8&&team(1).some(z=>y(z.pos)>=y(B.keep)))return lost('Địch đã tới mép nước Trường Bản.')
+ if(k===8&&team(0).length<B.initialTeam)return lost('Một tướng đã ngã xuống tại Trường Bản.')
+ if(k===17&&!team(0).some(v=>v.i===22&&v.pos===B.keep))return lost('Tiếng chuông của Đại Kiều đã tắt.')
+ if(team(1).some(v=>v.runner&&v.pos===B.escape))return lost('Người mang thư đã thoát qua cổng.')
+ if(k===32&&B.units.filter(v=>v.charmed&&!v.life).length>2)return lost('Đã hạ quá hai Thiết Vệ.')
+ if(sites37[k]?.[2]&&B.turn>sites37[k][2]&&B.shrines.length)return lost('Không kịp phá '+sites37[k][0]+' đúng hạn.')
+ if(k===13&&b?.life===1)return 1
+ if(k===39&&(end||b&&b.life*5<b.hp||boss))return 1
+ if(m.goal==='hold')return +(end||k===28&&!team(1).length)
+ if(end)return lost('Quá hạn '+m.limit+' lượt.')
+ if(k===38&&B.turn<=4)return 0
+ if(k===32&&team(1).some(v=>v.charmed))return 0
+ if(k===4&&team(1).some(v=>v.runner))return 0
+ if(k===1||k===30||k===41)return +!!take
+ if(k===10)return +!!lead
+ if(k===12)return +!!(lead&&boss)
+ if(k===22)return +!!(take&&(c.leader||c.i===8))
+ if(k===15)return +!team(1).some(v=>v.fire||v.boss)
+ if(k===20)return +!team(1).some(v=>v.i===62)
+ if(k===6&&team(1).some(v=>v.ambush))return 0
+ if(k!==23&&B.shrines.length)return 0
+ if(m.goal==='exit')return +!!lead
+ if(m.goal==='clear')return +(!team(1).length&&!B.queues.length)
+ if(m.goal==='ritual')return 1
+ return +boss
+}
+function round37(){
+ const k=B.map.k
+ for(const u of B.queues.filter(v=>v.arrival===B.turn)){
+  let cells=[u.pos,...adj(u.pos),...adj(u.pos).flatMap(adj)]
+  let p=cells.find(p=>!at(p)&&cost(u,B.tiles[p])<99&&p!==B.keep)
+  if(p==null){u.arrival++;continue}
+  u.pos=p;B.units.push(u);say(u.name+' xuất hiện ở '+(x(p)+1)+', '+(y(p)+1))
+ }
+ B.queues=B.queues.filter(v=>v.arrival>B.turn)
+ if(k===38&&B.turn>=4)B.wards=[]
+ if(k===8&&B.turn<=7)for(const w of B.wards)w.p+=W
+ if(k===21&&B.turn===7)B.wards[0].name='Đèn sáng'
+ if(k===34&&B.turn===7)for(let j of [-1,1])B.wards.push({name:G.swaps37?'Liên quân':'Viện quân',p:B.keep+3*j,hp:4,aux:true})
+ if((k===54||k===67||k===57&&countBeast37()===10)&&B.turn%2===0&&B.turn<=B.map.limit){for(let v of team(0))if(!v.guard)v.life=Math.max(1,v.life-4);say((k===54?'Mưa máu':'Hắc Diệm')+' · Quân không phòng thủ mất 4 HP')}
+ if(k===23&&B.shrines.length){let b=team(1).find(u=>u.boss);if(b)b.life=Math.min(b.hp,b.life+5*B.shrines.length)}
+ if(k===42)for(let u of team(0))if(B.fog.includes(u.pos)){u.life=Math.max(1,u.life-5);say(u.name+' · Chướng khí −5 HP')}
+ for(const a of B.wards)if(a.hp&&!a.neutral){
+  const foe=team(1).find(z=>dist(z.pos,a.p)<=1)
+  if(k===0&&!a.aux&&y(a.p)>y(B.gate)+2&&B.turn%2===0&& !at(a.p-W))a.p-=W
+  if(a.aux&&foe){foe.life=Math.max(1,foe.life-3);say(a.name+' trợ chiến · '+foe.name+' −3')}
+  if(foe&&!team(0).some(v=>dist(v.pos,a.p)<=1)){a.hp--;if(a.hp===2&&!a.aux)emit373('ward');say(a.name+(a.hp?' bị uy hiếp':' thất thủ'))}
+ }
+ if(B.turn<=B.map.limit)eventTurn373()
+}
+function plan37(u,paths){
+ const k=B.map.k
+ let targets=[]
+ if(u.side){
+  if(k===57&&u.boss)return {p:u.pos,target:team(0).find(v=>reach(u,u.pos,v.pos))}
+  if(u.runner)return {p:fieldMove(u,paths,[B.escape])}
+  const wards=B.wards.filter(v=>v.hp&&!v.neutral&&!v.aux)
+  if(!u.boss&&wards.length&&([1,15].includes(k)?u.i===73:[0,5,20,28,37,43,44].includes(k))){
+   const target=wards.sort((a,b)=>dist(a.p,u.pos)-dist(b.p,u.pos))[0]
+   if(!team(0).some(v=>reach(u,u.pos,v.pos)))return {p:fieldMove(u,paths,[target.p]),ward37:true}
+  }
+  if(k===38&&u.boss&&B.turn===4)return {p:u.pos}
+  return
+ }
+ if(u.bell)return {p:u.pos}
+ if([10,12,22].includes(k)||B.map.goal==='exit'){
+  if(!u.leader&&!(k===22&&u.i===8)){
+   if(u.pos===B.gate)return {p:[...paths.keys()].find(p=>p!==u.pos)??u.pos}
+   paths.delete(B.gate)
+  }
+ }
+ if(k===57&&B.shrines.includes(B.initial[u.team])&&!u.leader)paths.delete(B.initial[u.team])
+ if(k===32){
+ targets=team(1).filter(v=>v.charmed).flatMap(v=>adj(v.pos)).filter(p=>cost(u,B.tiles[p])<99)
+ if(targets.length)return {p:fieldMove(u,paths,targets)}
+ }
+ if(B.shrines.length&&(k!==23||!targets.length))targets=k===57?B.shrines.filter(p=>B.initial.indexOf(p)===u.team):B.shrines
+ if(!targets.length&&['exit','take'].includes(B.map.goal)&&u.leader)targets=[B.gate]
+ if(k===4||k===24)targets=team(1).filter(v=>v.runner).map(v=>v.pos)
+ if(!targets.length)return
+ if(k===57&&!u.leader&&targets.length)return {p:fieldMove(u,paths,targets)}
+ if(targets.some(p=>paths.has(p)))return {p:targets.find(p=>paths.has(p))}
+ if(!team(1).some(v=>positions(u,v,paths).length))return {p:fieldMove(u,paths,targets)}
+}
+function aims37(){
+ const a=B.map.k
+ if(B.shrines.length)return B.shrines
+ if(a===28)return B.wards.filter(v=>v.hp).map(v=>v.p)
+ if(B.keep!=null)return [B.keep]
+ if([4,24,32].includes(a)){const rows=team(1).filter(u=>u.runner||u.charmed);if(rows.length)return rows.map(v=>v.pos)}
+ if(['take','exit'].includes(B.map.goal))return [B.gate]
+ return team(1).filter(v=>v.boss||B.map.goal==='clear').map(v=>v.pos)
+}
+function mission37(){
+ const m=B.map,k=m.k
+ let text=stories37[k]?.obj||'Hạ '+m.boss
+ if(sites37[k]?.[2]&&B.shrines.length)text+=" · Còn "+Math.max(0,sites37[k][2]-B.turn+1)+" lượt phá mục tiêu"
+ if(sites37[k])text+=' · '+sites37[k][0]+' '+(B.initial.length-B.shrines.length)+'/'+B.initial.length
+ if(wards37[k])text+=' · '+wards37[k][0]+' '+B.wards.filter(v=>v.hp&&!v.aux).length+'/'+wards37[k][1]
+ if(k===8)text+=' · Chặn địch phía bắc hàng '+(y(B.keep)+1)
+ if(k===57)text+=' · Vảy '+B.seals.length+'/4'
+ if(k===32)text+=' · Đã cứu '+B.units.filter(v=>v.freed).length+'/5'
+ return text
+}
+function tips37(){
+ const k=B.map.k
+ return [k===54||k===67||k===57&&countBeast37()===10?'Mỗi lượt chẵn, quân không phòng thủ mất 4 HP.':'',sites37[k]?'Kết thúc hành động tại ô ◆ để thu hoặc phá mục tiêu.':'',wards37[k]?'Điểm vàng có 3 sức bền. Khi địch áp sát, giữ quân trong 1 ô để che chở.':'',({3:'Mật sứ đi cùng Lưu Bị. Không tách đoàn.',4:'Ba ngục tốt đi về cổng Nam. Hạ chúng trước khi thư lọt ra ngoài.',6:'Diệt cả bốn kỵ binh mai phục rồi đưa Lưu Bị tới cổng.',17:'Đại Kiều giữ chuông tại chỗ, vẫn có thể hỗ trợ và dùng chiến kỹ.',23:'Mỗi lò còn cháy hồi 5 HP cho Tôn Sách mỗi lượt.',24:'Cố Ám chạy hai bước mỗi lượt về Cổng Triều.',29:'Chặn Tạ Minh trong 12 lượt.',32:'Dừng cạnh Thiết Vệ để tháo bùa. Đánh còn dưới 30% HP cũng giải bùa. Không hạ quá hai người.',38:'Giữ cầu qua lượt 4. Mật sứ số 2 sẽ lộ diện.',39:'Ảnh Lữ Bố sẽ rút khi dưới 20% máu hoặc hết lượt 6.',42:'Ô tím gây mất 5 HP mỗi lượt. Dọc đường đất là lối an toàn.',57:'Đông Thục · Nam Ngô · Bắc Ngụy · Tây Quần. Đưa quân mỗi đạo đến ấn tương ứng rồi để bốn chủ soái dùng Thánh Kiếm đánh trúng rồng.'})[k]||''].filter(Boolean).join(' ')
+}
+const taKeys=[5,18,29,43],evidence=['Nửa cờ · Tạ Uyên','Khâu sáo · Tạ Thanh','Mảnh mặt nạ · Tạ Minh','Túi vải và kim · Tạ Trung'],truthNames=['Gương Mã Hạc','Áo trắng dấu cá','Bản cung','Túi bốn ngăn']
+function won373(i){const m=Maps[i];return !!G.flags[flag(m,'win')]||i<48&&i!==6&&G.progress[m.r]>m.n}
+function loop373(g){return Number.isSafeInteger(g?.loop_counter)&&g.loop_counter>=109?g.loop_counter:109}
+function era373(g){return g?.ending37===3?'Kỷ nguyên mới · Trang trắng':g?.ending37===2?'Kỷ nguyên mới · Vô danh':'Kỷ nguyên Hắc Long · Vòng '+loop373(g)}
+function raised373(){
+ const list=G.army.filter(v=>G.returned37?.includes(v.name))
+ const alive=list.filter(v=>!v.dead&&!B?.units.some(t=>!t.side&&t.i===v.i&&!t.life))
+ return [alive.find(v=>B?.units.some(t=>!t.side&&t.i===v.i))||alive[0]||list[0],alive.length]
+}
+function boat373(){
+ let pair=G.transfers373?.[1]
+ let names=Array.isArray(pair)?pair.map(t=>ART[t.i]?.name&&R[t.team]?.short?ART[t.i].name+' dưới cờ '+R[t.team].short:'').filter(Boolean).join(' và '):''
+ return (names||'Hai đạo quân từng đổi tướng')+' thả dây kéo thương binh lên. Điêu Thuyền treo chiếc túi bốn ngăn lên cột buồm.'
+}
+function words373(a){
+ const out=[],g=G||{route:rChoice},n=loop373(g)
+ for(let v of a||[]){
+ if(v==='@boat')v=boat373()
+ const q=v.match(/^@(\d+)\|/)
+ if(q){
+ const id=+q[1],dead=won373(43)
+ if(!(id>=1112&&id<=1115?id-1112===taKeys.slice(0,3).filter(won373).length:
+ [315,602,831].includes(id)?!dead:[316,603,832].includes(id)?dead:id===599?won373(5):id===829?won373(5)||won373(18):id===1072?countBeast37()>=3:id===1209?!finished():id===1210?finished():G.swaps37>0))continue
+ v=v.slice(q[0].length)
+ }
+ v=v.replaceAll('[previous_loops]',n-1).replaceAll('[loop_counter]',n).replace('Chủ Soái (tùy phe đang chơi)',ART[R[g.route].hero].name).replace('Chủ Soái:',ART[R[g.route].hero].name+':')
+ if(v.includes('[guardian_bosses_slain]'))v=v.replace('[guardian_bosses_slain]',countBeast37())
+ if(v.includes('[revived_hero_name]'))v=v.replace('[revived_hero_name]',raised373()[0]?.name||'người ấy')
+ const speaker=g.army?.find(u=>v.startsWith(u.name+':')||v.startsWith(u.name+' (')||v.startsWith(u.name+' —'))
+ if(speaker&&(speaker.dead||B&&g.hard&&B.units.some(z=>!z.side&&z.i===speaker.i&&!z.life))&&!v.startsWith('Ảnh '))v='Thư để lại · '+v
+ out.push(v)
+ }
+ return out
+}
+function cleanLine37(v){return words373([v])[0]||''}
+function lines37(a){
+ return words373(a).map(v=>{
+ const i=ART.slice(0,56).findIndex(u=>v.startsWith(u.name+':')||v.startsWith(u.name+' (')||v.startsWith(u.name+' —'))
+ return i<0?'<p class="'+(v.startsWith('(')?'muted':'')+'">'+v+'</p>':'<div class="line373">'+portrait(i)+'<p><b class="warm">'+ART[i].name+'</b>'+v.slice(ART[i].name.length)+'</p></div>'
+ }).join('')
+}
+function intro373(){
+ box('Tiếng gõ dưới cầu','<div class="stack"><small class="warm">TỨ ẤN HẮC LONG　·　MỞ MÀN</small>'+lines37(storyX.intro)+btn('Chọn phe khởi binh','chooseStart()','gold big')+'</div>')
+}
+function emit373(key,rows=stories37[B.map.k]?.mid?.[key]){
+ if(!rows?.length||(B.seen373??={})[key])return
+ const list=words373(rows);B.seen373[key]=true
+ if(!list.length)return
+ ;(B.dialogs??=[]).push(...list);(B.events373??=[]).push(...list)
+ for(let v of list)say(v)
+ toast(list[0])
+}
+function killer373(a,v){
+ if(!B?.scripted||a.side)return
+ if(a.i===16)emit373('gan')
+ if(a.i===7&&v.i===62)emit373('bow')
+ if(a.i===34&&v.boss)emit373('yuan')
+}
+function pending373(){
+ if(!B?.scripted||autoplay||locked||screen!=='fight'||dlg.open)return
+ const a=(B.events373||[]).slice(B.read373||0)
+ if(!a.length)return
+ B.read373=B.events373.length
+ box(B.map.title,lines37(a)+btn('Tiếp tục','closeBox()','gold fill'))
+}
+function checkEvents373(){
+ const k=B.map.k,z=B.units.find(u=>u.side&&u.boss)
+ if(!stories37[k])return
+ if(z){
+ if(z.life<z.hp&&![11,23].includes(k))emit373('boss')
+ if(z.life*([39].includes(k)?4:2)<z.hp)emit373('half')
+ if([11,23].includes(k)&&z.life*2<z.hp)emit373('boss')
+ if(!z.life)emit373('down')
+ }
+ if(k===3&&team(0).some(u=>u.leader&&dist(u.pos,B.gate)<=3))emit373('near')
+ if(k===4&&B.units.some(u=>u.runner&&!u.life))emit373('letter')
+ if(k===32&&B.units.some(u=>u.freed))emit373('free')
+ if(k===57&&B.seals.length===4&&z&&z.life<=1){z.life=1;z.dead=false;B.choice373=true}
+}
+function eventTurn373(){
+ const k=B.map.k
+ emit373('t'+B.turn)
+ if(k===57){
+ const n=countBeast37()
+ if(B.turn===2&&n>=5){
+ const doc=G.army[26]
+ emit373('beast',[storyX.beast,(!doc.dead&&open37(doc)?'Hoa Đà':'Quân báo')+(n===10?' · Sợi cuối cùng đã đứt. Thấy lửa đen dưới chân thì thủ thế!':' · Vẫn còn xích giữ nó. Đừng đứng sát chỗ khóa gãy!')])
+ }
+ if(B.turn===3&&G.returned37?.length){
+ const [who,alive]=raised373()
+ emit373('rise',alive?[storyX.rise[0],storyX.rise[1].replace('Tướng hồi sinh',who.name)]:['Bia tháp · '+(who?.name||'Vô danh')])
+ }
+ }
+}
+function award373(old){
+ const k=old.map.k,a=words373(stories37[k]?.post||[])
+ if(taKeys.includes(k)){
+ const got=taKeys.map(won373)
+ G.ta37=got.filter(Boolean).length
+ a.push('Vật chứng · '+evidence[taKeys.indexOf(k)]+'　'+G.ta37+'/4')
+ if(got[3])for(let j=0;j<3;j++)if(got[j]&&!G.flags['pocket'+j]){
+ G.flags['pocket'+j]=true;a.push('Sứ giả trao lại '+evidence[j]+' · Đã ghép vào túi.')
+ }
+ if(G.ta37===4&&!G.flags.sail373){G.flags.sail373=true;a.push(...storyX.relic)}
+ }
+ if(k<48&&k%12===11){
+ const r=old.map.r
+ a.push('◆ '+truthNames[r]+' · '+G.progress.filter(v=>v===12).length+'/4',storyX.unlock[r],...storyX.entry[r])
+ if(finished()&&!G.flags.union373){G.flags.union373=true;a.push(meet37[3].at(-1))}
+ }
+ if(k===55)a.push(tower37[4][0])
+ if(k>=58)a.push(hunts37[k-58])
+ return a
+}
+function chronicle37(){
+ let t='<div class="stack"><b class="warm">'+era373(G)+'</b>'+btn('Đọc lại mở màn','readIntro373()')+btn('Hồi ký · Đọc lại các trận đã thắng','chapters373()','gold')
+ t+='<div class="box">Đổi quân · '+(G.swaps37||0)+' / 2　·　Thần thú '+countBeast37()+'/10<p>'+truthNames.map((v,i)=>(G.progress[i]===12?'◆ ':'◇ ')+v).join(' · ')+'</p><p>'+evidence.map((v,i)=>(won373(taKeys[i])?'◆ ':'◇ ')+v).join(' · ')+'</p></div>'
+ if(taKeys.every(won373))t+='<details class="box"><summary>Vá buồm</summary>'+lines37(storyX.relic)+'</details>'
+ if(G.lastDuel373?.length)t+='<details class="box"><summary>Lời thề ở Cửu U</summary>'+lines37(G.lastDuel373)+'</details>'
+ if(G.ending37)t+=btn('Xem lại kết cục','replay373()','gold')
+ t+='<h3>Chuyện bên quân trướng</h3>'
+ box('Bốn đạo quân, một chuyến đò',t+camp37.map(([name,req,lines],j)=>{
+ const keys=['SHU','WU','WEI','QUN'],who=raised373()[0]
+ const cond=req.map(([r,n])=>[G.progress[keys.indexOf(r)]>=+n,R[keys.indexOf(r)].short+' '+n])
+ if(j===35)cond.push([G.swaps37>=2,'Đổi quân 2 lần'])
+ if(j===27)cond.push([!G.flags.route_b,'Đường núi'])
+ if(j===30||j===31)cond.push([!!who&&!who.dead,'Có tướng hồi sinh'])
+ if(j===32)cond.push([countBeast37()>=5,'Hạ 5 thần thú'])
+ if(j===35)cond.push([finished(),'Đủ bốn tuyến'])
+ if(j===34)cond.push([G.progress.slice(0,3).every(n=>n===12),'Xong Thục, Ngô, Ngụy'])
+ const participants=G.army.filter(u=>name.includes(u.name))
+ if(j>=16&&j<30){
+ const together=G.swaps37>0&&participants.length===2&&participants[0].team===participants[1].team
+ if(together)G.flags['tent'+j]=true
+ cond.push([together||G.flags['tent'+j],'Cùng phe sau khi đổi quân'])
+ }
+ for(let u of participants)if(u.dead||!open37(u))cond.push([false,u.name+' còn sống và đã gia nhập'])
+ const need=cond.filter(a=>!a[0]).map(a=>a[1])
+ if(need.length)return '<small>'+name+' · '+need.join(' + ')+'</small>'
+ let a=lines.slice()
+ if(j===32&&countBeast37()<10)a=a.slice(0,2)
+ if(j===30||j===31)a=a.map(v=>v.replace('Tướng Hồi Sinh',who.name))
+ return '<details class="box"><summary class="warm">'+name+'</summary>'+lines37(a)+'</details>'
+ }).join('')+'</div>',true)
+}
+function finalArmy373(){
+ return R.flatMap((f,r)=>{
+ const deputy=onField(r).filter(u=>!u.leader)
+ const score=u=>Number(G.transfers373?.some(t=>t.some(v=>v.i===u.i))||branch37(u.i)>=0&&branch37(u.i)!==r)*4+Number(!!G.returned37?.includes(u.name))*2+Number(formation(r)[1]===u.i)
+ deputy.sort((a,b)=>score(b)-score(a))
+ const chosen=deputy.find(u=>u.i===G.deputies373?.[r])||deputy[0]
+ return chosen?[f.hero,chosen.i]:[f.hero]
+ })
+}
+function muster373(){
+ let army=finalArmy373()
+ box('Cửu U · Bốn đạo quân','<div class="stack"><p>14 lượt · Mỗi đạo mở cầu riêng, sau đó dùng đúng bốn thanh kiếm để phá giáp.</p>'+R.map((f,r)=>'<details class="box"><summary>'+['Đông','Nam','Bắc','Tây'][r]+' · '+ART[f.hero].name+'　'+(G.army.find(u=>army.includes(u.i)&&u.team===r&&!u.leader)?.name||'Đơn độc')+'</summary><div class="actions">'+onField(r).filter(u=>!u.leader).map(u=>btn(u.name,'deputy373('+r+','+u.i+')',army.includes(u.i)?'gold':'')).join('')+'</div></details>').join('')+btn('Vào trận','launch(57)','gold big')+'</div>')
+}
+function decision373(){
+ const can=G.swaps37>=2
+ box('Hắc Long · 1 HP','<div class="stack">'+((B.events373||[]).length?'<details class="box"><summary>Lời thề của bốn đạo</summary>'+lines37(B.events373)+'</details>':'')+lines37(storyX.choice.slice(0,can?4:2))+btn('Giao ấn cho trời','ending37(1)','act big')+(can?btn('Đập vỡ Tứ Ấn','ending37(2)','gold big'):'<p>Đổi quân đủ hai lần để mở lựa chọn thứ hai. Có thể quay lại doanh, hội quân rồi đánh lại Cửu U.</p>')+btn('Rút về doanh · Đánh lại sau','retreat(false)')+'</div>',false,true)
+}
+function ending37(j){
+ if(!B?.choice373||B.map.k!==57||!finished()||![1,2].includes(j)||j===2&&!(G.swaps37>=2))return
+ B.ending373=j+1;end(1)
+}
+function replay373(replay=true){
+ const j=G.ending37-1
+ if(!ends37[j])return
+ const a=ends37[j].slice(1),g=G
+ if(!j)a.push('Khói lửa Trác Quận · Vòng '+loop373(G))
+ if(j===2&&G.hard&&!G.raised37)a.push(storyX.bonus)
+ if(j===2&&raised373()[1])a.push(storyX.pulse.replace('Hoa Đà hoặc quân y','Quân y'))
+ const show=()=>{if(G===g&&screen==='report')box(ends37[j][0],'<div class="stack">'+lines37(a)+'<b class="warm">'+era373(g)+'</b>'+btn('Về doanh trại','camp('+G.route+')','gold big')+'</div>',false,true)}
+ screen='report'
+ if(j||replay)return show()
+ box('Thiên hạ thái bình',lines37([a.shift()]),false,true);setTimeout(show,3000)
+}
+Object.assign(window,{startRoute373:r=>{rChoice=r;chooseStart()},chooseStart,chronicle37,ending37,replay373,muster373,readIntro373:()=>box('Tiếng gõ dưới cầu',lines37(storyX.intro)+btn('Trở lại','chronicle37()')),deputy373:(r,i)=>{(G.deputies373??={})[r]=i;muster373()}})
+function chapters373(r=G.route){
+ const opts=R.map((f,i)=>btn(f.short+' · '+G.progress[i],'chapters373('+i+')',i===r?'act':'')).join('')
+ let html='<div class="stack"><div class="actions">'+opts+'</div><p class="muted">Bản ghi giữ những sự kiện đã gặp. Với trận từ bản cũ, lời thoại được dựng lại theo tiến độ hiện tại.</p>'
+ if(!G.progress[r])html+='<p>Thắng hồi đầu để mở hồi ký.</p>'
+ for(let j=0;j<G.progress[r];j++){
+ const k=r===0&&j===6&&G.flags.route_b?56:12*r+j,s=stories37[k],rec=G.storyLog373?.[k]
+ html+=btn((j+1)+' · '+s.title+(rec?'':'　◇'),'chapter373('+k+')','fill')
+ }
+ box('Hồi ký · '+R[r].name,html+btn('Về quân trướng','chronicle37()')+'</div>',true)
+}
+function chapter373(k){
+ const s=stories37[k],r=Maps[k]?.r
+ if(!s||k===57||G.progress[r]<=Maps[k].n)return
+ const rec=G.storyLog373?.[k]
+ let lines=rec?.events||Object.values(s.mid).flat(),post=rec?.post||s.post
+ box(s.title,'<div class="stack"><p>'+s.plot+'</p><b class="warm">Trước trận</b>'+lines37(s.pre)+'<b class="warm">'+(rec?'Trong trận':'Các tình huống')+'</b>'+lines37(lines)+'<b class="warm">Kết trận</b>'+lines37(post)+btn('Trở lại','chapters373('+r+')','gold')+'</div>',true)
+}
+Object.assign(window,{chapters373,chapter373})
+
 function field50(m){
  grid(2500)
  const n=Maps.findIndex(z=>z.id===m.id),rand=dice(m.seed*8731+n*613),pick=k=>Math.floor(rand()*k)
@@ -4194,6 +4752,7 @@ async function impact36(u){
  u.done=true;u.fought=true
 }
 function route36(u,plan){
+ if(u.runner||u.bell||plan.ward37)return plan
  if(!u.side||u.boss||!B.wide||B.map.goal==='hold')return plan
  if(plan.target&&(!ART[u.i].ranged||u.life*3>u.hp||u.retreat36||dist(u.pos,plan.target.pos)>1||forecast(u,plan.target).damage>=plan.target.life))return plan
  const foes=team(0),front=foes.filter(v=>dist(v.pos,u.pos)<=8)
@@ -4222,6 +4781,7 @@ function route36(u,plan){
  return plan
 }
 async function tactics36(u,plan){
+ if(u.runner)return false
  if(!u.side||u.done||B.wide&&B.map.goal==='hold'&&plan.p===B.keep)return false
  const n=phase36(u)
  if(!u.boss&&u.i===69&&B.turn>=(u.medic36||0)){
@@ -4258,7 +4818,7 @@ function dozes(u){
  return true
 }
 
-const tiles=field50
+const tiles=m=>m.k==null?field50(m):terrain37(m)
 let G         ,B       =null,base         =null
 function begin(r       ,hard        ,first       ){
  const army=R.flatMap((f,j)=>f.members.map(i=>recruit(i,j))).sort((a,b)=>a.i-b.i)
@@ -4273,8 +4833,9 @@ const wp=(u     )=>u.gear[u.eq]
 const team=(s       )=>B.units.filter(u=>u.side===s&&u.life>0)
 const at=(p       )=>B.units.find(u=>u.pos===p&&u.life>0)
 const say=(s       )=>{if(s&&B){B.log.push(s);if(B.log.length>60)B.log.shift()}}
-const onField=(r       )=>G.army.filter(u=>u.team===r&&!u.dead&&(r!==0||G.progress[0]>=2||[13,12,G.recruit].includes(u.i)))
+const onField=r=>{adapt37();return G.army.filter(u=>u.team===r&&!u.dead&&open37(u))}
 function prepare(m       ,list         ){
+ adapt37();list=lineup37(m,list)
  const end=m.kind==='end',rank=end?13:m.kind==='side'?m.n+1:m.n
  base=copy(G)
  B={map:m,...tiles(m),units:[],turn:1,seals:[],phase:0,log:[],kills:0,loot:0,dialogs:[]}
@@ -4302,7 +4863,7 @@ function prepare(m       ,list         ){
    for(const k of statKeys)if(k!=='mov')u[k]+=Math.round(diff*u.growth[k]/100)
    u.lv+=diff
   }
-  if(end&&u.leader){
+  if((end||m.kind==='story'&&m.n===11&&m.r!==2)&&u.leader){
    const s=extraWeapon('sacred_'+u.team,R[u.team].sword,[16,3,200,15,1,3],i===9?'m':'p','dragon',60,true)
    let old=u.gear.find(v=>v.id===s.id)
    if(!old){u.gear.push(s);old=s}
@@ -4320,6 +4881,7 @@ function prepare(m       ,list         ){
    }
    place(u,p)
  }
+ if(B.scripted){deploy37(spawn,rank);return}
  if(end)spawn(dragonIndex,B.gate,true)
  else{
   const hunt=m.kind==='hunt'
@@ -4609,6 +5171,7 @@ async function cast340(){
  await finishAction(u)
 }
 function auto340(u,attackPlan){
+ if(B.map.k===32&&team(1).some(z=>z.charmed)||B.scripted&&B.shrines.includes(attackPlan.p))return null
  if(u.side||!autoplay||red36().includes(u.pos)||u.rage<30||attackPlan.p===B.gate&&['take','exit'].includes(B.map.goal))return null
  let best=null,score=attackPlan.target?35:18
  for(const s of scroll340[u.i]){
@@ -4629,7 +5192,7 @@ async function resolve340(u,s,p,cells,list){
  for(const {v,n,gain} of list){
   if(gain)v.rage=clamp(v.rage+gain)
   v.life+=n
-  if(!s.ally){v.awake=true;revive(v);if(!v.life)B.kills++}
+  if(!s.ally){v.awake=true;revive(v);if(!v.life){B.kills++;killer373(u,v)}}
   if(s.e==='c'){v.venom=0;if(v.status==='ice')v.status='';for(const k of ['s','b','w'])delete v.fieldBuff?.[k]}
   if(v.life&&'advbsw'.includes(s.e))(v.fieldBuff??={})[s.e]=B.turn+1
  }
@@ -4776,6 +5339,7 @@ async function movie340(u,s,p,cells,list){
 }
 
 function steps50(u){
+ if(u.bell)return 0
  const bonus=B.wide&&!u.side&&[2,8,9,12].includes(B.tiles[u.pos])&&!team(1).some(z=>dist(z.pos,u.pos)<=7)?2:0
  return Math.max(0,u.mov+(u.status==='ice'?-2:bonus)+(active340(u,'v')?1:0)-(active340(u,'s')?2:0))
 }
@@ -4914,6 +5478,8 @@ function fallbackWeapon(u){
 function revive(u     ){
  const w=wp(u)
  if(u.life>0)return ''
+ if(B?.scripted&&B.map.k===57&&u.i===dragonIndex&&B.seals.length===4){u.life=1;return ' · Phán quyết'}
+ if(u.withdraw37){u.life=1;return ' · Rút lui'}
  if(w.immortal&&w.uses>0&&!u.revived){u.revived=true;w.uses--;fallbackWeapon(u)}
  else if(u.amulet>0)u.amulet--
  else {u.dead=true;return ' · Gục ngã'}
@@ -4947,8 +5513,9 @@ function attack(a     ,d     ,force=false,extra=false){
  if(hit&&!back){
    if(f.locked){
     text='Lân giáp'
-    if(a.leader&&w.id==='wp_sacred_'+a.team&&!B.seals.includes(a.team)){
+    if((!B.scripted||!B.shrines.length)&&a.leader&&w.id==='wp_sacred_'+a.team&&!B.seals.includes(a.team)){
      B.seals.push(a.team)
+     if(B.scripted)emit373('seal'+a.team,G.progress[a.team]===12?stories37[57].seal[a.team]:[R[a.team].sword+' · Vỡ vảy'])
      if(B.seals.length===4){d.mag+=4;d.str+=4;d.spd+=2;warnRain();say('Hắc Long cuồng nộ! Rời ô đỏ trước khi Huyết Vũ giáng xuống.')}
      text='Phá ấn '+B.seals.length+'/4'
     }
@@ -4965,11 +5532,12 @@ function attack(a     ,d     ,force=false,extra=false){
   const n=chain.events.length
   for(let k=1;k<=n;k++)victim.life=Math.max(0,victim.life-(hitTotal(damage,k,n,true)-hitTotal(damage,k-1,n,true)))
  }else victim.life=Math.max(0,victim.life-damage)
+ if(victim.withdraw37&&!victim.life)victim.life=1
  text+=revive(victim)
  if(victim.side&&victim.boss)track36()
  if(crit&&!back&&damage>0&&a.i<heroCount)signature(a,d)
  if(!victim.life){
-  if(victim.side)B.kills++
+  if(victim.side){B.kills++;killer373(a,victim)}
   if(!back){
    w.kills++;if(w.kills===100)w.blessing=rnd()<.5?'blue':'red'
    if(!a.side&&has(a,'steal')&&!d.boss&&d.i>=heroCount&&d.i<bossIndex&&d.i!==dragonIndex&&!wp(d).star&&!wp(d).brave){
@@ -4994,7 +5562,7 @@ function exchange(a     ,d     ,force=false){
   let target=who===a?d:a
   const times=wp(who).brave?2:1
   for(let j=0;j<times;j++){
-   if(!a.life||!d.life||!reach(who,who.pos,target.pos))break
+   if([a,d].some(q=>B?.scripted&&q.i===dragonIndex&&B.seals.length===4&&q.life===1||q.charmed&&q.life*10<q.hp*3||q.withdraw37&&q.life===1)||!a.life||!d.life||!reach(who,who.pos,target.pos))break
    let s=attack(who,target,force&&who===a&&!seq.length&&a.rage===100,seq.some(s=>s.a.i===who.i&&s.a.side===who.side))
    if(who===a)xpa+=s.xp;else xpd+=s.xp
    seq.push({...s,a:copy(s.a),d:copy(s.d)})
@@ -5007,6 +5575,7 @@ function exchange(a     ,d     ,force=false){
 function objective(){
  const m=B.map
  if(B.units.some(u=>!u.side&&u.leader&&!u.life)||!team(0).length)return -1
+ if(B.scripted)return check37()
  if(B.wide&&m.goal==='hold'&&at(B.keep)?.side===1)return -1
  const clear=!team(1).length,gate=at(B.gate)
  switch(m.goal){
@@ -5043,6 +5612,7 @@ function safePaths(u     ){
 }
 function decision(u     ){
  const paths=safePaths(u),foes=team(1-u.side),origin=u.pos
+ if(B.scripted){let z=plan37(u,paths);if(z)return z;if(!u.side&&!paths.has(B.gate)&&B.map.goal==='take'&&!u.leader&&[10,12,22].includes(B.map.k)&&!team(1).length)return {p:u.pos}}
  if(!u.side&&gateLocked()){
    const post=B.camps.find(c=>paths.has(c.p))
    if(post)return {p:post.p,target:null}
@@ -5060,7 +5630,7 @@ function decision(u     ){
   const post=B.camps.find(c=>!c.closed&&paths.has(c.p))
   if(post&&!lethalAt(u,post.p,foes))return {p:post.p,target:null}
  }
- if(B.wide&&u.side&&B.map.goal==='hold'&&paths.has(B.keep))return {p:B.keep,target:null}
+ if(B.map.k!==28&&B.wide&&u.side&&B.map.goal==='hold'&&paths.has(B.keep))return {p:B.keep,target:null}
  if(B.wide&&u.side&&u.boss&&B.map.goal==='boss'){
   for(const p of paths.keys())if(p!==origin&&dist(p,B.gate)>3)paths.delete(p)
  }
@@ -5148,6 +5718,7 @@ function decision(u     ){
 function landing(u     ){
  const p=u.pos,t=B.tiles[p],m=B.map
  if(u.side)return
+ if(B.scripted&&step37(u)===false)return
  if(B.wide){
   const c=B.camps.find(c=>c.p===p)
   if(c&&!c.closed){
@@ -5167,7 +5738,7 @@ function landing(u     ){
   if(s){learn(u,s.id);say(u.name+' học '+s.name+(u.bench?.includes(s.id)?' · dự bị':''))}
   B.tiles[p]=dark(m)?12:0
  }
- if(t===15&&B.shrines.includes(p)){B.shrines=B.shrines.filter(q=>q!==p);B.tiles[p]=12;say('Đã phá một tế đàn.')}
+ if(t===15&&B.shrines.includes(p)){B.shrines=B.shrines.filter(q=>q!==p);B.tiles[p]=12;if(B.scripted)emit373('s'+(B.initial.length-B.shrines.length));say(B.scripted?sites37[m.k][0]+' · Hoàn thành':'Đã phá một tế đàn.')}
 }
 function warnRain(){
  const targets=team(0).sort((a,b)=>a.life-b.life)
@@ -5177,6 +5748,7 @@ function warnRain(){
 }
 function nextRound(){
  B.turn++;B.phase=0
+ if(B.scripted)round37()
  if(B.rain&&B.turn>=B.strikeTurn&&team(1).some(v=>v.i===dragonIndex)){
   for(const v of team(0))if(B.rain.includes(v.pos)){
    const dmg=Math.ceil(v.hp*.32);v.life=Math.max(0,v.life-dmg);say('Huyết Vũ · '+v.name+' −'+dmg+' HP'+revive(v))
@@ -5190,7 +5762,7 @@ function nextRound(){
   if(!u.side)u.rage=clamp(u.rage+10)
  }
  if(B.wide&&B.turn<=B.map.limit)supply50()
- if(B.turn===2&&B.map.kind==='story'&&(B.map.r===0&&B.map.n===5||B.map.r===3&&B.map.n===7)){
+ if(!B.scripted&&B.turn===2&&B.map.kind==='story'&&(B.map.r===0&&B.map.n===5||B.map.r===3&&B.map.n===7)){
    let p=(B.wide?adj(B.starts[0]).flatMap(adj):[0,77,33,44,22,66,11,55]).find(p=>!at(p)&&![3,5,13].includes(B.tiles[p]))
    if(p!==undefined){let z=wave(61,p);z.id+='_ambush';z.pos=p;B.units.push(z);say('Phục binh! Ảnh kỵ chặn đường lui.')}
  }
@@ -5227,7 +5799,7 @@ function victory(){
   if(!u.dead){earn(u,40);u.life=u.hp}
   if(!G.hard){u.dead=false;u.life=u.hp}
   delete u.fieldBuff;delete u.fieldCD;delete u.fieldPaid
-  u.revived=false;Object.assign(v,u)
+  delete u.bell;u.revived=false;Object.assign(v,u)
   v.gear[1].uses=v.gear[1].cap;v.cls=recruit(v.i,v.team).cls
   if(!wp(v).uses)v.eq=1
  }
@@ -5235,6 +5807,7 @@ function victory(){
   for(const reserve of onField(m.kind==='hunt'?G.route:r))if(!B.units.some(u=>!u.side&&u.i===reserve.i))earn(reserve,30)
  }
  G.stats[0]+=B.kills;G.stats[1]+=B.turn;G.stats[2]+=fallen
+ if(first&&[5,18,29,43].includes(m.k))G.ta37=(G.ta37||0)+1
  G.flags[flag(m,'win')]=true
  const money=(first?250:90)+B.loot+B.kills*18
  G.gold+=money;if(first){G.bag.herb+=2;G.bag.key++}
@@ -5243,7 +5816,7 @@ function victory(){
  else if(m.kind==='end')G.victory=G.progress.every(n=>n===12)
  else{
   G.progress[r]++
-  if(r===0&&G.progress[r]===2)G.party[r]=[...new Set([13,...G.party[r],12,G.recruit,...R[0].members])].filter(i=>!G.army[i].dead).slice(0,5)
+  G.party[r]=[...new Set([R[r].hero,...(cast37[r][G.progress[r]]||[]),...G.party[r]])].slice(0,7)
   if(m.n===11){
    let v=G.army[R[r].hero]
    if(!v.gear.some(w=>w.id==='wp_sacred_'+r))v.gear.push(extraWeapon('sacred_'+r,R[r].sword,[16,3,200,15,1,3],r===3?'m':'p','dragon',60,true))
@@ -5410,6 +5983,12 @@ function migrate(data){
  return normalizeSave(data)
 }
 function normalizeSave(data){
+ if(data.B?.scripted&&data.edition!==373){
+ const b=data.B,m=Maps[b.map.k]
+ if(m){b.map={...b.map,title:m.title,plot:m.plot,limit:m.limit}
+ if([8,21,34].includes(m.k)&&b.turn<6)for(let u of b.queues)if(u.arrival===7)u.arrival=6}
+ }
+
  for(let group of [data.G,data.base])if(group){
   for(const u of group.army){
    let fresh=recruit(u.i,u.team);if([1,17,52].includes(u.i))u.mov=Math.max(u.mov,6);u.growth=fresh.growth;u.cls=fresh.cls
@@ -5703,11 +6282,12 @@ function checkImport(snap){
  if(!checkArmy(snap.G))throw Error('Đội hình không hợp lệ')
  const b=snap.B
  if(!b)return
+ if(b.scripted&&(!Array.isArray(b.queues)||!Array.isArray(b.fog)||!Array.isArray(b.wards)||!Array.isArray(b.initial)||!b.queues.every(u=>validUnit(u)&&u.side===1&&Number.isInteger(u.arrival)&&u.arrival>b.turn&&Number.isInteger(u.pos)&&u.pos>=0&&u.pos<2500)||Maps[b.map.k]?.id!==b.map.id))throw Error('Thiếu dữ liệu kịch bản')
  const idx=Maps.findIndex(m=>m.id===b.map.id),size=b.wide?2500:maps30.has(idx)&&!(snap.edition==null&&b.tiles?.length===88)?140:88
  if(idx<0||!checkArmy(snap.base)||!Array.isArray(b.tiles)||b.tiles.length!==size||!b.tiles.every(t=>Number.isInteger(t)&&Terrain[t]!=null)||![0,1].includes(b.phase)||!Number.isInteger(b.turn)||b.turn<1||!Array.isArray(b.log)||!Array.isArray(b.units)||!b.units.some(u=>!u.side&&u.life>0&&u.leader)||!Array.isArray(b.seals)||!Array.isArray(b.shrines))throw Error('Bản đồ không hợp lệ')
  if(b.wide){
   const cell=p=>Number.isInteger(p)&&p>=0&&p<2500
-  if(!cell(b.gate)||!Array.isArray(b.starts)||!b.starts.every(cell)||!Array.isArray(b.camps)||b.camps.length!==2||!b.camps.every(v=>cell(v.p)&&Number.isInteger(v.turn))||!b.shrines.every(cell)||b.map.goal==='hold'&&!cell(b.keep))throw Error('Sai dữ liệu chiến trường')
+  if(!cell(b.gate)||!Array.isArray(b.starts)||!b.starts.every(cell)||!Array.isArray(b.camps)||b.camps.length!==(b.scripted?0:2)||!b.camps.every(v=>cell(v.p)&&Number.isInteger(v.turn))||!b.shrines.every(cell)||b.map.goal==='hold'&&!cell(b.keep))throw Error('Sai dữ liệu chiến trường')
  }
  const used=new Set()
  for(const u of b.units){
@@ -5721,7 +6301,7 @@ function checkImport(snap){
  }
 }
 function loadData(){try{return migrate(JSON.parse(tempSave||localStorage.getItem(saveID)))}catch{return null}}
-const backupKey=saveID+'_before360'
+const backupKey=saveID+'_before373'
 function hasBackup(){try{return !!localStorage.getItem(backupKey)}catch{return false}}
 const oldSlots=['_before25','_before26','_before27','_backup','_before30','_before301','_before302','_before303','_before310','_before320','_before321','_before323','_before324','_before325','_before330','_before340','_before350']
 function trimDuplicates(){
@@ -5779,11 +6359,11 @@ async function recoverSpace(snap,prev){
 }
 let cleanedSlots=false,lastWritten=null
 function save(){
- const snap=JSON.stringify({G,B,base,edition:360});tempSave=snap;stored=true
+ const snap=JSON.stringify({G,B,base,edition:373});tempSave=snap;stored=true
  let prev
  try{
   prev=localStorage.getItem(saveID)
-  if(prev&&prev!==lastWritten&&!hasBackup())try{const old=JSON.parse(prev);if(old?.G&&old.edition!==360)localStorage.setItem(backupKey,prev)}catch{}
+  if(prev&&prev!==lastWritten&&!hasBackup())try{const old=JSON.parse(prev);if(old?.G&&old.edition!==373)localStorage.setItem(backupKey,prev)}catch{}
   localStorage.setItem(saveID,snap);lastWritten=snap
   if(!cleanedSlots)try{trimDuplicates();cleanedSlots=true}catch{}
  }catch(e){
@@ -5812,12 +6392,12 @@ function options(){
  <div class="between"><b>Tốc độ hành quân</b>${btn(String(rate).replace('.',',')+'×','pace();options()')}</div>
  ${screen==='fight'?btn('Làm lại trận','confirmRetreat(true)')+btn('Rút về doanh trại','confirmRetreat(false)'):''}
  ${btn('Bản lưu cũ','exportOld()','mini')}
- ${stored?btn('Xuất tệp lưu','exportSave()'):''}${hasBackup()?btn('Tải bản lưu trước V3.6.0','exportSave(true)'):''}${btn('Nhập tệp lưu','openSave()')}
+ ${stored?btn('Xuất tệp lưu','exportSave()'):''}${hasBackup()?btn('Tải bản lưu trước V3.7.3','exportSave(true)'):''}${btn('Nhập tệp lưu','openSave()')}
  ${screen!=='home'?btn('Về màn hình chính','home()'):''}
  <p class="muted">Trò chơi tự lưu sau mỗi lệnh. Hãy xuất tệp để chuyển sang máy hoặc trình duyệt khác.</p></div>`)
 }
 function exportSave(old=false){
- const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([old?localStorage.getItem(backupKey):JSON.stringify(loadData())],{type:'application/json'}));a.download=old?'Tu-An-Truoc-V3.6.0.json':'Tu-An-Luu.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3500)
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([old?localStorage.getItem(backupKey):JSON.stringify(loadData())],{type:'application/json'}));a.download=old?'Tu-An-Truoc-V3.7.3.json':'Tu-An-Luu.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3500)
 }
 function openSave(){if(!locked)$('importer').click()}
 function confirmRetreat(retry){box('Rời chiến trường?',`<p>Đội hình, vật phẩm và chỉ số sẽ trở về lúc trước khi xuất quân.</p><div class="actions gap">${btn('Xác nhận','retreat('+retry+')','gold')}${btn('Ở lại','closeBox()')}</div>`)}
@@ -5830,7 +6410,7 @@ function home(r=rChoice){
  root.innerHTML=`<section class="titleScreen">
  <div class="embers">${Array.from({length:38},(_,i)=>'<i style="left:'+((i*41)%96)+'%;top:'+(40+i*59%60)+'%;animation-delay:-'+(i*13%10)+'s;animation-duration:'+(6+i%6)+'s"></i>').join('')}</div>
  <div class="between">${brand}<div class="row">${btn(icon('book')+'Cách chơi','guide()','ghost')}${btn(icon('menu'),'options()','ghost',false,'Tùy chọn')}</div></div>
- <div class="intro"><div class="orn">TỨ ẤN · V3.6.0 Mobile</div><h1>Hắc Long</h1>
+ <div class="intro"><div class="orn">TỨ ẤN · V3.7.3 Mobile</div><small>${era373(cache?.G)}</small><h1>Hắc Long</h1>
  <p>${R[r].brief}</p><div class="actions">
  ${stored?btn(icon('play')+'Chơi tiếp','resume()','gold big'):''}
  ${btn((stored?'Chơi mới':icon('sword')+'Khởi binh')+' · '+R[r].short,'newGame()',(stored?'ghost':'gold')+' big')}
@@ -5840,12 +6420,12 @@ function home(r=rChoice){
  <section><div class="between" style="margin-bottom:12px"><span class="label">Chọn phe khởi đầu</span><span class="muted">56 tướng · 48 hồi · 10 boss</span></div>${routes(r,'home')}</section>
  </section>`
 }
-function newGame(){hard=false;pick=0;chooseStart()}
+function newGame(){hard=false;pick=0;intro373()}
 function chooseStart(){
  const f=R[rChoice]
  box('Khởi binh · '+f.name,`<div class="stack"><div class="banner pad">${portrait(f.hero)}<div class="name" style="font-size:28px">${ART[f.hero].name}</div></div>
- <p>${tales[rChoice][0].split('|')[3]}</p>
- ${!rChoice?'<div class="warm">Chọn một tướng đi cùng Lưu Bị và Gia Cát Lượng</div><div class="tiles">'+[0,1,3,4].map(i=>card(recruit(i,0),'pickFirst('+i+')',i===pick,job(recruit(i,0)).name)).join('')+'</div>':''}
+ ${routes(rChoice,'startRoute373')}<p>${Maps[rChoice*12].plot}</p>
+ <div class="warm">Khởi binh · ${cast37[rChoice][0].map(i=>ART[i].name).join(' · ')}</div>
  <div class="statline">${btn('Du hành','mode(false)',hard?'':'act')}${btn('Sinh tử','mode(true)',hard?'act':'')}</div>
  <p class="muted">${hard?'Tử trận vĩnh viễn. Quân địch mạnh hơn. Chỉ đỉnh tháp mới cứu được người đã mất.':'Tướng gục sẽ hồi phục sau trận. Phù hợp cho lượt chơi đầu.'} Chủ soái gục sẽ thua trận.</p>
  ${stored?'<p class="bad">Bắt đầu sẽ thay thế chiến dịch đang lưu.</p>':''}
@@ -5855,12 +6435,13 @@ function pickFirst(i){pick=i;chooseStart()}
 function mode(v){hard=v;chooseStart()}
 function createGame(){G=begin(rChoice,hard,pick);B=null;base=null;save();camp(rChoice)}
 const nextMilestone=()=>Math.min(12,(G.council+1)*3)
-const readyCouncil=()=>G.council<3&&Math.min(...G.progress)>=nextMilestone()
+const readyCouncil=()=>G.council<4&&Math.max(...G.progress)>=nextMilestone()||finished()&&(G.swaps37||0)<2
 const finished=()=>G.progress.every(t=>t===12)
 const mainMap=r=>r===0&&G.progress[0]===6&&G.flags.route_b?Maps[56]:Maps[r*12+G.progress[r]]
 function formation(r){
  const pool=onField(r),indices=pool.map(u=>u.i)
  let a=[...new Set(G.party[r])].filter(i=>indices.includes(i)&&i!==R[r].hero)
+ a=[...new Set([...(cast37[r][G.progress[r]]||[]),...a])].filter(i=>indices.includes(i)&&i!==R[r].hero)
  a.unshift(R[r].hero)
  if(a.length<2&&pool.length>1)a.push(indices.find(i=>!a.includes(i)))
  return G.party[r]=a.slice(0,7)
@@ -5874,34 +6455,34 @@ function camp(r){
  <div class="stack pad">
  <div class="stageDots">${Array.from({length:12},(_,i)=>'<b class="'+(n===i?'now':n>i?'past':'')+'">'+(n>i?'✓':i+1)+'</b>').join('')}</div>
  <p><b class="warm">50 × 50 · </b>${m.plot}${needsOrder(m)?'<br><b class="warm">Cần chiếm trại A hoặc B để lấy hổ phù.</b>':''}</p>
- ${fork?'<div class="statline">'+btn('26A · Đường núi','forkWay(false)',!G.flags.route_b?'act':'')+btn('26B · Đường sông','forkWay(true)',G.flags.route_b?'act':'')+'</div>':''}
- <div class="box"><b class="warm">${goals[m.goal]} · ${m.limit} lượt</b><p class="muted">${namesArea[m.area]}${dark(m)?' · Kỵ binh xuống ngựa':''}</p></div>
+ ${fork?'<div class="statline">'+btn('7A · Đường núi','forkWay(false)',!G.flags.route_b?'act':'')+btn('7B · Đường sông','forkWay(true)',G.flags.route_b?'act':'')+'</div>':''}
+ <div class="box"><b class="warm">${stories37[m.k]?.obj||goals[m.goal]} · ${m.limit} lượt</b><p class="muted">${namesArea[m.area]}${dark(m)?' · Kỵ binh xuống ngựa':''}</p></div>
  ${btn(icon('sword')+' Xuất trận','launch('+Maps.indexOf(m)+')','gold big')}
  </div></div>`
  const wait=()=>`<div class="panel stack pad"><span class="label">${final?'Chương cuối':'Hội quân · Đợt '+(G.council+1)}</span>
  <h2>${final?'Huyết vũ diệt thế':inCouncil?'Bốn đạo hợp quân':'Chờ quân đồng minh'}</h2>
  <p>${final?Maps[57].plot:inCouncil?'Chọn một cuộc điều quân, hoặc giữ đội hình. Thương đoàn sẽ tiếp tế cho cả bốn đạo.':'Anh hùng đã hoàn thành tuyến truyện. Đổi phe để mở thêm hội nghị hoặc quyết chiến sớm bên dưới.'}</p>
- ${final?btn('Tứ quân xuất trận','launch(57)','gold big'):inCouncil?btn('Mở hội nghị','council()','gold big'):btn('Chuyển sang '+R[G.progress.indexOf(Math.min(...G.progress))].name,'camp('+G.progress.indexOf(Math.min(...G.progress))+')','gold big')}</div>`
+ ${final?btn('Tứ quân xuất trận','muster373()','gold big'):inCouncil?btn('Mở hội nghị','council()','gold big'):btn('Chuyển sang '+R[G.progress.indexOf(Math.min(...G.progress))].name,'camp('+G.progress.indexOf(Math.min(...G.progress))+')','gold big')}</div>`
  root.innerHTML=`<div class="frame">${header('Doanh trại',`<span class="coin">${G.gold} vàng</span>`+btn('Quân nhu','market()')+btn('Quân phổ','armyList()'))}
  <div class="cols"><section class="stack">${!m?wait():stage()}
- ${n===12&&!final?'<div class="box stack"><b class="warm">Quyết chiến sớm</b><small>Các đạo đồng minh cử viện binh. Tướng của tuyến chưa hoàn tất được tăng tạm lên tối thiểu cấp 18. Kết quả không ghi đè đội hình và trang bị của họ.</small>'+btn('Cùng viện quân đánh Hắc Long','launch(57)','gold')+'</div>':''}
- ${inCouncil&&!m&&final?btn('Hội quân · Nhận tiếp tế','council()','act'):''}
+ ${n===12&&!final?'<div class="box stack"><b class="warm">Quyết chiến sớm</b><small>Các đạo đồng minh cử viện binh. Tướng của tuyến chưa hoàn tất được tăng tạm lên tối thiểu cấp 18. Kết quả không ghi đè đội hình và trang bị của họ.</small>'+btn('Cùng viện quân đánh Hắc Long','muster373()','gold')+'</div>':''}
+ ${inCouncil&&!m&&final?btn(G.council>=4?'Hội quân · Đổi tướng':'Hội quân · Nhận tiếp tế','council()','act'):''}
  ${inCouncil&&m?btn('Hội quân · Nhận tiếp tế','council()','act'):''}
- ${btn('Chuyện bên quân trướng · 36 cuộc đối đáp','archive30()','act')}
+ ${btn('Chuyện bên quân trướng · 38 cuộc đối đáp','chronicle37()','act')}
  ${btn('Thảo phạt · 10 boss','hunt()','act big')+btn('Diễn võ · Chuyển chức','setGroup(10)')}
- ${r===1?btn('Bản đồ Giang Đông · Thám hiểm','world()','act big'):''}
+ ${btn('Giang Đông · Tháp Hoàn Hồn','world()','act big')}
  </section><div class="panel pad stack"><div class="between"><h3>Đội xuất trận</h3><span class="accent">${party.length}/7</span></div>
  <p class="muted">★ Chủ soái luôn xuất trận. Chọn tối đa 7 tướng. Quân dự bị nhận 30 EXP ở lần thắng đầu.</p>
  <div class="tiles" style="grid-template-columns:repeat(auto-fit,minmax(min(130px,100%),1fr))">${pool.map(u=>card(u,'toggleParty('+u.i+')',party.includes(u.i),(party.includes(u.i)?'✓ ':'')+'Cấp '+u.lv)).join('')}</div>
- ${!r&&n<2?'<p class="muted">Các tướng Thục còn lại sẽ hội quân sau hồi 2.</p>':''}
+ <p class="muted">Tướng gia nhập đúng hồi và bắt buộc ra trận khi mới đến. Sau hồi 12 mở toàn bộ quân dự bị của phe.</p>
  ${btn('Trang bị và chuyển chức','armyList()','fill')}</div></div>
- <div class="between gap" style="margin-bottom:10px"><div class="label">${G.victory?'Thiên hạ thái bình':SCENES[G.council]}</div><div class="muted">${G.progress.reduce((a,b)=>a+b,0)} / 48 hồi · ${G.hard?'Sinh tử':'Du hành'}</div></div>
+ <div class="between gap" style="margin-bottom:10px"><div class="label">${era373(G)}</div><div class="muted">${G.progress.reduce((a,b)=>a+b,0)} / 48 hồi · ${G.hard?'Sinh tử':'Du hành'}</div></div>
  ${routes(r,'camp',true)}</div>`
 }
 function forkWay(b){G.flags.route_b=b;camp(0)}
 function toggleParty(i){
  let a=G.party[G.route]
- if(G.army[i].leader)return inspect(i)
+ if(G.army[i].leader||cast37[G.route][G.progress[G.route]]?.includes(i))return inspect(i)
  if(a.includes(i))a.splice(a.indexOf(i),1)
  else if(a.length<7)a.push(i)
  else return toast('Đã đủ 7 tướng. Rút một tướng trước khi thêm.')
@@ -5909,25 +6490,38 @@ function toggleParty(i){
 }
 function world(){
  const dead=G.army.filter(u=>u.dead)
- box('Bản đồ Giang Đông',`<div class="stack"><p>Chọn điểm đến. Ba vùng đầu có thể quay lại để luyện quân. Các tầng tháp mở từ dưới lên.</p>
- <div class="statline">${bonus.map((_,j)=>btn('<div>'+mapside(j).title+'<br><small>'+goals[mapside(j).goal]+(G.flags[flag(mapside(j),'win')]?' · Đã thắng':'')+'</small></div>','launch('+(48+j)+')',j>2?'act':'',j>G.tower+3)).join('')}</div>
+ box('Bản đồ Giang Đông',`<div class="stack"><p>Chọn điểm đến. Ba vùng đầu có thể quay lại để luyện quân. Tháp Hoàn Hồn mở theo thứ tự khi có tướng tử trận ở chế độ Sinh tử.</p>
+ <div class="statline">${bonus.map((_,j)=>btn('<div>'+mapside(j).title+'<br><small>'+goals[mapside(j).goal]+(G.flags[flag(mapside(j),'win')]?' · Đã thắng':'')+'</small></div>','launch('+(48+j)+')',j>2?'act':'',j>G.tower+3||j>2&&(!G.hard||!dead.length))).join('')}</div>
  <div class="box stack"><b>Đài Hoàn Hồn · ${G.bag.revive}/3</b><small>${G.tower<5?'Chinh phục tầng 5 để mở đài.':dead.length?'Chọn tướng cần hồi sinh.':'Không có tướng tử trận.'}</small>
  ${G.tower===5?dead.map(u=>btn('Cứu '+u.name,'rescue('+u.i+')','',!G.bag.revive)).join(''):''}</div></div>`)
 }
-function rescue(i){if(G.tower<5||!G.army[i].dead||!G.bag.revive)return;G.bag.revive--;G.army[i].dead=false;G.army[i].life=G.army[i].hp;camp(1);world()}
+function rescue(i){if(!G.hard||G.tower<5||!G.army[i].dead||!G.bag.revive)return;G.raised37=true;(G.returned37??=[]).push(G.army[i].name);G.bag.revive--;G.army[i].dead=false;G.army[i].life=G.army[i].hp;camp(G.route);world()}
 function council(chosen=-1){
  if(!readyCouncil())return
- const can=G.army.filter(u=>!u.leader&&!u.dead&&(chosen<0||u.team!==G.army[chosen].team))
- box('Hội quân lần '+(G.council+1),`<div class="stack"><p>${['Bốn sứ giả ghép các mảnh ngọc. Mặt sau hiện lên một con rồng có bốn tầng vảy.','Thương đoàn mang tới Trượng Thần Công cuối cùng. Các đạo đổi tướng để đối phó với phi kỵ.','Bốn thanh kiếm đã lộ tung tích. Chỉ một đợt tiến quân nữa là tới Cửu U.'][G.council]}</p>
+ const can=G.army.filter(u=>open37(u)&&!(u.i===22&&G.progress[1]<6)&&!u.leader&&!u.dead&&!cast37[u.team][G.progress[u.team]]?.includes(u.i)&&(chosen<0||u.team!==G.army[chosen].team))
+ box(G.council>=4?'Hội quân bổ sung':'Hội quân lần '+(G.council+1),`<div class="stack">${G.council>=4?'<p>Đổi tướng để mở lựa chọn cuối. Không nhận tiếp tế thêm.</p>':lines37(meet37[G.council].slice(0,-2))}
  <b class="warm">${chosen<0?'Chọn hai tướng khác phe để hoán đổi':'Đổi '+G.army[chosen].name+' với ai?'}</b>
  <div class="tiles">${can.map(u=>card(u,chosen<0?'council('+u.i+')':'meet('+chosen+','+u.i+')',false,R[u.team].short)).join('')}</div>
- ${btn('Giữ đội hình và nhận tiếp tế','meet(-1,-1)','gold')}</div>`,true)
+ ${G.council>=4?'':btn('Giữ đội hình và nhận tiếp tế','meet(-1,-1)','gold')}</div>`,true)
 }
 function meet(i,j){
  if(!readyCouncil())return
- if(i>=0){let u=G.army[i],v=G.army[j],a=u.team;u.team=v.team;v.team=a;G.party=G.party.map(row=>row.map(z=>z===i?j:z===j?i:z))}
+ if(i>=0){
+ const A=G.army[i],D=G.army[j]
+ if(!A||!D||A.team===D.team||[A,D].some(u=>!open37(u)||u.leader||u.dead||cast37[u.team][G.progress[u.team]]?.includes(u.i)))return
+ ;(G.transfers373??=[]).push([{i,team:D.team},{i:j,team:A.team}])
+ G.swaps37=(G.swaps37||0)+1;let u=G.army[i],v=G.army[j],a=u.team;u.team=v.team;v.team=a;G.party=G.party.map(row=>row.map(z=>z===i?j:z===j?i:z))}
+ if(i>=0)for(let k=16;k<30;k++){
+ const pair=G.army.filter(u=>camp37[k][0].includes(u.name))
+ if(pair.length===2&&pair[0].team===pair[1].team)G.flags['tent'+k]=true
+ }
+ const bonus=G.council<4,rows=[]
+ if(bonus){
+ if(G.council!==3||!finished())rows.push(meet37[G.council].at((G.council===3||i>=0)?-2:-1))
  G.council++;G.gold+=480;G.bag.seal+=3;G.bag.proof++;if(G.council===2)G.bag.staff++
- camp(G.route);toast('Hội quân thành công · 480 vàng, 3 ấn chuyển chức và 1 Thiên Mệnh Ấn.')
+ }else if(i<0)return
+ if(i>=0){rows.push(ART[i].name+' → '+R[G.army[i].team].name+' · '+ART[j].name+' → '+R[G.army[j].team].name);if(G.swaps37<=2)rows.push(storyX.swap[G.swaps37-1])}
+ camp(G.route);box('Hội quân thành công',lines37(rows)+(bonus?'<p>+480 vàng · 3 ấn chuyển chức · 1 Thiên Mệnh Ấn</p>':'')+btn('Trở về','closeBox()','gold'))
 }
 function market(){
  box('Quân nhu · '+G.gold+' vàng',`<div class="stack">${IT.filter(t=>t.price&&t.id!=='it_clean').map(t=>{let k=t.id.slice(3);return `<div class="between box"><div class="grow"><b>${t.name} × ${G.bag[k]}</b><p class="muted">${t.desc}</p></div>${btn('<span class="coin">'+t.price+'</span>',"buy('"+k+"')",'',G.gold<t.price)}</div>`}).join('')}<p class="muted">Dùng vật phẩm hoặc trao khiên và bùa cho tướng trong Quân phổ.</p></div>`)
@@ -6008,11 +6602,11 @@ function guide(){
  <h3>Chiến kỹ trên bản đồ</h3><p>Mỗi tướng có hai chiêu. Chiêu đầu dùng từ cấp 1, chiêu thứ hai mở khi chuyển chức. Chọn tướng, có thể đi trước, rồi bấm ✦. Chạm ô sáng để đặt tâm hoặc chọn hướng. Vùng đỏ đánh địch, vùng xanh lá hỗ trợ đồng đội. Xem dự báo rồi bấm Thi triển.</p><p>Dùng chiêu kết thúc hành động, không hao vũ khí và không bị phản kích. Tốn 30 hoặc 60 sĩ khí, hồi sau 3 hoặc 5 lượt. Hiệu ứng cùng loại chỉ làm mới thời hạn. Chỉ lần dùng đầu của mỗi tướng trong trận nhận 20 EXP. Không thể dùng chiến kỹ để phá ấn Hắc Long.</p>
  <h3>Chiến trường 50 × 50</h3><p>Kéo bản đồ để quan sát. Mở Sa bàn để xem toàn cảnh. Chạm bản đồ nhỏ để nhảy tới một vùng, dùng + và − để đổi tầm nhìn. Chạm chân dung để về tướng. Nút Mục tiêu lần lượt chỉ từng điểm cần chiếm hoặc quân địch còn sống.</p>
  <p>Xuất phát trên đường, cầu hoặc nền đá khi địch cách hơn 7 ô được thêm 2 bước nếu không bị đóng băng. Trong màn cố thủ, địch dừng trên thành nhà là thua. Quân địch có thể thức tỉnh sớm nếu ta áp sát một thành viên trong toán.</p>
- <p>Dừng ở trại A hoặc B trước lượt ghi trên cờ để chặn viện binh. Lần chiếm đầu hồi 8 HP và 20 sĩ khí cho quân ta trong 4 ô, kể cả khi viện binh đã ra. Trại ở cánh xa có thể phải tiếp cận bằng đường vòng.</p>
+ <p>Trong ba màn luyện quân cũ, dừng ở trại A hoặc B trước lượt ghi trên cờ để chặn viện binh. Lần chiếm đầu hồi 8 HP và 20 sĩ khí cho quân ta trong 4 ô, kể cả khi viện binh đã ra. Trại ở cánh xa có thể phải tiếp cận bằng đường vòng.</p>
  <p>Mỗi trại địch giữ giảm 20% sát thương cho chủ tướng địch, tối đa 40%. Hai bên đều được thêm 5 sát thương trước giảm trừ của trại nếu đánh cận chiến với đồng đội đứng ở ô đối diện qua mục tiêu. Núi và tường chắn đường bắn, rừng và nước không chắn.</p>
  <h3>Hành quân</h3><p>Hai tướng có liên kết cách nhau tối đa 3 ô được cộng 5 điểm trúng, né, chí mạng và kháng chí mạng cho mỗi liên kết. Cho hai đồng đội chưa thân đứng kề và Đàm thoại để mở liên kết. Chọn Hồ sơ để đổi vũ khí trước khi tấn công.</p>
  <h3>Địa hình</h3><p>Rừng tăng 20 né và 1 thủ. Làng và thành hồi 6 máu khi sang lượt. Dừng tại rương để dùng chìa hoặc Mở khóa. Đài xanh truyền kỹ năng. Tế đàn tím bị phá khi tướng dừng trên đó. Kỵ binh vào nhà dùng kiếm dự phòng hoặc chiến lợi phẩm cận chiến nhẹ và đi 4 ô. Rương và đài chỉ dùng một lần mỗi màn. Tối đa 6 kỹ năng hoạt động, đổi kỹ năng dự bị trong Quân phổ. Cam Ninh chỉ hồi sinh bằng Câu Liêm Xích một lần mỗi trận. Mỗi tướng trữ tối đa 4 lần đỡ.</p>
- <h3>Chiến dịch</h3><p>Có thể đi hết 12 hồi của một phe liên tục. Hội quân khi cả bốn phe đạt mốc 3, 6, 9 để nhận tiếp tế. Thắng 12 hồi của một phe để quyết chiến sớm với viện quân hoặc hoàn thành bốn tuyến để dùng quân đã luyện. Tại hồi cuối, đưa cả bốn chủ soái tới gần Hắc Long, mỗi người đánh trúng nó bằng thánh kiếm để phá khóa. Hạ rồng trong 30 lượt. Khi chủ soái gục, phải đánh lại màn đó.</p>
+ <h3>Chiến dịch</h3><p>Hội quân khi một phe vượt hồi 3, 6, 9 hoặc 12. Có thể đánh sớm sau một tuyến. Để mở đủ lựa chọn, hoàn thành bốn tuyến và hoán đổi tướng ít nhất hai lần. Tại Cửu U, mỗi đạo phải dừng trên ấn của mình để mở cầu. Khi hết bốn ấn, lần lượt dùng bốn chủ soái cầm đúng thánh kiếm đánh trúng Hắc Long. Hạ rồng trong 14 lượt.</p>
  <h3>Quân nhu</h3><p>Sau trận, vũ khí dự phòng được bổ sung. Vào Quân phổ để chuyển chức từ cấp 10, sửa vũ khí hoặc trang bị khiên. Thần binh ☆ chỉ sửa được bằng Trượng Thần Công. Từ mạng thứ 51, mỗi mạng cộng 1% chí mạng, tối đa 50%. Đạt 100 mạng có thể nhận sao đỏ gây phản phệ. Dùng Lễ giải nguyền trong Quân phổ để gỡ. Quân ngã trong chế độ Sinh tử cần Hoàn Hồn Phù tại đỉnh tháp của Ngô.</p>
  <h3>Điều khiển</h3><p>Chạm hoặc bấm chuột. Dùng phím mũi tên để di con trỏ, Enter để chọn, Esc để hủy, Space để bỏ qua hoạt cảnh. Trong Menu có tùy chọn tốc độ, hoạt cảnh và tệp lưu.</p></section>`,true)
 }
@@ -6054,7 +6648,7 @@ function img(key){
  return pending[key]
 }
 async function boardArt(){
- await Promise.all(['tiles','enemy_0','enemy_2','enemy_5','enemy_8','enemy_9','enemy_11','enemy_12',...new Set(B.units.map(u=>ART[u.i].path+(u.i>=heroCount?'':masterOf(u)?'_marshal':'_map')))].map(img))
+ await Promise.all(['tiles','enemy_0','enemy_2','enemy_5','enemy_8','enemy_9','enemy_11','enemy_12',...new Set([...B.units,...(B.queues||[])].map(u=>ART[u.i].path+(u.i>=heroCount?'':masterOf(u)?'_marshal':'_map')))].map(img))
 }
 const recentArt=new Set(),loadedArt=new Map()
 function clearEntry(key){
@@ -6137,7 +6731,7 @@ function show50(p){
 }
 function jump50(n){
  if(restricted())return
- if(n>=0)return show50(B.camps[n].p)
+ if(n>=0&&B.camps[n])return show50(B.camps[n].p)
  if(n===-1)return show50(selected&&!selected.side?selected.pos:team(0)[0].pos)
  let cells=goalCells()
  if(!cells.length)return
@@ -6149,6 +6743,7 @@ function roster50(p){
  $('board')?.scrollIntoView?.({block:'nearest'})
 }
 function goalCells(){
+ if(B.scripted)return aims37()
  if(gateLocked())return B.camps.map(v=>v.p)
  const m=B.map.goal
  if(m==='hold')return [B.keep]
@@ -6161,7 +6756,7 @@ function plan50(){
  if(restricted()||!B.wide)return
  const a=B.camps.filter(c=>!c.closed).length
  const notes=B.camps.map((c,i)=>'<button class="mini" onclick="closeBox();jump50('+i+')">Trại '+(i?'B':'A')+' · '+(c.closed?'Đã chiếm':c.sent?'Đã tiếp viện':'Lượt '+c.turn)+'</button>').join('')
- box('Sa bàn · '+B.map.title,'<div class="opsFull"><canvas id="plan50" width="800" height="800" aria-label="Chạm một điểm để xem vùng đó"></canvas><aside class="stack"><b class="warm">'+objectiveLabel()+'</b><div class="key50"><b>● Ta</b>　<em>● Địch</em>　<strong>◆ Mục tiêu</strong></div><small>Chạm bản đồ để đến vị trí bất kỳ. Khung trắng là vùng đang xem. Dấu + chỉ làng, R là rương, V là đài truyền võ.</small><div class="actions">'+notes+'</div><div class="box"><b>'+team(0).length+' quân ta · '+team(1).length+' địch</b><p>Chủ tướng địch giảm '+a*20+'% sát thương. Chiếm trại để giảm phòng bị và hồi 8 HP, 20 sĩ khí trong 4 ô.</p><small>Gọng kìm +5 khi hai đồng đội đứng kẹp sát một địch. Núi và tường cản đường bắn.</small></div>'+btn('Về chiến trường','closeBox()','gold')+'</aside></div>',true)
+ box('Sa bàn · '+B.map.title,'<div class="opsFull"><canvas id="plan50" width="800" height="800" aria-label="Chạm một điểm để xem vùng đó"></canvas><aside class="stack"><b class="warm">'+objectiveLabel()+'</b><div class="key50"><b>● Ta</b>　<em>● Địch</em>　<strong>◆ Mục tiêu</strong></div><small>Chạm bản đồ để đến vị trí bất kỳ. Khung trắng là vùng đang xem. Dấu + chỉ làng, R là rương, V là đài truyền võ.</small><div class="actions">'+notes+'</div><div class="box"><b>'+team(0).length+' quân ta · '+team(1).length+' địch</b><p>'+(B.scripted?tips37():'Chủ tướng địch giảm '+a*20+'% sát thương. Chiếm trại để giảm phòng bị và hồi 8 HP, 20 sĩ khí trong 4 ô.')+'</p><small>Gọng kìm +5 khi hai đồng đội đứng kẹp sát một địch. Núi và tường cản đường bắn.</small></div>'+btn('Về chiến trường','closeBox()','gold')+'</aside></div>',true)
  const c=$('plan50')
  if(!c?.getContext)return
  renderPlan50(c)
@@ -6192,8 +6787,11 @@ function renderPlan50(c){
   if(t===7&&!at(p))badge(p,'#b6edac','+')
   if(t===10||t===11)badge(p,t===11?'#ffd67e':'#8bd7ff',t===11?'R':'V')
  }
+ if(B.scripted&&B.map.k===8){g.fillStyle='#ffce53aa';g.fillRect(0,y(B.keep)*16,800,4)}
+ if(B.scripted&&B.map.k===4)badge(B.escape,'#ff9986','↓')
+ if(B.scripted)for(let v of B.wards)if(v.hp)badge(v.p,v.aux?'#64ffdd':'#fdcf5e',v.neutral?'•':v.hp)
  const aim=goalCells()
- if(B.map.goal!=='clear')for(const p of aim){
+ if(B.map.goal!=='clear'||B.shrines.length)for(const p of aim){
   const a=x(p)*16+8,b=y(p)*16+8
   g.beginPath();g.moveTo(a,b-25);g.lineTo(a+25,b);g.lineTo(a,b+25);g.lineTo(a-25,b);g.closePath()
   g.strokeStyle='#151019';g.lineWidth=7;g.stroke();g.strokeStyle='#ffe170';g.lineWidth=4;g.stroke()
@@ -6219,7 +6817,7 @@ function renderPlan50(c){
 }
 
 function navigator50(){
- return '<div class="nav50"><canvas id="radar50" width="200" height="200" aria-label="Sa bàn, chạm để định vị"></canvas><div class="ops50"><div class="opsrow"><span class="warm" id="coords50"></span><button onclick="zoom50(-1)" aria-label="Thu nhỏ">−</button><button onclick="zoom50(1)" aria-label="Phóng to">+</button><button onclick="jump50(-1)">Quân ta</button><button onclick="jump50(-2)">Mục tiêu</button></div><div class="camp50"><button onclick="plan50()" class="mapZoom">Sa bàn</button><button id="fort0" onclick="jump50(0)"></button><button id="fort1" onclick="jump50(1)"></button></div><div class="key50"><b>● Ta</b> <em>● Địch</em> <strong>◆ Đích</strong> <span>■ Trại</span> · Kéo để xem</div></div></div>'
+ return '<div class="nav50"><canvas id="radar50" width="200" height="200" aria-label="Sa bàn, chạm để định vị"></canvas><div class="ops50"><div class="opsrow"><span class="warm" id="coords50"></span><button onclick="zoom50(-1)" aria-label="Thu nhỏ">−</button><button onclick="zoom50(1)" aria-label="Phóng to">+</button><button onclick="jump50(-1)">Quân ta</button><button onclick="jump50(-2)">Mục tiêu</button></div><div class="camp50"><button onclick="plan50()" class="mapZoom">Sa bàn</button>'+(B.scripted?'<button onclick="plan50()">Quân lệnh</button>':'<button id="fort0"  onclick="jump50(0)"></button><button id="fort1" onclick="jump50(1)"></button>')+'</div><div class="key50"><b>● Ta</b> <em>● Địch</em> <strong>◆ Đích</strong> <span>'+(B.scripted?'■ Hộ vệ':'■ Trại')+'</span> · Kéo để xem</div></div></div>'
 }
 function mini50(){
  const c=$('radar50')
@@ -6239,9 +6837,10 @@ function mini50(){
   g.fillStyle='#0c1018';g.fillRect(a-r-1,b-r-1,2*r+2,2*r+2)
   g.fillStyle=col;g.fillRect(a-r,b-r,2*r,2*r)
  }
+ if(B.scripted)for(let v of B.wards)if(v.hp)dot(v.p,'#ffd84f',3)
  for(let p of red36())dot(p,'#ed3742',2)
  for(let u of B.units)if(u.life>0)dot(u.pos,u.side?'#ff6350':u===selected?'#fff':'#56e8ff',u.leader||u.boss?4:2)
- for(let p of goalCells())if(B.map.goal!=='clear'){g.strokeStyle='#ffdf58';g.lineWidth=3;g.strokeRect(x(p)*4-4,y(p)*4-4,12,12)}
+ for(let p of goalCells())if(B.map.goal!=='clear'||B.shrines.length){g.strokeStyle='#ffdf58';g.lineWidth=3;g.strokeRect(x(p)*4-4,y(p)*4-4,12,12)}
  B.camps.forEach((v,i)=>{
    dot(v.p,v.closed?'#50e6b6':'#ec90ff',4)
    const text=(i?'B':'A')+' · '+(v.closed?'Đã lấy':v.sent?'Đã gọi':'Viện L'+v.turn)
@@ -6328,7 +6927,7 @@ function boardPaint(t=performance.now(),ghost=[]){
  if(B.wide){
   mini50()
   B.camps.forEach((v,i)=>label50(g,v.p,(i?'B':'A')+(v.closed?' ✓':v.sent?'':' L'+v.turn),v.closed?'#70ffd6':'#f2acff'))
-  if(B.keep!=null)label50(g,B.keep,'GIỮ','#ffe672')
+  if(B.map.k!==28&&B.keep!=null)label50(g,B.keep,'GIỮ','#ffe672')
  }
  const mark=(p,col,line,th=2,off=1)=>{
   if(!visible50(p))return
@@ -6352,6 +6951,13 @@ function boardPaint(t=performance.now(),ghost=[]){
  }
  if(!locked&&selected)mark(selected.pos,'#ffdb552b','#ffe693',4,3)
  if(other)mark(other.pos,'#ff9b691f','#ff947a',4,4)
+ if(B.scripted){
+ if(B.map.k===8)for(let i=0;i<50;i++)mark(xy(i,y(B.keep)),'#ffce5330','#ffce53',1,1)
+ if(B.map.k===4)label50(g,B.escape,'Cổng Nam','#ff9986')
+ for(let p of B.fog)if(visible50(p))mark(p,'#9e20c955','#a481df',2,1)
+ for(let v of B.wards)if(v.hp)label50(g,v.p,v.name+(v.neutral?'':' '+v.hp),v.aux?'#80f6db':'#ffdb7c')
+ for(let p of B.shrines)label50(g,p,B.map.k===57?R[B.initial.indexOf(p)].short:sites37[B.map.k][0],'#ffe68a')
+ }
  for(const p of red36()){
   mark(p,'#e80b2666','#ff4639',5,3)
   g.fillStyle='#ffddd2';g.font='bold 22px system-ui';g.fillText('!',x(p)*S+10,y(p)*S+24)
@@ -6372,7 +6978,7 @@ function boardPaint(t=performance.now(),ghost=[]){
  for(const z of alerts36())if(visible50(z.pos))label50(g,z.pos,'⚠ L'+z.intent36.turn,'#ffd07a')
  if(B.wide){
   const pins=[...B.camps.map((v,i)=>[v.p,i?'B':'A',v.closed?'#73f5bf':'#ffadff'])]
-  if(B.keep!=null)pins.push([B.keep,'★','#ffe35c'])
+  if(B.map.k!==28&&B.keep!=null)pins.push([B.keep,'★','#ffe35c'])
   if(['take','exit'].includes(B.map.goal))pins.push([B.gate,gateLocked()?'×':'⚑','#ffe35c'])
   for(const [p,ch,color] of pins)if(visible50(p)&&at(p)){
    const left=x(p)*S+54,top=y(p)*S
@@ -6662,8 +7268,10 @@ async function rewind30(){
 }
 async function launch(idx,retry=false){
  if(locked)return
- let m=Maps[idx],army=m.kind==='hunt'?formation(G.route):m.kind==='end'?R.flatMap((r,j)=>formation(j).slice(0,2)):formation(m.r)
- if(m.kind==='hunt')m={...m,r:G.route}
+ let m=Maps[idx],army=m.kind==='hunt'||m.kind==='side'&&m.n>=3?formation(G.route):m.kind==='end'?finalArmy373():formation(m.r)
+ if(m.kind==='side'&&m.n>=3&&(!G.hard||!G.army.some(v=>v.dead)||m.n>G.tower+3))return toast('Tháp chưa mở.')
+ if(m.kind==='side'&&m.n<3)G.route=1
+ if(m.kind==='hunt'||m.kind==='side'&&m.n>=3)m={...m,r:G.route}
  if(m.kind==='end'&&!finished())m={...m,allied:true}
  closeBox();history30=[];prepare(m,army);B.retry=retry;save()
  await startBoard()
@@ -6705,6 +7313,7 @@ async function startBoard(){
  board.onpointermove=e=>{if(restricted()||e.pointerType==='touch')return;const p=point(e);if(cursor!==p)hover(p)}
  board.onpointerleave=()=>{clearTimeout(holdTimer);if(!restricted())hover(-1)}
  if(B.wide)install50(board)
+ if(B.choice373){locked=false;return decision373()}
  if(!B.retry&&!B.dialogs?.length&&B.turn===1&&!B.phase&&team(0).some(u=>!u.done)){B.dialogs=[];briefing()}
  if(B.phase){locked=true;await enemyPhase(true);return}
  if(!team(0).some(u=>!u.done))return enemyPhase()
@@ -6717,11 +7326,12 @@ function hover(p){
  boardPaint()
 }
 function objectiveLabel(){
+ if(B.scripted)return mission37()
  if(gateLocked())return 'Lấy hổ phù tại trại A hoặc B trước khi '+(B.map.goal==='exit'?'hộ tống':'chiếm cờ')
  const m=B.map
  return ({boss:'Hạ tướng có sao đỏ',take:'Dừng trên ô Cờ',exit:'Đưa '+ART[R[m.r].hero].name+' vào Cổng',ritual:'Tế đàn còn lại · '+B.shrines.length,clear:'Hạ hết quân địch',hold:(B.wide?'Giữ thành ':'Sống sót hết ')+m.limit+' lượt',final:B.seals.length===4?'Đã phá giáp · Hạ Hắc Long':'Cần kiếm · '+R.filter((f,j)=>!B.seals.includes(j)).map(f=>f.short).join(', ')})[m.goal]
 }
-function journal(){if(!locked)box('Nhật ký trận',B.log.slice().reverse().map(t=>'<p class="box">'+t+'</p>').join(''))}
+function journal(){if(!locked)box('Nhật ký trận','<details open><summary class=warm>Đối thoại</summary>'+lines37(B.dialogs)+'</details>'+B.log.slice().reverse().map(t=>'<p class="box">'+t+'</p>').join(''))}
 function pace(){rate=rate===1?1.5:rate===1.5?2:1;prefs();if(B)refresh()}
 function cycleScenes(){scenes=(scenes+1)%3;prefs();if(B)refresh()}
 function danger(){reveal=!reveal;refresh()}
@@ -6872,7 +7482,7 @@ async function finishAction(u){
  if(result)return end(result)
  if(matchMedia('(max-width:760px)').matches)$('board').scrollIntoView({block:'nearest'})
  if(!team(0).some(v=>!v.done))return enemyPhase()
- locked=false;save();refresh(true)
+ locked=false;save();refresh(true);pending373()
 }
 function askPass(){
  if(restricted())return
@@ -6948,7 +7558,7 @@ async function enemyPhase(resuming=false){
  }
  const result=nextRound()
  if(result)return end(result)
- locked=false;save();refresh(true)
+ locked=false;save();refresh(true);pending373()
 }
 async function toggleAI(){
  if(autoplay){autoplay=false;if(B)refresh();return}
@@ -6973,16 +7583,31 @@ function end(result){
  const old=B,m=old.map;screen='report';syncMusic();releaseArt()
  if(result<0){
   chime(110)
-  return box('Thất trận',`<div class="stack"><p>${B.wide&&m.goal==='hold'&&at(B.keep)?.side===1?'Địch đã chiếm thành.':B.turn>m.limit?m.kind==='end'?'Huyết Vũ Diệt Thế. Bốn đạo quân đã tan biến.':'Đã quá giới hạn lượt.':'Chủ soái ngã xuống. Đạo quân buộc phải rút lui.'}</p>${history30.length&&(B.rewinds||0)<3?btn('↶ Hồi ngược thời gian','rewind30()','act big'):''}${btn('Thử lại','retreat(true)','gold big')}${btn('Về doanh trại','retreat(false)')}</div>`,false,true)
+  return box('Thất trận',`<div class="stack"><p>${B.loss37?B.loss37:B.wide&&m.goal==='hold'&&at(B.keep)?.side===1?'Địch đã chiếm thành.':B.turn>m.limit?m.kind==='end'?'Huyết Vũ Diệt Thế. Bốn đạo quân đã tan biến.':'Đã quá giới hạn lượt.':'Chủ soái ngã xuống. Đạo quân buộc phải rút lui.'}</p>${history30.length&&(B.rewinds||0)<3?btn('↶ Hồi ngược thời gian','rewind30()','act big'):''}${btn('Thử lại','retreat(true)','gold big')}${btn('Về doanh trại','retreat(false)')}</div>`,false,true)
  }
+ if(B.scripted&&m.k===57&&!B.ending373&&finished()){
+ B.choice373=true;save();return decision373()
+ }
+ if(B.scripted)emit373('win')
+ if(B.scripted&&B.map.k===57&&B.events373?.length)G.lastDuel373=B.events373.slice(-24)
  const fallen=B.units.filter(u=>!u.side&&!u.loan&&u.dead)
  const firstHunt=m.kind==='hunt'&&!G.flags[flag(m,'win')];const money=victory()+(firstHunt?150:0)
  const leveled=G.army.filter(u=>u.lv>base.army[u.i].lv)
  let summary=G.hard&&fallen.length?'<p class="bad">Tử trận · '+fallen.map(u=>u.name).join(', ')+'</p>':''
+ const closing=award373(old)
+ if(stories37[m.k]&&m.k!==57)(G.storyLog373??={})[m.k]={events:old.events373||[],post:closing}
+ if(m.kind==='end'){
+ G.ending37=old.ending373||1
+ if(G.ending37===1)G.loop_counter=loop373(G)+1
+ B=null;base=null;save();chime(880);return replay373(false)
+ }
  B=null;base=null;save();chime(880)
  let finale=m.kind==='end',title=finale?G.victory?'Thiên hạ thái bình':'Hắc Long đã bị phong ấn':'Đại thắng'
  box(title,`<div class="stack"><div class="banner pad">${portrait(R[m.r].hero)}<h3>${m.title}</h3></div>
  <p>${finale?'Bốn luồng kiếm quang xé toạc tầng mây. Trên bờ sông, đoàn thuyền chở dân trở lại quê nhà. Hắc Long đã bị phong ấn.':m.kind==='hunt'?'Đã hạ '+m.title+'. '+(firstHunt?'Đã cộng thưởng 150 vàng và 1 ấn chuyển chức.':'Đội hình đã trở về doanh trại.'):m.n===11?'Thánh binh đã thức tỉnh · '+R[m.r].sword:readyCouncil()?'Bốn đạo đã sẵn sàng hội quân.':m.kind==='side'&&m.n===7?'Đài Hoàn Hồn đã mở. Về bản đồ Giang Đông để hồi sinh tướng.':'Quân đã trở lại doanh trại. Lương thảo và vũ khí dự phòng được bổ sung.'}</p>
+ ${old.events373?.length?'<details class="box"><summary class="warm">Đọc lại thoại trong trận</summary>'+lines37(old.events373)+'</details>':''}
+ ${lines37((old.events373||[]).slice(old.read373||0))}
+ ${lines37(closing)}
  <div class="box between"><b>${old.turn} lượt · ${old.kills} địch</b><b class="coin">+${money} vàng</b></div>${summary}
  ${leveled.map(u=>'<small class="accent">'+u.name+' · Cấp '+u.lv+'</small>').join('')}
  ${finale&&!G.victory?'<p>Hãy hoàn thành những tuyến truyện còn lại.</p>':finale?'<p>Toàn chiến dịch · '+G.stats[0]+' địch bị hạ trong '+G.stats[1]+' lượt.</p>':''}
@@ -6995,7 +7620,13 @@ function speak(u,line){
  B.dialogs??=[];B.dialogs.push(words);say(words);toast(words)
 }
 function briefing(){
+ if(B.scripted){
+ const m=B.map,s=stories37[m.k],a=words373(s?.pre||(m.k===55?[]:tower37[m.k-51])||[])
+ B.dialogs.push(...a);save()
+ return box(m.title,'<div class="stack"><p>'+m.plot+'</p><b class="warm">'+mission37()+' · '+m.limit+' lượt</b><p>'+tips37()+'</p><small>Quân ta · '+team(0).map(v=>v.name).join(', ')+'<br>Địch · '+m.boss+' cùng '+(team(1).length+B.queues.length-1)+' thuộc hạ</small>'+lines37(a)+btn('Tiến quân','closeBox()','gold big')+'</div>')
+ }
  const c=team(0).find(u=>u.leader)||team(0)[0],m=B.map
+ if(m.kind==='side'&&m.n<3){m.plot=storyX.train[m.n];B.dialogs.push(m.plot);say(m.plot)}
  const plan={exit:'Hộ tống ta tới cổng. Đừng ham truy kích!',hold:B.wide?'Không để địch dừng trên thành nhà dù chỉ một lượt!':'Giữ vững trận tuyến. Chờ hiệu trống rút quân!',ritual:'Phá cả hai tế đàn. Chia quân ra hai cánh!',take:'Chiếm cờ trước khi viện quân tới!',clear:'Giữ đường lui, quét sạch tàn quân!',boss:'Nhắm vào chủ tướng. Cẩn thận phục binh!',final:'Bốn kiếm cùng phá ấn. Sau đó mới có thể hạ rồng!'}
  B.dialogs.push(c.name+' · '+plan[m.goal]);say(B.dialogs.at(-1));save()
  const foe=team(1).find(v=>v.boss)
@@ -7015,9 +7646,15 @@ function dialogue(u,v){
  toast(B.dialogs.slice(-2).join('  /  '))
 }
 function duelLine(u,v){
+ if(B.scripted&&stories37[B.map.k]){
+ if((u.boss||v.boss)&&![11,23].includes(B.map.k))emit373('boss')
+ if([u.i,v.i].includes(21)&&[u.i,v.i].includes(56))emit373('sword')
+ return
+ }
  const foe=u.boss?u:v.boss?v:null
  if(!foe||foe.spoken)return
- foe.spoken=true;speak(foe,foe.i===63?'Bốn ấn chưa tan, các ngươi chỉ phí sức!':'Ai dám cản đường '+foe.name+'?')
+ foe.spoken=true
+ speak(foe,foe.i===63?'Bốn ấn chưa tan, các ngươi chỉ phí sức!':'Ai dám cản đường '+foe.name+'?')
 }
 const audioBuffers=new Map()
 let workerBroken=false,synth=null,serial=0
@@ -7129,6 +7766,19 @@ $('importer').onchange=async e=>{
  try{
   if(file.size>2000000)throw Error()
   const raw=await file.text(),obj=JSON.parse(raw),u=obj.G
+  // Only narrative fields may contain dialogue punctuation. Keep the existing
+  // allow-list for all other save fields, including inventory and character data.
+  const plain=s=>{if(typeof s!=='string')throw Error();return s.replaceAll('&amp;',' và ').replaceAll('&gt;','›').replaceAll('&lt;','‹').replaceAll('&',' và ').replaceAll('<','‹').replaceAll('>','›').replaceAll('"','”').replaceAll("'",'’').replaceAll(String.fromCharCode(92),'∕').replace(/[\u0000-\u001f]/g,' ')}
+  if(obj.B){
+   for(const k of ['log','dialogs','events373'])if(obj.B[k]!=null)obj.B[k]=obj.B[k].map(plain)
+   for(const k of ['plot','title'])if(obj.B.map?.[k]!=null)obj.B.map[k]=plain(obj.B.map[k])
+  }
+  for(const g of [obj.G,obj.base])if(g){
+   if(g.lastDuel373)g.lastDuel373=g.lastDuel373.map(plain)
+   for(const record of Object.values(g.storyLog373||{})){
+    record.events=record.events.map(plain);record.post=record.post.map(plain)
+   }
+  }
   const safe=JSON.stringify(obj)
   if(/[<>\u0026\u0027\\]/u.test(safe)||![1,2,3].includes(u.version)||u.army.length!==[0,28,40,heroCount][u.version]||u.progress.length!==4||!R[u.route]||u.army.some((a,i)=>a.i!==i||!job(a)||!wp(a)||a.name!==ART[i].name)||obj.B&&(!obj.base||!Maps.some(m=>m.id===obj.B.map.id)))throw Error()
   if(locked)return toast('Trận đang chạy. Hãy nhập lại khi kết thúc lượt.')

@@ -1,5 +1,5 @@
-// V3.6.0 uses the same assets as V3.2.4.
-const scope=self.registration.scope,cacheName='tu-an-324-'+scope
+// V3.7.3 uses the same assets as V3.2.4.
+const scope=self.registration.scope,cacheName='tu-an-373-'+scope
 self.addEventListener('install',e=>e.waitUntil(caches.open(cacheName).then(c=>c.addAll(['index.html','art/cover.webp','app.webmanifest','icon192.png','icon512.png'].map(p=>new Request(new URL(p,scope),{cache:'reload'})))).then(()=>self.skipWaiting())))
 self.addEventListener('activate',e=>e.waitUntil((async()=>{
  for(const k of await caches.keys())if(/^tu-an-\d+-/.test(k)&&k.replace(/^tu-an-\d+-/,'')===scope&&k!==cacheName)await caches.delete(k)

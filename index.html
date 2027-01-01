@@ -5649,7 +5649,7 @@ async function resolve340(u,s,p,cells,list){
    if(!v.life){
     B.kills++;killer373(u,v);dropKill51(u,v)
     if(!u.side){
-     killXp+=Math.max(20,45+2*(v.lv-u.lv))
+     killXp+=(v.lv>=u.lv?45+3*(v.lv-u.lv):Math.max(13,45+6*(v.lv-u.lv)))
      if(w){w.kills++;if(w.kills===35&&!w.blessing){w.blessing=rnd()<.5?'blue':'red';say(w.name+' thức tỉnh · '+(w.blessing==='blue'?'Sao xanh (Thánh Binh)':'Sao đỏ (Ma Binh)'))}}
      if(has(u,'steal')&&!v.boss&&v.i>=heroCount&&v.i<bossIndex&&v.i!==dragonIndex){B.loot+=30;say(u.name+' đoạt 30 vàng từ '+v.name);lootPush51('Địch rơi đồ',[{icon:'🪙',name:'Vàng',qty:30,desc:'Đoạt binh · Thu vào kho quân khi thắng trận.'}],u.name)}
      window.V5?.onKill?.(u,v)
@@ -5908,7 +5908,7 @@ function forecast(a     ,d     ,dragon=false,guard=false,counter=!!B&&!!B.phase!
 
 function scaleEnemy(u     ,rank       ,boss=false){
  const d=rank+(G.hard?(rank<2?1:2):0)+(rank>=7?2:1)
- u.hp+=d+(boss?8:0);u.str+=Math.floor(d*.56);u.mag+=Math.floor(d*.49);u.def+=Math.floor(d*.36);u.skl+=Math.floor(d*.46);u.spd+=Math.floor(d*.38);u.lv+=d+4;u.life=u.hp
+ u.hp+=d+(boss?8:0);u.str+=Math.floor(d*.56);u.mag+=Math.floor(d*.49);u.def+=Math.floor(d*.36);u.skl+=Math.floor(d*.46);u.spd+=Math.floor(d*.38);u.lv+=d+4;const d2=Math.max(0,rank-2);u.hp+=d2*2+(boss?d2:0);u.str+=Math.floor(d2*.8);u.mag+=Math.floor(d2*.7);u.def+=Math.floor(d2*.5);u.life=u.hp
 }
 function wave(i       ,p       ){
  let u=recruit(i,-1),m=B.map
@@ -6259,7 +6259,7 @@ function attack(a     ,d     ,extra=false,counter=false,skill=0){
  if(innate!=null)text+=' ◆ '+innate35[innate][0]
  say(a.name+' → '+d.name+' · '+(hit?'−'+damage+' HP ':'')+text)
  const action=!hit?'dodge':skill?['','crit','burst','master'][skill]:crit?'crit':damage<=0||guard?'block':'attack'
- const xp=!a.side?(d.dead?Math.max(20,50+2*(d.lv-a.lv)):hit?20:6):0
+ const xp=!a.side?(d.dead?(d.lv>=a.lv?50+3*(d.lv-a.lv):Math.max(13,50+6*(d.lv-a.lv))):hit?(d.lv<=a.lv-4?10:20):6):0
  if(w.uses<=0){say('Hỏng '+w.name);fallbackWeapon(a)}
  return {tier,skill,innate,a,d,start,alife,action,weapon:w.name,damage,hit,crit,broke50,text,back:false,xp,broken:!w.uses}
 }

@@ -110,7 +110,7 @@
 
  // ---------- INTERNAL STATE ----------
  let campAll = false
- let forgeHero = 0
+ let forgeHero = 0, forgeSay = ''
  let forgeSlot = 0
  let rogueDraft = [0, 1, 8, 2] // Quan Vũ, Triệu Vân, Chu Du, Lữ Bố
  let rogueTab = -1 // -1 = all 56, 0..3 = faction
@@ -411,24 +411,38 @@
   const lv = w.forge50 || 0
   const next = FORGE_COSTS[lv + 1]
   const canForge = !!next && G.gold >= next.gold && (G.ore || 0) >= next.ore
+  const lack = !next ? '' : G.gold < next.gold && (G.ore || 0) < next.ore ? 'Thiếu ' + (next.gold - G.gold) + ' vàng và ' + (next.ore - (G.ore || 0)) + ' Tinh Thiết' : G.gold < next.gold ? 'Thiếu ' + (next.gold - G.gold) + ' vàng' : (G.ore || 0) < next.ore ? 'Thiếu ' + (next.ore - (G.ore || 0)) + ' Tinh Thiết' : ''
+  const say = forgeSay || (!next ? 'Món này đã rèn tới đỉnh +5 rồi, hảo binh!' : lack ? 'Còn ' + lack.toLowerCase() + ' nữa mới rèn được món này.' : 'Ta nên rèn ' + w.name + ' lên +' + (lv + 1) + ' chứ?')
+  forgeSay = ''
+  const ico = v => { try { return E.icon51(E.gearIcon51(v, u)) } catch { return '' } }
   const heroTabs = pool.map(h => E.btn(E.portrait(h.i) + '<span>' + h.name + '</span>', 'V5.openBlacksmith(' + h.i + ')', 'minihero' + (h.i === forgeHero ? ' on' : ''))).join('')
-  const wpBtns = u.gear.map((v, n) => E.btn('<div class="grow">' + E.wk(v) + '<br><small>Công ' + (v.might + (v.forge50 || 0)) + ' · Trúng ' + (v.hit + (v.forge50 || 0) * 3) + ' · Nặng ' + Math.max(0, v.weight - ((v.forge50 || 0) >= 3 ? 1 : 0)) + ' · ' + v.kills + ' mạng</small></div>', 'V5.openBlacksmith(' + forgeHero + ',' + n + ')', 'poi ' + (n === forgeSlot ? 'act' : ''))).join('')
+  const rows = u.gear.map((v, n) => {
+   const l2 = v.forge50 || 0, nx = FORGE_COSTS[l2 + 1]
+   return '<button type="button" class="frg-row' + (n === forgeSlot ? ' on' : '') + '" onclick="V5.openBlacksmith(' + forgeHero + ',' + n + ')">' + ico(v) + '<span class="frg-info"><b>' + v.name + (l2 ? ' +' + l2 : '') + '</b><small>Công ' + (v.might + l2) + ' · Trúng ' + (v.hit + l2 * 3) + '</small><small class="frg-price">' + (nx ? '🪙 ' + nx.gold + ' · ⚒ ' + nx.ore : '★ Đã tối đa +5') + '</small></span></button>'
+  }).join('')
   const encBtns = ENCHANTS.map(enc => {
    const owned = w.enchant50 === enc.id
    const ok = !owned && G.gold >= enc.gold && (G.ore || 0) >= enc.ore
-   return '<div class="box stack"><div class="between"><b class="warm">' + enc.name + '</b>' + (owned ? '<span class="v5tag">Đang khắc</span>' : '<small>' + enc.gold + 'v · ⚒' + enc.ore + '</small>') + '</div><small>' + enc.desc + '</small>' + E.btn(owned ? 'Đã khắc ấn này' : 'Khắc ' + enc.name, "V5.enchantWeapon(" + forgeHero + "," + forgeSlot + ",'" + enc.id + "')", owned ? '' : 'act mini', !ok) + '</div>'
+   const lk = owned ? '' : G.gold < enc.gold ? 'Thiếu ' + (enc.gold - G.gold) + ' vàng' : (G.ore || 0) < enc.ore ? 'Thiếu ' + (enc.ore - (G.ore || 0)) + ' Tinh Thiết' : ''
+   return '<div class="box stack"><div class="between"><b class="warm">' + enc.name + '</b>' + (owned ? '<span class="v5tag">Đang khắc</span>' : '<small>' + enc.gold + 'v · ⚒' + enc.ore + '</small>') + '</div><small>' + enc.desc + '</small>' + E.btn(owned ? 'Đã khắc ấn này' : lk || 'Khắc ' + enc.name, "V5.enchantWeapon(" + forgeHero + "," + forgeSlot + ",'" + enc.id + "')", owned ? '' : 'act mini', !ok) + '</div>'
   }).join('')
   const blessHtml = w.blessing
-   ? '<div class="box between"><div class="grow"><b class="warm">' + (w.blessing === 'blue' ? '★ Thánh Binh (Sao xanh)' : '★ Ma Binh (Sao đỏ)') + '</b><p class="muted">' + (w.blessing === 'blue' ? '+2 Công, +10 Trúng, +15% ST kỹ năng, vô hạn độ bền.' : '+6 Công, +25% ST kỹ năng, xuyên 1 khiên, 12% phản phệ không tử vong.') + '</p></div>' + E.btn(w.blessing === 'red' ? 'Tẩy thành Sao xanh · 180v' : 'Đổi thành Sao đỏ · 180v', 'V5.swapBlessing(' + forgeHero + ',' + forgeSlot + ')', 'mini gold', G.gold < 180) + '</div>'
+   ? '<div class="box between"><div class="grow"><b class="warm">' + (w.blessing === 'blue' ? '★ Thánh Binh (Sao xanh)' : '★ Ma Binh (Sao đỏ)') + '</b><p class="muted">' + (w.blessing === 'blue' ? '+2 Công, +10 Trúng, +15% ST kỹ năng, vô hạn độ bền.' : '+6 Công, +25% ST kỹ năng, xuyên 1 khiên, 12% phản phệ không tử vong.') + '</p></div>' + E.btn(w.blessing === 'red' ? (G.gold < 180 ? 'Thiếu ' + (180 - G.gold) + ' vàng' : 'Tẩy thành Sao xanh · 180v') : (G.gold < 180 ? 'Thiếu ' + (180 - G.gold) + ' vàng' : 'Đổi thành Sao đỏ · 180v'), 'V5.swapBlessing(' + forgeHero + ',' + forgeSlot + ')', 'mini gold', G.gold < 180) + '</div>'
    : '<div class="box"><small>Vũ khí đạt 35 mạng (hiện ' + w.kills + '/35) sẽ tự thức tỉnh Sao Xanh (Thánh Binh) hoặc Sao Đỏ (Ma Binh).</small></div>'
+  if (!document.getElementById('frg51css')) {
+   const st = document.createElement('style'); st.id = 'frg51css'
+   st.textContent = '.frg-wrap{display:flex;gap:8px;align-items:stretch}.frg-list{flex:0 0 46%;display:flex;flex-direction:column;gap:6px;min-width:0}.frg-row{display:flex;gap:8px;align-items:center;text-align:left;min-height:56px;padding:6px 8px;background:linear-gradient(#2a1d12,#1a130e);border:1px solid #6b5322;border-radius:8px;color:#f3e5c3;cursor:pointer}.frg-row.on{border:2px solid #e8c15a;box-shadow:0 0 10px #e8c15a66;background:linear-gradient(#3a2812,#241809)}.frg-row .ico51{display:block;width:40px;height:40px;flex:none;background-repeat:no-repeat}.frg-info{display:flex;flex-direction:column;min-width:0}.frg-info b{font-size:13px;line-height:1.15}.frg-info small{font-size:11px;opacity:.85}.frg-price{color:#ffd76a;font-weight:700}.frg-scene{flex:1;position:relative;border:2px solid #8a6a2f;border-radius:10px;overflow:hidden;min-height:300px;background:#140d08}.frg-scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%}.frg-bubble{position:absolute;top:10px;left:8px;right:8px;background:#f7ecd2;color:#3a2410;border:2px solid #8a6a2f;border-radius:12px;padding:7px 10px;font-size:13px;font-weight:600;line-height:1.3;box-shadow:0 3px 8px #0009}.frg-bubble:after{content:"";position:absolute;left:34px;bottom:-11px;border:6px solid transparent;border-top:7px solid #f7ecd2;border-bottom:0}.frg-name{position:absolute;left:8px;bottom:8px;background:#7a1f16;color:#ffd76a;border:1px solid #c8a252;border-radius:6px;padding:3px 9px;font-size:12px;font-weight:800;letter-spacing:.04em}'
+   document.head.append(st)
+  }
   E.box('⚒ Lò Rèn · ' + G.gold + 'v · ⚒ ' + (G.ore || 0) + ' Tinh Thiết', `<div class="stack">
    <div class="dlist gallery">${heroTabs}</div>
-   <div class="cols"><div class="stack"><b class="label">Chọn vũ khí của ${u.name}</b>${wpBtns}
-   <div class="box stack"><div class="between"><b class="warm">Cường hóa · +${lv} / +5</b><small>${next ? next.gold + ' vàng · ⚒ ' + next.ore + ' Tinh Thiết' : 'Đã đạt tối đa'}</small></div>
+   <div class="frg-wrap"><div class="frg-list"><b class="label">Binh khí của ${u.name}</b>${rows}</div>
+   <div class="frg-scene"><img src="art/forge_scene.webp" alt=""><div class="frg-bubble">${say}</div><div class="frg-name">THỢ RÈN</div></div></div>
+   <div class="box stack"><div class="between"><b class="warm">${w.name} · Cường hóa +${lv} / +5</b><small>${next ? next.gold + ' vàng · ⚒ ' + next.ore + ' Tinh Thiết' : 'Đã đạt tối đa'}</small></div>
    <p class="muted">${next ? 'Cấp kế (+' + (lv + 1) + '): ' + next.perk : 'Đã đạt đỉnh +5: +5 Công, +15 Trúng, −1 Nặng, +10% ST kỹ năng.'}</p>
-   ${E.btn(next ? '⚒ Rèn lên +' + (lv + 1) : 'Đã tối đa +5', 'V5.forgeWeapon(' + forgeHero + ',' + forgeSlot + ')', 'gold fill', !canForge)}</div>
-   ${blessHtml}</div>
-   <div class="stack"><b class="label">Khắc Ấn Vũ Khí (chọn 1 hiệu ứng)</b><div class="v5grid2">${encBtns}</div></div></div>
+   ${E.btn(next ? (lack || '⚒ Rèn lên +' + (lv + 1)) : 'Đã tối đa +5', 'V5.forgeWeapon(' + forgeHero + ',' + forgeSlot + ')', 'gold fill', !canForge)}</div>
+   ${blessHtml}
+   <div class="stack"><b class="label">Khắc Ấn Vũ Khí (chọn 1 hiệu ứng)</b><div class="v5grid2">${encBtns}</div></div>
    <div class="actions">${E.btn('Hồ sơ ' + u.name, 'inspect(' + forgeHero + ')', 'mini')}${E.btn('Đóng', 'closeBox()', 'mini')}</div></div>`, true)
  }
 
@@ -439,7 +453,7 @@
   if (!cost || G.gold < cost.gold || (G.ore || 0) < cost.ore) return false
   G.gold -= cost.gold; G.ore -= cost.ore
   w.forge50 = lv + 1
-  E.chime(660); E.save(); E.camp(G.route); openBlacksmith(hi, wi)
+  forgeSay = 'Xong! ' + w.name + ' nay +' + w.forge50 + ', cầm thử xem có vừa tay không!'; E.chime(660); E.save(); E.camp(G.route); openBlacksmith(hi, wi)
   E.toast('Rèn thành công ' + w.name + ' +' + w.forge50 + '!')
   return true
  }
@@ -450,7 +464,7 @@
   if (!w || !enc || w.enchant50 === encId || G.gold < enc.gold || (G.ore || 0) < enc.ore) return false
   G.gold -= enc.gold; G.ore -= enc.ore
   w.enchant50 = encId
-  E.chime(720); E.save(); E.camp(G.route); openBlacksmith(hi, wi)
+  forgeSay = 'Đã khắc ' + enc.name + ' lên ' + w.name + ', ấn này hợp với nó lắm!'; E.chime(720); E.save(); E.camp(G.route); openBlacksmith(hi, wi)
   E.toast('Đã khắc ' + enc.name + ' lên ' + w.name + '!')
   return true
  }

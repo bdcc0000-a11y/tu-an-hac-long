@@ -7264,6 +7264,7 @@ function home(r=rChoice){
  <div class="gate374"><div class="orn">TỨ ẤN · V5.1</div><h1>Hắc Long</h1>
  ${btn('Chơi mới','newGame()',stored?'':'gold')}
  ${btn('Chơi tiếp','resume()',stored?'gold':'',!stored)}
+ ${window.V5?.testMode51?btn('Doanh trại test · Full tướng Full skill','V5.testMode51()','act'):''}
  </div>
  </section>`
 }

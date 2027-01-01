@@ -320,6 +320,20 @@ button,canvas,.unitbar img{user-select:none;-webkit-user-select:none;-webkit-tap
 .fe51scale{display:grid;gap:5px}
 .fe51scale div{background:#0b101c;border:1px solid #3c4a63;border-radius:5px;padding:7px 10px;font-size:14px}
 @media(max-width:520px){.fe51main{grid-template-columns:86px minmax(0,1fr);gap:6px}.fe51name{font-size:24px}}
+
+.ico51{display:inline-grid;place-items:center;flex:none;width:40px;height:40px;border-radius:10px;background:radial-gradient(circle at 35% 25%,#4a3319,#1c1208 72%);border:1px solid #c8a25288;box-shadow:inset 0 0 0 1px #00000066,0 2px 6px #0008;vertical-align:middle}
+.ico51 svg{width:34px;height:34px;display:block;filter:drop-shadow(0 2px 2px #000a)}
+.ico51.sm{width:30px;height:30px;border-radius:8px}.ico51.sm svg{width:25px;height:25px}
+.fe51skill .ic{background:none!important;border:0!important}
+.skillTab51{display:grid;gap:8px}
+.skillTab51 button{display:flex;align-items:center;gap:12px;text-align:left;min-height:56px;padding:7px 12px;font-size:17px}
+.skillTab51 button b{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.skillTab51 button small{color:#efce8c;font-size:12px;flex:none}
+.skillTab51 button:disabled{opacity:.45;filter:grayscale(.7)}
+.gear51btn{display:flex;align-items:center;gap:10px;text-align:left}
+.market51{display:flex;align-items:flex-start;gap:12px}.market51 .ico51{margin-top:2px}
+.loot51 .icon51{background:none;border:0;width:56px;height:56px}
+.loot51 .icon51 .ico51{width:54px;height:54px;border-radius:14px}.loot51 .icon51 .ico51 svg{width:46px;height:46px}
 </style>
 <body>
 <main id="game"></main><dialog id="dlg"></dialog><div id="snack" role="status"></div>
@@ -5451,23 +5465,22 @@ function reason340(u,s){
 }
 function skillTab383(u){
  if(!u||u.side||locked)return ''
- const ready=!u.done&&scroll340[u.i].some(s=>!reason340(u,s))
- return btn('Kỹ năng','skills383()','short375'+(ready?' act':''))
+ const ready=!u.done&&([1,2,3].some(t=>skillReady51(u,t))||scroll340[u.i].some(s=>!reason340(u,s)))
+ return btn(icon51('aura',true)+' Kỹ năng','skills383()','short375'+(ready?' act':''))
 }
 function skills383(){
  const u=selected
  if(!B||!u||u.side||locked)return
- const art=ART[u.i],z=native35(u)
- const active=scroll340[u.i].map(s=>{
-  const why=u.done?'Đã hành động':reason340(u,s)
-  const cost=window.V5?.skillCost?V5.skillCost(u,s):s.cost
-  return helpBtn379(s,btn('<b>'+s.name+'</b><small>'+(why||cost+' sĩ khí · '+s.zone)+'</small>','closeBox();choose340('+s.j+')',why?'':'act',!!why))
+ const shortWhy=w=>!w?'':/cấp 18/.test(w)?'Lv18':/Mở cấp 3/.test(w)?'Lv3':/chuyển chức/.test(w)?'Lv12':/cấp 6/.test(w)?'Lv6':/Hồi (\d+)/.test(w)?'Hồi '+w.match(/Hồi (\d+)/)[1]:/Thiếu/.test(w)?'Thiếu SK':w
+ const tap=[1,2,3].map(t=>{
+  const why=u.done?'Đã hành động':skillWhy51(u,t)
+  return btn(icon51(t===3?'aura':skillIcon51(skillName51(u,t)))+'<b>'+skillName51(u,t)+'</b>'+(why?'<small>'+shortWhy(why)+'</small>':''),'closeBox();chooseSkill51('+t+')',why?'':'act',!!why)
  }).join('')
- const pass=u.skills.map(k=>SK.find(s=>s.id===k)).filter(Boolean).map(s=>'<p><b>'+s.name+'</b> · '+s.desc+'</p>').join('')
- const tapSkills=[1,2,3].map(t=>'<p><b>'+skillLabel51[t]+' · '+skillName51(u,t)+'</b> — '+(skillWhy51(u,t)||'sẵn sàng')+' · tốn '+skillCost51[t]+' sĩ khí · hồi '+skillCd51[t]+' lượt</p>').join('')
- box('Kỹ năng · '+u.name,'<div class="skills383"><div class="between"><b class="warm">Cấp '+u.lv+'</b><span>Sĩ khí '+u.rage+'/100</span></div>'+active+
- '<details open><summary>◆ Nội tại · '+z[0]+'</summary>'+explain35(u)+'<b class="warm">'+(u.lv>=6||u.promoted?'Bị động':'Bị động · Mở cấp 6')+'</b>'+pass+'</details>'+
- '<details open><summary>Kỹ năng bấm trong trận</summary>'+tapSkills+'<p>'+signatures[u.i]+'</p><p>Chí mạng tách riêng: mọi đòn trúng có '+critRate382(u)+'% chí mạng, sát thương ×1,5.</p></details></div>')
+ const war=scroll340[u.i].map(s=>{
+  const why=u.done?'Đã hành động':reason340(u,s)
+  return btn(icon51(skillIcon51(s.name,s.shape))+'<b>'+s.name+'</b>'+(why?'<small>'+shortWhy(why)+'</small>':''),'closeBox();choose340('+s.j+')',why?'':'act',!!why)
+ }).join('')
+ box('Kỹ năng · '+u.name,'<div class="skillTab51">'+tap+war+'</div>')
 }
 function skillHelp379(j){
  const u=selected,s=scroll340[u?.i]?.[j]
@@ -5949,6 +5962,83 @@ async function expFlush51(){
 }
 let lootBusy51=false
 const esc51=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))
+
+/* Icon vẽ tay sơn mài/vàng đồng — dùng chung skill + trang bị */
+function icon51(kind,sm){
+ const P={
+ sword:'<path d="M30 4 L34 4 L32 24 L27 29 L24 26 L29 21 Z" fill="#dfe9f2" stroke="#7d8a99"/><path d="M24 26 L14 36 L11 33 L21 23 Z" fill="#8a5a24"/><rect x="19" y="22" width="10" height="4" rx="2" transform="rotate(45 24 24)" fill="#e8b64c"/><circle cx="12" cy="35" r="3" fill="#c0392b" stroke="#e8b64c"/>',
+ blade:'<path d="M8 34 Q10 14 34 5 Q32 24 16 33 Q11 35 8 34Z" fill="#dfe9f2" stroke="#7d8a99"/><path d="M14 30 L8 36" stroke="#8a5a24" stroke-width="5" stroke-linecap="round"/><circle cx="7" cy="37" r="3" fill="#c0392b" stroke="#e8b64c"/>',
+ spear:'<path d="M29 3 L36 3 L33 15 L28 13 Z" fill="#e8eef4" stroke="#7d8a99"/><path d="M30 12 L10 36" stroke="#8a5a24" stroke-width="4" stroke-linecap="round"/><path d="M28 14 q-7 1-9 7 q6-1 9-7" fill="#c0392b"/>',
+ halberd:'<path d="M28 4 h7 v10 h-7z" fill="#dfe9f2" stroke="#7d8a99"/><path d="M28 8 q-11 0-13 10 q8 3 13-2z" fill="#c8d4de" stroke="#7d8a99"/><path d="M31 12 L14 37" stroke="#6e451c" stroke-width="4" stroke-linecap="round"/><circle cx="31" cy="6" r="3" fill="#e8b64c"/>',
+ bow:'<path d="M14 4 Q34 20 14 36" fill="none" stroke="#8a5a24" stroke-width="4" stroke-linecap="round"/><path d="M14 4 L14 36" stroke="#e8dcc0" stroke-width="1.6"/><path d="M10 20 H34 M28 14 L35 20 L28 26" fill="none" stroke="#dfe9f2" stroke-width="3" stroke-linecap="round"/>',
+ axe:'<path d="M22 6 Q36 8 35 20 Q28 16 22 17Z" fill="#c8d4de" stroke="#7d8a99"/><path d="M22 8 L16 37" stroke="#6e451c" stroke-width="5" stroke-linecap="round"/><circle cx="22" cy="8" r="3" fill="#e8b64c"/>',
+ fan:'<path d="M20 36 L6 14 Q20 4 34 14 Z" fill="#f2e3ba" stroke="#c8a252"/><path d="M20 36 L12 12 M20 36 L20 9 M20 36 L28 12" stroke="#b98a3e" stroke-width="1.6"/><circle cx="20" cy="20" r="4" fill="#c0392b"/>',
+ book:'<path d="M8 8 Q14 5 20 9 Q26 5 32 8 V32 Q26 29 20 33 Q14 29 8 32Z" fill="#7a2e22" stroke="#e8b64c"/><path d="M20 9 V33" stroke="#e8b64c" stroke-width="2"/><path d="M12 14 q4-2 6 0 M22 14 q4-2 6 0 M12 20 q4-2 6 0 M22 20 q4-2 6 0" stroke="#f2e3ba" stroke-width="1.6" fill="none"/>',
+ staff:'<path d="M14 37 L27 12" stroke="#6e451c" stroke-width="4" stroke-linecap="round"/><circle cx="29" cy="10" r="7" fill="#7fd4c1" stroke="#e8b64c" stroke-width="2"/><path d="M25 10 h8 M29 6 v8" stroke="#eafff8" stroke-width="2"/>',
+ fire:'<path d="M20 3 Q27 13 31 19 Q35 27 29 34 Q22 39 15 34 Q7 28 12 18 Q15 23 17 21 Q16 11 20 3Z" fill="#e8641e" stroke="#ffb03a"/><path d="M20 16 Q25 22 24 29 Q20 34 16 29 Q14 22 20 16Z" fill="#ffd23e"/>',
+ ice:'<path d="M20 3 L24 15 L35 9 L27 19 L37 23 L26 25 L31 36 L21 28 L15 37 L15 25 L4 27 L13 20 L5 12 L16 15Z" fill="#a8dcf0" stroke="#e8f7ff"/><circle cx="20" cy="20" r="4" fill="#e8f7ff"/>',
+ bolt:'<path d="M24 2 L9 23 H18 L14 38 L32 15 H22Z" fill="#ffd23e" stroke="#e89b1c" stroke-width="1.6"/>',
+ heal:'<path d="M20 34 Q6 24 8 13 Q10 5 17 7 Q20 8 20 12 Q20 8 23 7 Q30 5 32 13 Q34 24 20 34Z" fill="#5fae5a" stroke="#b8e6a0"/><path d="M20 13 v12 M14 19 h12" stroke="#eaffea" stroke-width="4" stroke-linecap="round"/>',
+ shield:'<path d="M20 3 L34 8 V20 Q34 31 20 37 Q6 31 6 20 V8Z" fill="#8a5a24" stroke="#e8b64c" stroke-width="2"/><path d="M20 7 L30 10 V20 Q30 28 20 33 Q10 28 10 20 V10Z" fill="#a83226"/><circle cx="20" cy="19" r="5" fill="#e8b64c"/>',
+ aura:'<circle cx="20" cy="20" r="8" fill="#ffd23e" stroke="#fff3b0" stroke-width="2"/><path d="M20 2 v7 M20 31 v7 M2 20 h7 M31 20 h7 M7 7 l5 5 M28 28 l5 5 M33 7 l-5 5 M12 28 l-5 5" stroke="#ffb03a" stroke-width="3" stroke-linecap="round"/>',
+ passive:'<circle cx="20" cy="20" r="13" fill="#2e4a3a" stroke="#7fd4a8" stroke-width="2"/><path d="M20 10 Q28 18 20 30 Q12 18 20 10Z" fill="#7fd4a8"/>',
+ bond:'<path d="M13 26 Q6 18 11 11 Q16 6 20 12 Q24 6 29 11 Q34 18 27 26 L20 33Z" fill="#c0392b" stroke="#ffb3a0"/><circle cx="15" cy="15" r="2.4" fill="#ffd9d0"/>',
+ relic:'<path d="M20 3 L33 14 L20 37 L7 14Z" fill="#7fd4c1" stroke="#e8b64c" stroke-width="2"/><path d="M7 14 H33 M20 3 L14 14 L20 37 L26 14 L20 3" fill="none" stroke="#eafff8" stroke-width="1.6"/>',
+ herb:'<path d="M14 36 h12 l-2-14 h-8z" fill="#a83226" stroke="#e8b64c"/><rect x="17" y="14" width="6" height="8" fill="#8a5a24"/><circle cx="20" cy="11" r="4" fill="#c0392b" stroke="#e8b64c"/><path d="M20 25 v7 M16.5 28.5 h7" stroke="#ffe9ac" stroke-width="2.4"/>',
+ key:'<circle cx="14" cy="14" r="8" fill="none" stroke="#e8b64c" stroke-width="4"/><path d="M19 19 L34 34 M28 28 l5-5 M32 32 l4-4" stroke="#e8b64c" stroke-width="4" stroke-linecap="round"/>',
+ seal:'<rect x="9" y="9" width="22" height="22" rx="4" fill="#a83226" stroke="#e8b64c" stroke-width="2"/><path d="M14 15 h12 M20 15 v11 M14 26 h12" stroke="#ffe9ac" stroke-width="2.6"/>',
+ hammer:'<path d="M9 9 h17 v9 H9z" fill="#9aa7b4" stroke="#e8b64c"/><path d="M20 18 L13 37" stroke="#6e451c" stroke-width="5" stroke-linecap="round"/>',
+ amulet:'<path d="M12 4 Q20 14 28 4" fill="none" stroke="#c0392b" stroke-width="2.6"/><circle cx="20" cy="24" r="10" fill="#2e7d6b" stroke="#e8b64c" stroke-width="2"/><path d="M16 24 h8 M20 20 v8" stroke="#eafff8" stroke-width="2.4"/>',
+ revive:'<path d="M20 4 Q30 14 28 25 Q26 35 20 37 Q14 35 12 25 Q10 14 20 4Z" fill="#b388ff" stroke="#e8d8ff"/><path d="M20 14 v13 M14 20 h12" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/>',
+ gold:'<circle cx="15" cy="16" r="9" fill="#f0c040" stroke="#b97e14" stroke-width="2"/><circle cx="26" cy="25" r="9" fill="#ffd75e" stroke="#b97e14" stroke-width="2"/><path d="M15 11 v10 M11 16 h8 M26 20 v10 M22 25 h8" stroke="#b97e14" stroke-width="2"/>',
+ ore:'<path d="M8 28 L15 10 L27 7 L34 20 L27 34 L13 34Z" fill="#5a6a7a" stroke="#a8c8dc"/><path d="M15 10 L20 22 L27 7 M20 22 L27 34 M8 28 L20 22 L34 20" stroke="#cfe8f5" fill="none" stroke-width="1.8"/><circle cx="21" cy="20" r="3" fill="#7fd4c1"/>',
+ chest:'<path d="M6 16 h28 v16 H6z" fill="#7a4a1e" stroke="#e8b64c" stroke-width="2"/><path d="M6 16 Q8 7 20 7 Q32 7 34 16" fill="#96602a" stroke="#e8b64c" stroke-width="2"/><rect x="17" y="15" width="6" height="9" fill="#e8b64c"/>'
+ };
+ return '<span class="ico51'+(sm?' sm':'')+'"><svg viewBox="0 0 40 40" aria-hidden="true">'+(P[kind]||P.aura)+'</svg></span>'
+}
+function skillIcon51(name,shape){
+ const s=(name||'')+' '+(shape||'')
+ if(/Hỏa|Hoả|Liệt|Viêm|Xích|Hồng Liên|Đốt|F/.test(s)&&!/Hàn|Băng/.test(s))return 'fire'
+ if(/Băng|Hàn|Tuyết|Sương|Thủy|Thuỷ|Hải|Giang|Lạc Thủy/.test(s))return 'ice'
+ if(/Lôi|Sét|Điện|Thiên Lôi/.test(s))return 'bolt'
+ if(/Hồi|Y |Dược|Cứu|Phục Mệnh|Nhân Đức|An Tuất|Hộ Quân|Tiếp/.test(s))return 'heal'
+ if(/Thuẫn|Khiên|Hộ|Trấn|Cố Thủ|Thiết Bích|Kim Thân/.test(s))return 'shield'
+ if(/Tiễn|Cung|Xạ|Nỏ/.test(s))return 'bow'
+ if(/Thương|Kích|Mâu/.test(s))return 'spear'
+ if(/Quạt|Phiến|Phong|Trận Đồ|Bát Trận|Kế|Mưu|Thư|Phù|Ấn|Nguyệt|U Minh|Mộng|Ảo/.test(s))return 'fan'
+ if(/Đao|Trảm|Kiếm|Phá|Cuồng|Nộ|Vô Song|Long/.test(s))return 'blade'
+ return 'aura'
+}
+function gearIcon51(w){
+ const s=(w?.name||w||'')+''
+ if(/Cung|Nỏ|Tiễn/.test(s))return 'bow'
+ if(/Thương|Mâu/.test(s))return 'spear'
+ if(/Kích/.test(s))return 'halberd'
+ if(/Phủ|Rìu/.test(s))return 'axe'
+ if(/Quạt|Phiến/.test(s))return 'fan'
+ if(/Thư|Sách|Binh Pháp/.test(s))return 'book'
+ if(/Trượng|Pháp/.test(s))return 'staff'
+ if(/Đao/.test(s))return 'blade'
+ return 'sword'
+}
+function itemIcon51(k,name){
+ const map={herb:'herb',key:'key',seal:'seal',proof:'seal',hammer:'hammer',staff:'staff',wood:'shield',steel:'shield',amulet:'amulet',revive:'revive',clean:'heal'}
+ if(map[k])return map[k]
+ const s=name||''
+ if(/Vàng|vàng/.test(s))return 'gold'
+ if(/Tinh Thiết|quặng/.test(s))return 'ore'
+ if(/Linh Ấn|Phúc Ấn|Ấn /.test(s))return 'relic'
+ if(/dược|Thuốc|Kim sang/.test(s))return 'herb'
+ if(/Chìa/.test(s))return 'key'
+ if(/Khiên/.test(s))return 'shield'
+ if(/Búa/.test(s))return 'hammer'
+ if(/Trượng/.test(s))return 'staff'
+ if(/Bùa/.test(s))return 'amulet'
+ if(/Hoàn Hồn|hồi sinh/.test(s))return 'revive'
+ if(/rương|Rương/.test(s))return 'chest'
+ return gearIcon51(s)
+}
+
 function lootPush51(title,items,who){ if(!B||!items?.length)return; (B.lootQ51??=[]).push({title,items,who:who||''}); save() }
 function lootShow51(ev){ return new Promise(res=>{ const el=document.createElement('div');el.className='loot51';el.id='loot51';el.setAttribute('role','dialog');el.setAttribute('aria-label',ev.title);el.innerHTML='<div class="card51"><h3>'+esc51(ev.title)+'</h3>'+(ev.who?'<div class="who51">'+esc51(ev.who)+' nhận được</div>':'')+ev.items.map(it=>'<div class="item51"><div class="icon51">'+esc51(it.icon||'🎁')+'</div><div><b>'+esc51(it.name)+(it.qty>1?' × '+it.qty:'')+'</b>'+(it.desc?'<small>'+esc51(it.desc)+'</small>':'')+'</div></div>').join('')+'<button type="button">Nhận</button></div>';document.body.append(el);const btn=el.querySelector('button');btn.focus();btn.onclick=()=>{el.remove();res()} }) }
 async function lootFlush51(){ if(lootBusy51||!B?.lootQ51?.length)return; lootBusy51=true; try{ while(B?.lootQ51?.length&&screen==='fight'){ await lootShow51(B.lootQ51[0]); B.lootQ51.shift(); save() } }finally{lootBusy51=false} }
@@ -6279,7 +6369,7 @@ function landing(u     ){
  }
  if(t===10&&!G.flags[flag(m,'altar')]){
   G.flags[flag(m,'altar')]=true;const s=SK.map((_,k)=>SK[(m.seed+k)%SK.length]).find(s=>!u.skills.includes(s.id)&&!u.bench?.includes(s.id))
-  if(s){learn(u,s.id);say(u.name+' học '+s.name+(u.bench?.includes(s.id)?' · dự bị':''));lootPush51('Đài truyền võ',[{icon:'✦',name:s.name,qty:1,desc:s.desc+(u.bench?.includes(s.id)?' · Đưa vào kỹ năng dự bị.':'')}],u.name)}
+  if(s){learn(u,s.id);say(u.name+' học '+s.name+(u.bench?.includes(s.id)?' · dự bị':''));lootPush51('Đài truyền võ',[{icon:'relic',name:s.name,qty:1,desc:s.desc+(u.bench?.includes(s.id)?' · Đưa vào kỹ năng dự bị.':'')}],u.name)}
   B.tiles[p]=dark(m)?12:0
  }
  if(t===15&&B.shrines.includes(p)){B.shrines=B.shrines.filter(q=>q!==p);B.tiles[p]=12;if(B.scripted)emit373('s'+(B.initial.length-B.shrines.length));say(B.scripted?sites37[m.k][0]+' · Hoàn thành':'Đã phá một tế đàn.')}
@@ -7119,7 +7209,7 @@ function meet(i,j){
 }
 function market(){
  const items=IT.filter(t=>t.price&&t.id!=='it_clean'&&(t.id!=='it_revive'||G.tower>=1))
- box('Quân nhu · '+G.gold+' vàng',`<div class="stack">${items.map(t=>{let k=t.id.slice(3);return `<div class="between box"><div class="grow"><b>${t.name} × ${G.bag[k]}</b><p class="muted">${t.desc}</p></div>${btn('<span class="coin">'+t.price+'</span>',"buy('"+k+"')",'',G.gold<t.price)}</div>`}).join('')}<p class="muted">Dùng vật phẩm trong Quân phổ, hoặc ghé Lò Rèn để rèn và khắc ấn vũ khí.</p></div>`)
+ box('Quân nhu · '+G.gold+' vàng',`<div class="stack">${items.map(t=>{let k=t.id.slice(3);return `<div class="between box market51">${icon51(itemIcon51(k,t.name))}<div class="grow"><b>${t.name} × ${G.bag[k]}</b><p class="muted">${t.desc}</p></div>${btn('<span class="coin">'+t.price+'</span>',"buy('"+k+"')",'',G.gold<t.price)}</div>`}).join('')}<p class="muted">Dùng vật phẩm trong Quân phổ, hoặc ghé Lò Rèn để rèn và khắc ấn vũ khí.</p></div>`)
 }
 function buy(k){let t=IT.find(t=>t.id==='it_'+k);if(G.gold<t.price)return;G.gold-=t.price;G.bag[k]++;let s=dlg.scrollTop;camp(G.route);market();dlg.scrollTop=s}
 function armyList(tab=G.route){
@@ -7156,16 +7246,16 @@ function skillRows51(u){
  const bonus=basic380(u)?0:w.crit+killBonus(w)+(has(u,'edge')?8:0)+(w.blessing==='blue'?15:w.blessing==='red'?25:0)+(forge>=5?10:0)+(w.enchant50==='fury'?12:0)
  const rows=[]
  if(u.side){
-  u.skills.map(k=>SK.find(s=>s.id===k)).filter(Boolean).forEach(s=>rows.push({icon:'⛨',name:s.name,sub:'Bị động',desc:s.desc,scale:['Hiệu lực thường trực khi điều kiện trong mô tả thỏa mãn.']}))
+  u.skills.map(k=>SK.find(s=>s.id===k)).filter(Boolean).forEach(s=>rows.push({icon:'passive',name:s.name,sub:'Bị động',desc:s.desc,scale:['Hiệu lực thường trực khi điều kiện trong mô tả thỏa mãn.']}))
   return rows
  }
  const critScale=j=>['Bấm chủ động trong trận thay đòn thường: tốn '+skillCost51[j+1]+' sĩ khí · hồi chiêu '+skillCd51[j+1]+' lượt · tầm vũ khí '+w.min+'–'+w.max+' ô',
   'Sát thương = (Công ×2 − Thủ/Kháng phép địch) × '+(100+bonus)+'% (gồm sát thương kỹ năng vũ khí '+w.crit+'%'+(killBonus(w)?' + mạng hạ địch +'+killBonus(w)+'%':'')+(has(u,'edge')?' + Sát ý 8%':'')+')',
   'Đòn này vẫn có '+u.skl+'% − May địch ÷ 2 chí mạng riêng, khi chí mạng sát thương ×1,5']
- rows.push({icon:'✦',name:art.skill,sub:'Kỹ năng 1 · 20 sĩ khí',lock:u.lv<3?'Mở cấp 3':'',desc:art.description,scale:critScale(0)})
- rows.push({icon:'☄',name:art.animations.burst.title,sub:'Tuyệt kỹ · 35 sĩ khí',lock:!u.promoted?'Mở khi chuyển chức cấp 12':'',desc:art.animations.burst.description,scale:critScale(1)})
+ rows.push({icon:skillIcon51(art.skill),name:art.skill,sub:'Kỹ năng 1 · 20 sĩ khí',lock:u.lv<3?'Mở cấp 3':'',desc:art.description,scale:critScale(0)})
+ rows.push({icon:skillIcon51(art.animations.burst.title),name:art.animations.burst.title,sub:'Tuyệt kỹ · 35 sĩ khí',lock:!u.promoted?'Mở khi chuyển chức cấp 12':'',desc:art.animations.burst.description,scale:critScale(1)})
  const m=art.animations.master
- rows.push({icon:'★',name:m.title,sub:'Thần kỹ · 50 sĩ khí',lock:!(u.promoted&&u.lv>=18)?'Mở cấp 18 sau chuyển chức':'',desc:m.description+' '+signatures[u.i],scale:critScale(2).concat(['Hiệu ứng riêng: '+signatures[u.i]])})
+ rows.push({icon:'aura',name:m.title,sub:'Thần kỹ · 50 sĩ khí',lock:!(u.promoted&&u.lv>=18)?'Mở cấp 18 sau chuyển chức':'',desc:m.description+' '+signatures[u.i],scale:critScale(2).concat(['Hiệu ứng riêng: '+signatures[u.i]])})
  scroll340[u.i].forEach(s=>{
   const power=(magic||['I','T','B','U'].includes(s.shape)?u.mag:u.str)+7+(u.path380===1?3:0)
   const cost=window.V5?.skillCost&&B?V5.skillCost(u,s):s.cost
@@ -7174,29 +7264,29 @@ function skillRows51(u){
   if(!s.ally)scale.push('Sát thương mỗi mục tiêu ≈ '+Math.ceil(power*(s.j?1.32:1)*(s.e==='x'?1:.77))+' − Thủ/Kháng phép địch × 0,68 (lực chiêu '+power+' = '+(magic||['I','T','B','U'].includes(s.shape)?'Phép ':'Sức ')+(magic||['I','T','B','U'].includes(s.shape)?u.mag:u.str)+' + 7'+(u.path380===1?' + Võ Thánh 3':'')+', hệ số '+(s.j?'1,32':'1')+(s.e==='x'?'':' × 0,77')+')')
   else if('hc'.includes(s.e))scale.push('Hồi máu mỗi đồng đội: '+Math.round(7+u.mag*.7+5*s.j)+' HP = 7 + Phép × 0,7 ('+Math.round(u.mag*.7)+')'+(s.j?' + 5':''))
   scale.push('Hiệu ứng: '+s.effect+('advbsw'.includes(s.e)?' trong 2 lượt':'')+'; hạ địch nhận EXP theo cấp địch, không hạ địch nhận 20 EXP (3 lần đầu mỗi trận)')
-  rows.push({icon:s.j?'✧':'✦',name:s.name,sub:'Chiến kỹ '+(s.j+1)+' · '+cost+' sĩ khí',lock:s.j&&!u.promoted?'Mở khi chuyển chức':!s.j&&u.lv<6&&!u.promoted?'Mở cấp 6':'',desc:s.effect+('advbsw'.includes(s.e)?' trong 2 lượt':'')+' · '+s.zone+'.',scale})
+  rows.push({icon:skillIcon51(s.name,s.shape),name:s.name,sub:'Chiến kỹ '+(s.j+1)+' · '+cost+' sĩ khí',lock:s.j&&!u.promoted?'Mở khi chuyển chức':!s.j&&u.lv<6&&!u.promoted?'Mở cấp 6':'',desc:s.effect+('advbsw'.includes(s.e)?' trong 2 lượt':'')+' · '+s.zone+'.',scale})
  })
  const z=native35(u)
- if(z)rows.push({icon:'◆',name:z[0],sub:'Nội tại độc quyền'+(u.lv>=24?' · Thức tỉnh':''),desc:explain35(u).replace(/<[^>]+>/g,''),scale:['Hiệu lực từ cấp 1 khi '+z[3],'Mức hiện tại: +'+z[2]+(u.lv>=24?' (đã Thức tỉnh ×1,5)':' · cấp 24 Thức tỉnh tăng thành +'+Math.ceil(z[2]*1.5))]})
- u.skills.map(k=>SK.find(s=>s.id===k)).filter(Boolean).forEach(s=>rows.push({icon:'⛨',name:s.name,sub:'Bị động',lock:u.lv<6&&!u.promoted?'Mở cấp 6':'',desc:s.desc,scale:['Hiệu lực thường trực từ cấp 6 khi điều kiện trong mô tả thỏa mãn.']}))
+ if(z)rows.push({icon:'passive',name:z[0],sub:'Nội tại độc quyền'+(u.lv>=24?' · Thức tỉnh':''),desc:explain35(u).replace(/<[^>]+>/g,''),scale:['Hiệu lực từ cấp 1 khi '+z[3],'Mức hiện tại: +'+z[2]+(u.lv>=24?' (đã Thức tỉnh ×1,5)':' · cấp 24 Thức tỉnh tăng thành +'+Math.ceil(z[2]*1.5))]})
+ u.skills.map(k=>SK.find(s=>s.id===k)).filter(Boolean).forEach(s=>rows.push({icon:'passive',name:s.name,sub:'Bị động',lock:u.lv<6&&!u.promoted?'Mở cấp 6':'',desc:s.desc,scale:['Hiệu lực thường trực từ cấp 6 khi điều kiện trong mô tả thỏa mãn.']}))
  const pals=G?G.army.filter(v=>bonded(u,v)):[]
- rows.push({icon:'♥',name:'Duyên hỗ trợ',sub:pals.length?pals.map(v=>v.name).join(', '):'Chưa có',desc:pals.length?'Đồng đội hợp duyên: '+pals.map(v=>v.name).join(', ')+'.':'Chưa có đồng đội hợp duyên.',scale:['Mỗi đồng đội hợp duyên trong 3 ô: +5 Trúng và +5 Né (cộng dồn từng người)']})
+ rows.push({icon:'bond',name:'Duyên hỗ trợ',sub:pals.length?pals.map(v=>v.name).join(', '):'Chưa có',desc:pals.length?'Đồng đội hợp duyên: '+pals.map(v=>v.name).join(', ')+'.':'Chưa có đồng đội hợp duyên.',scale:['Mỗi đồng đội hợp duyên trong 3 ô: +5 Trúng và +5 Né (cộng dồn từng người)']})
  const rel=u.relic50&&window.V5?.relicInfo?.(u.relic50)
- rows.push({icon:'✦',name:rel?rel.name:'Linh Ấn',sub:rel?'Đang gắn · '+rel.boss:'Chưa gắn',desc:rel?rel.desc:'Hạ thần thú để nhận Linh Ấn rồi gắn cho tướng.',scale:[rel?rel.desc:'10 thần thú, mỗi con rơi 1 Linh Ấn riêng; mỗi tướng gắn tối đa 1 ấn.'],relic:true})
+ rows.push({icon:'relic',name:rel?rel.name:'Linh Ấn',sub:rel?'Đang gắn · '+rel.boss:'Chưa gắn',desc:rel?rel.desc:'Hạ thần thú để nhận Linh Ấn rồi gắn cho tướng.',scale:[rel?rel.desc:'10 thần thú, mỗi con rơi 1 Linh Ấn riêng; mỗi tướng gắn tối đa 1 ấn.'],relic:true})
  return rows
 }
 function skillDetail51(i,n){
  const u=B?B.units[i]:G.army[i],r=skillRows51(u)[n];if(!r)return
- box(r.name,'<div class="stack"><b class="sky">'+u.name+' · '+r.sub+'</b>'+(r.lock?'<b class="warm">◇ '+r.lock+'</b>':'')+'<p>'+r.desc+'</p><b class="label">Scale</b><div class="fe51scale">'+r.scale.map(s=>'<div>'+s+'</div>').join('')+'</div><div class="actions">'+btn('Quay lại chi tiết','inspect('+i+')','gold')+(!B&&r.relic&&window.V5?.openRelics?btn('✦ Gắn / tháo Linh Ấn','V5.openRelics('+i+')','act'):'')+'</div></div>')
+ box(r.name,'<div class="stack">'+icon51(r.icon)+'<b class="sky">'+u.name+' · '+r.sub+'</b>'+(r.lock?'<b class="warm">◇ '+r.lock+'</b>':'')+'<p>'+r.desc+'</p><b class="label">Scale</b><div class="fe51scale">'+r.scale.map(s=>'<div>'+s+'</div>').join('')+'</div><div class="actions">'+btn('Quay lại chi tiết','inspect('+i+')','gold')+(!B&&r.relic&&window.V5?.openRelics?btn('✦ Gắn / tháo Linh Ấn','V5.openRelics('+i+')','act'):'')+'</div></div>')
 }
 
 function inspect(i){
  const u=B?B.units[i]:G.army[i],c=job(u),w=wp(u),m=!u.side&&ART[u.i].animations.master
- const gear=u.gear.map((v,n)=>btn(`<div class="grow">${wk(v)} · ${v.uses}/${v.cap}<br><small>${v.type==='m'?'Phép':'Vật lý'} ${v.might+(v.forge50||0)} · Nặng ${Math.max(0,v.weight-((v.forge50||0)>=3?1:0))} · Trúng ${v.hit+(v.forge50||0)*3} · Sát thương kỹ năng +${v.crit+killBonus(v)+((v.forge50||0)>=5?10:0)}% · Tầm ${v.min}–${v.max} · ${v.kills} mạng${v.brave?' · Liên kích':''}${v.immortal?' · Hồi sinh 1 lần/trận':''}${v.effective.length?' · Khắc '+({horse:'kỵ binh',armor:'giáp',air:'phi kỵ',beast:'thú',dragon:'rồng'})[v.effective[0]]:''}</small></div>`,'equip('+i+','+n+')','poi '+(n===u.eq?'act':''),!!(B&&(u.side||u.done||locked||u.grounded&&!footWeapon(v)||!v.uses||other||u!==selected||B.map.kind==='end'&&u.leader))||v.level>u.wlv)).join('')
- const bag=B||u.dead?'':IT.filter(t=>!['herb','key','revive'].includes(t.id.slice(3))).map(t=>{const k=t.id.slice(3);return btn((k==='seal'&&m?'Chuyển chức · '+m.rank:t.name)+(k==='clean'?' · 180 vàng':' ×'+G.bag[k]),"useItem("+i+",'"+k+"')",'mini',!itemOK(u,k)||(!G.bag[k]&&k!=='clean'),t.desc)}).join('')
+ const gear=u.gear.map((v,n)=>btn(icon51(gearIcon51(v))+`<div class="grow">${wk(v)} · ${v.uses}/${v.cap}<br><small>${v.type==='m'?'Phép':'Vật lý'} ${v.might+(v.forge50||0)} · Nặng ${Math.max(0,v.weight-((v.forge50||0)>=3?1:0))} · Trúng ${v.hit+(v.forge50||0)*3} · Sát thương kỹ năng +${v.crit+killBonus(v)+((v.forge50||0)>=5?10:0)}% · Tầm ${v.min}–${v.max} · ${v.kills} mạng${v.brave?' · Liên kích':''}${v.immortal?' · Hồi sinh 1 lần/trận':''}${v.effective.length?' · Khắc '+({horse:'kỵ binh',armor:'giáp',air:'phi kỵ',beast:'thú',dragon:'rồng'})[v.effective[0]]:''}</small></div>`,'equip('+i+','+n+')','poi '+(n===u.eq?'act':''),!!(B&&(u.side||u.done||locked||u.grounded&&!footWeapon(v)||!v.uses||other||u!==selected||B.map.kind==='end'&&u.leader))||v.level>u.wlv)).join('')
+ const bag=B||u.dead?'':IT.filter(t=>!['herb','key','revive'].includes(t.id.slice(3))).map(t=>{const k=t.id.slice(3);return btn(icon51(itemIcon51(k,t.name),true)+' '+(k==='seal'&&m?'Chuyển chức · '+m.rank:t.name)+(k==='clean'?' · 180 vàng':' ×'+G.bag[k]),"useItem("+i+",'"+k+"')",'mini',!itemOK(u,k)||(!G.bag[k]&&k!=='clean'),t.desc)}).join('')
  const chips={def:(shield(u)?'+'+shield(u):'')+(u.relic50==='than_quy'?'+2':''),mov:u.relic50==='thanh_long'?'+1':'',str:u.relic50==='ma_than'?'+2':''}
  const statRows=statKeys.map((k,j)=>'<div class="fe51stat"><span>'+statVN[j]+'</span>'+(chips[k]?'<span class="fe51chip">'+chips[k]+'</span>':'')+'<b>'+u[k]+'</b></div>').join('')
- const skillRows=skillRows51(u).map((r,n)=>btn('<span class="ic">'+r.icon+'</span><span>'+r.name+(r.lock?'<small>'+(r.lock.match(/cấp (\d+)/)?'Lv'+r.lock.match(/cấp (\d+)/)[1]:'Lv12')+'</small>':'')+'</span>','skillDetail51('+i+','+n+')','fe51skill'+(r.lock?' locked':''))).join('')
+ const skillRows=skillRows51(u).map((r,n)=>btn(icon51(r.icon,true)+'<span>'+r.name+(r.lock?'<small>'+(r.lock.match(/cấp (\d+)/)?'Lv'+r.lock.match(/cấp (\d+)/)[1]:'Lv12')+'</small>':'')+'</span>','skillDetail51('+i+','+n+')','fe51skill'+(r.lock?' locked':''))).join('')
  const magic=w.type==='m',atk=(magic?u.mag:u.str)+w.might+(w.forge50||0)+(w.blessing==='blue'?2:w.blessing==='red'?6:0)
  const rank=u.grounded?'Bộ binh':u.promoted?masterOf(u)?.rank||c.promoted:c.name
  const faction=u.side?'Hắc Đạo':(R[u.team]?.name||ART[u.i].faction)
@@ -7204,7 +7294,7 @@ function inspect(i){
  <div class="fe51head"><div class="fe51name">${u.leader?'★ ':''}${u.name}</div><div class="fe51lv">LV <b>${u.lv}</b>/${u.cap}</div>
  <div class="fe51hp">HP <b>${u.life}</b> / ${u.hp}</div><div class="fe51title">${faction} · ${rank}</div>
  <div class="fe51exp"><span>EXP</span><div class="fe51expbar"><i style="width:${u.lv>=u.cap?100:u.exp}%"></i></div><span>${u.lv>=u.cap?'MAX':u.exp+'/100'}</span></div></div>
- ${(()=>{const wt='⚔ '+wk(w)+' · '+w.uses+'/'+w.cap;const fs=wt.length>40?9:wt.length>34?12:wt.length>28?13:14;return '<button type="button" class="fe51weapon" style="font-size:'+fs+'px" onclick="document.getElementById(\'gear51\')?.scrollIntoView({behavior:\'smooth\',block:\'center\'})">'+wt+'</button>'})()}
+ ${(()=>{const wt=icon51(gearIcon51(w),true)+' '+wk(w)+' · '+w.uses+'/'+w.cap;const fs=wt.length>40?9:wt.length>34?12:wt.length>28?13:14;return '<button type="button" class="fe51weapon" style="font-size:'+fs+'px" onclick="document.getElementById(\'gear51\')?.scrollIntoView({behavior:\'smooth\',block:\'center\'})">'+wt+'</button>'})()}
  <div class="fe51cutin">${u.i<heroCount?'<img alt="" src="'+artUrl(ART[u.i].path+(u.i===0&&u.promoted?'_divine_portrait':'_portrait'))+'">':portrait(u.i,'fe51img')}<div class="fe51rank">${rank}</div></div>
  <div class="fe51main"><div class="fe51stats">${statRows}</div>
  <div class="fe51skills">${skillRows}</div></div>
@@ -8130,9 +8220,9 @@ function hud375(){
  }else if(u&&other&&!locked){
  const fAtk=forecast(u,other)
  const line=(v,d)=>{const f=forecast(v,d),brk=v===other&&(v.broken50===B.turn||fAtk.willBreak);return '<b>'+v.name+' · '+v.life+' HP</b><small>'+(brk?'⚡ Bị Phá Thế · Không phản đòn':!reach(v,v.pos,d.pos)?'Không phản đòn':f.locked?'Miễn sát thương':(v===u&&aimSkill51?f.skill+'×1':f.damage+'×'+Math.min(wp(v).uses,f.count))+(f.willBreak?' · ⚡PHÁ':'')+' · Trúng '+lookup[f.hit]+'% · Chí mạng '+f.crit+'%')+'</small>'}
- h=row(line(u,other))+row(line(other,u))+row(skillBtns375(u))+row(detail,btn('Hủy','cancelMove()'),btn(aimSkill51?'Tung '+skillLabel51[aimSkill51]:'Tấn công','strike()','gold'))
+ h=row(line(u,other))+row(line(other,u))+row(detail,btn('Hủy','cancelMove()'),btn(aimSkill51?'Tung '+skillLabel51[aimSkill51]:'Tấn công','strike()','gold'))
  }else if(u&&!u.side&&!u.done&&!locked){
- h+=row(skillBtns375(u))+row(from!==null?btn('Hủy bước','cancelMove()'):btn('Vùng địch','danger()',reveal?'act':''),btn('Hỗ trợ','sheet375(2)','',!support375(u)),btn('Thủ +4',"assist('wait')"),btn('Hết lượt','askPass()','gold'))
+ h+=row(from!==null?btn('Hủy bước','cancelMove()'):btn('Vùng địch','danger()',reveal?'act':''),btn('Hỗ trợ','sheet375(2)','',!support375(u)),btn('Thủ +4',"assist('wait')"),btn('Hết lượt','askPass()','gold'))
  }else h+=row('<b>'+(locked?'Đang hành động…':u?.side?'Đang xem địch':u?'Đã hành động':'Chọn tướng trên bản đồ')+'</b>',btn('Vùng địch','danger()',reveal?'act':'',locked),btn('Hết lượt','askPass()','gold',locked))
  updatePart('dock375',h)
 }

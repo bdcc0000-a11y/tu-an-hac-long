@@ -339,6 +339,7 @@ button,canvas,.unitbar img{user-select:none;-webkit-user-select:none;-webkit-tap
 <div id="duel" hidden><div class="theater"><div class="score" id="score"></div><div class="filmStack"><canvas id="film" width=512 height=288></canvas><span id="fpsHud" hidden></span></div><div class="duelbar between"><b id="ticker" class="warm"></b><div id="duelSpeed"></div><button onclick="skipScene()" class="mini">Bỏ qua</button></div></div></div>
 <input id="importer" type="file" accept=".json" hidden>
 <script src="icons51.js"></script>
+<script src="weapons51.js"></script>
 <script src="v5.js"></script>
 <script>const SRC={"arena":"art/arena.webp","arts":"art/arts.webp","bang-duc_ascend":"art/bang-duc_ascend.webp","bang-duc_battle":"art/se-bang-duc_battle.webp","bang-duc_elite":"art/bang-duc_elite.webp","bang-duc_light":"art/bang-duc_light.webp","bang-duc_map":"art/bang-duc_map.webp","bang-duc_marshal":"art/bang-duc_marshal.webp","bang-duc_portrait":"art/bang-duc_portrait.webp","bang-duc_royal":"art/se-bang-duc_royal.webp","bang-duc_spirit":"art/bang-duc_spirit.webp","bang-duc_stand":"art/bang-duc_stand.webp","bang-thong_ascend":"art/bang-thong_ascend.webp","bang-thong_battle":"art/se-bang-thong_battle.webp","bang-thong_elite":"art/bang-thong_elite.webp","bang-thong_light":"art/bang-thong_light.webp","bang-thong_map":"art/bang-thong_map.webp","bang-thong_marshal":"art/bang-thong_marshal.webp","bang-thong_portrait":"art/bang-thong_portrait.webp","bang-thong_royal":"art/se-bang-thong_royal.webp","bang-thong_spirit":"art/bang-thong_spirit.webp","bang-thong_stand":"art/bang-thong_stand.webp","bo-luyen-su_ascend":"art/bo-luyen-su_ascend.webp","bo-luyen-su_battle":"art/se-bo-luyen-su_battle.webp","bo-luyen-su_elite":"art/bo-luyen-su_elite.webp","bo-luyen-su_light":"art/bo-luyen-su_light.webp","bo-luyen-su_map":"art/bo-luyen-su_map.webp","bo-luyen-su_marshal":"art/bo-luyen-su_marshal.webp","bo-luyen-su_portrait":"art/bo-luyen-su_portrait.webp","bo-luyen-su_royal":"art/se-bo-luyen-su_royal.webp","bo-luyen-su_spirit":"art/bo-luyen-su_spirit.webp","bo-luyen-su_stand":"art/bo-luyen-su_stand.webp","cam-ninh_ascend":"art/cam-ninh_ascend.webp","cam-ninh_battle":"art/se-cam-ninh_battle.webp","cam-ninh_elite":"art/cam-ninh_elite.webp","cam-ninh_light":"art/cam-ninh_light.webp","cam-ninh_map":"art/cam-ninh_map.webp","cam-ninh_marshal":"art/cam-ninh_marshal.webp","cam-ninh_portrait":"art/cam-ninh_portrait.webp","cam-ninh_royal":"art/se-cam-ninh_royal.webp","cam-ninh_spirit":"art/cam-ninh_spirit.webp","cam-ninh_stand":"art/cam-ninh_stand.webp","chan-co_ascend":"art/chan-co_ascend.webp","chan-co_battle":"art/se-chan-co_battle.webp","chan-co_elite":"art/chan-co_elite.webp","chan-co_light":"art/chan-co_light.webp","chan-co_map":"art/chan-co_map.webp","chan-co_marshal":"art/chan-co_marshal.webp","chan-co_portrait":"art/chan-co_portrait.webp","chan-co_royal":"art/se-chan-co_royal.webp","chan-co_spirit":"art/chan-co_spirit.webp","chan-co_stand":"art/chan-co_stand.webp","chu-du_ascend":"art/chu-du_ascend.webp","chu-du_battle":"art/se-chu-du_battle.webp","chu-du_elite":"art/chu-du_elite.webp","chu-du_light":"art/chu-du_light.webp","chu-du_map":"art/chu-du_map.webp","chu-du_marshal":"art/chu-du_marshal.webp","chu-du_portrait":"art/chu-du_portrait.webp","chu-du_royal":"art/se-chu-du_royal.webp","chu-du_spirit":"art/chu-du_spirit.webp","chu-du_stand":"art/chu-du_stand.webp","chu-thai_ascend":"art/chu-thai_ascend.webp","chu-thai_battle":"art/se-chu-thai_battle.webp","chu-thai_elite":"art/chu-thai_elite.webp","chu-thai_light":"art/chu-thai_light.webp","chu-thai_map":"art/chu-thai_map.webp","chu-thai_marshal":"art/chu-thai_marshal.webp","chu-thai_portrait":"art/chu-thai_portrait.webp","chu-thai_royal":"art/se-chu-thai_royal.webp","chu-thai_spirit":"art/chu-thai_spirit.webp","chu-thai_stand":"art/chu-thai_stand.webp","chuc-dung_ascend":"art/chuc-dung_ascend.webp","chuc-dung_battle":"art/se-chuc-dung_battle.webp","chuc-dung_elite":"art/chuc-dung_elite.webp","chuc-dung_light":"art/chuc-dung_light.webp","chuc-dung_map":"art/chuc-dung_map.webp","chuc-dung_marshal":"art/chuc-dung_marshal.webp","chuc-dung_portrait":"art/chuc-dung_portrait.webp","chuc-dung_royal":"art/se-chuc-dung_royal.webp","chuc-dung_spirit":"art/chuc-dung_spirit.webp","chuc-dung_stand":"art/chuc-dung_stand.webp","cong-ton-toan_ascend":"art/cong-ton-toan_ascend.webp","cong-ton-toan_battle":"art/se-cong-ton-toan_battle.webp","cong-ton-toan_elite":"art/cong-ton-toan_elite.webp","cong-ton-toan_light":"art/cong-ton-toan_light.webp","cong-ton-toan_map":"art/cong-ton-toan_map.webp","cong-ton-toan_marshal":"art/cong-ton-toan_marshal.webp","cong-ton-toan_portrait":"art/cong-ton-toan_portrait.webp","cong-ton-toan_royal":"art/se-cong-ton-toan_royal.webp","cong-ton-toan_spirit":"art/cong-ton-toan_spirit.webp","cong-ton-toan_stand":"art/cong-ton-toan_stand.webp","cover":"art/cover.webp","critical_0":"art/critical_0.webp","critical_1":"art/critical_1.webp","critical_2":"art/critical_2.webp","critical_3":"art/critical_3.webp","critical_4":"art/critical_4.webp","critical_5":"art/critical_5.webp","critical_6":"art/critical_6.webp","critical_7":"art/critical_7.webp","critical_beasts":"art/critical_beasts.webp","critical_hands":"art/critical_hands.webp","dai-kieu_ascend":"art/dai-kieu_ascend.webp","dai-kieu_battle":"art/se-dai-kieu_battle.webp","dai-kieu_elite":"art/dai-kieu_elite.webp","dai-kieu_light":"art/dai-kieu_light.webp","dai-kieu_map":"art/dai-kieu_map.webp","dai-kieu_marshal":"art/dai-kieu_marshal.webp","dai-kieu_portrait":"art/dai-kieu_portrait.webp","dai-kieu_royal":"art/se-dai-kieu_royal.webp","dai-kieu_spirit":"art/dai-kieu_spirit.webp","dai-kieu_stand":"art/dai-kieu_stand.webp","dien-vi_ascend":"art/dien-vi_ascend.webp","dien-vi_battle":"art/se-dien-vi_battle.webp","dien-vi_elite":"art/dien-vi_elite.webp","dien-vi_light":"art/dien-vi_light.webp","dien-vi_map":"art/dien-vi_map.webp","dien-vi_marshal":"art/dien-vi_marshal.webp","dien-vi_portrait":"art/dien-vi_portrait.webp","dien-vi_royal":"art/se-dien-vi_royal.webp","dien-vi_spirit":"art/dien-vi_spirit.webp","dien-vi_stand":"art/dien-vi_stand.webp","dieu-thuyen_ascend":"art/dieu-thuyen_ascend.webp","dieu-thuyen_battle":"art/se-dieu-thuyen_battle.webp","dieu-thuyen_elite":"art/dieu-thuyen_elite.webp","dieu-thuyen_light":"art/dieu-thuyen_light.webp","dieu-thuyen_map":"art/dieu-thuyen_map.webp","dieu-thuyen_marshal":"art/dieu-thuyen_marshal.webp","dieu-thuyen_portrait":"art/dieu-thuyen_portrait.webp","dieu-thuyen_royal":"art/se-dieu-thuyen_royal.webp","dieu-thuyen_spirit":"art/dieu-thuyen_spirit.webp","dieu-thuyen_stand":"art/dieu-thuyen_stand.webp","dong-trac_ascend":"art/dong-trac_ascend.webp","dong-trac_battle":"art/se-dong-trac_battle.webp","dong-trac_elite":"art/dong-trac_elite.webp","dong-trac_light":"art/dong-trac_light.webp","dong-trac_map":"art/dong-trac_map.webp","dong-trac_marshal":"art/dong-trac_marshal.webp","dong-trac_portrait":"art/dong-trac_portrait.webp","dong-trac_royal":"art/se-dong-trac_royal.webp","dong-trac_spirit":"art/dong-trac_spirit.webp","dong-trac_stand":"art/dong-trac_stand.webp","enemy_0":"art/enemy_0.webp","enemy_0_extra":"art/enemy_0_extra.webp","enemy_0_poses":"art/enemy_0_poses.webp","enemy_1":"art/enemy_1.webp","enemy_10":"art/enemy_10.webp","enemy_10_extra":"art/enemy_10_extra.webp","enemy_10_poses":"art/enemy_10_poses.webp","enemy_11":"art/enemy_11.webp","enemy_11_extra":"art/enemy_11_extra.webp","enemy_11_poses":"art/enemy_11_poses.webp","enemy_12":"art/enemy_12.webp","enemy_12_extra":"art/enemy_12_extra.webp","enemy_12_poses":"art/enemy_12_poses.webp","enemy_13":"art/enemy_13.webp","enemy_13_extra":"art/enemy_13_extra.webp","enemy_13_poses":"art/enemy_13_poses.webp","enemy_14":"art/enemy_14.webp","enemy_14_extra":"art/enemy_14_extra.webp","enemy_14_poses":"art/enemy_14_poses.webp","enemy_15":"art/enemy_15.webp","enemy_15_extra":"art/enemy_15_extra.webp","enemy_15_poses":"art/enemy_15_poses.webp","enemy_16":"art/enemy_16.webp","enemy_16_extra":"art/enemy_16_extra.webp","enemy_16_poses":"art/enemy_16_poses.webp","enemy_17":"art/enemy_17.webp","enemy_17_extra":"art/enemy_17_extra.webp","enemy_17_poses":"art/enemy_17_poses.webp","enemy_18":"art/enemy_18.webp","enemy_18_extra":"art/enemy_18_extra.webp","enemy_18_poses":"art/enemy_18_poses.webp","enemy_19":"art/enemy_19.webp","enemy_19_extra":"art/enemy_19_extra.webp","enemy_19_poses":"art/enemy_19_poses.webp","enemy_1_extra":"art/enemy_1_extra.webp","enemy_1_poses":"art/enemy_1_poses.webp","enemy_2":"art/enemy_2.webp","enemy_20":"art/enemy_20.webp","enemy_20_extra":"art/enemy_20_extra.webp","enemy_20_poses":"art/enemy_20_poses.webp","enemy_21":"art/enemy_21.webp","enemy_21_extra":"art/enemy_21_extra.webp","enemy_21_poses":"art/enemy_21_poses.webp","enemy_22":"art/enemy_22.webp","enemy_22_extra":"art/enemy_22_extra.webp","enemy_22_poses":"art/enemy_22_poses.webp","enemy_23":"art/enemy_23.webp","enemy_23_extra":"art/enemy_23_extra.webp","enemy_23_poses":"art/enemy_23_poses.webp","enemy_24":"art/enemy_24.webp","enemy_24_extra":"art/enemy_24_extra.webp","enemy_24_poses":"art/enemy_24_poses.webp","enemy_25":"art/enemy_25.webp","enemy_25_extra":"art/enemy_25_extra.webp","enemy_25_poses":"art/enemy_25_poses.webp","enemy_26":"art/enemy_26.webp","enemy_26_extra":"art/enemy_26_extra.webp","enemy_26_poses":"art/enemy_26_poses.webp","enemy_27":"art/enemy_27.webp","enemy_27_extra":"art/enemy_27_extra.webp","enemy_27_poses":"art/enemy_27_poses.webp","enemy_2_extra":"art/enemy_2_extra.webp","enemy_2_poses":"art/enemy_2_poses.webp","enemy_3":"art/enemy_3.webp","enemy_3_extra":"art/enemy_3_extra.webp","enemy_3_poses":"art/enemy_3_poses.webp","enemy_4":"art/enemy_4.webp","enemy_4_extra":"art/enemy_4_extra.webp","enemy_4_poses":"art/enemy_4_poses.webp","enemy_5":"art/enemy_5.webp","enemy_5_extra":"art/enemy_5_extra.webp","enemy_5_poses":"art/enemy_5_poses.webp","enemy_6":"art/enemy_6.webp","enemy_6_extra":"art/enemy_6_extra.webp","enemy_6_poses":"art/enemy_6_poses.webp","enemy_7":"art/enemy_7.webp","enemy_7_extra":"art/enemy_7_extra.webp","enemy_7_poses":"art/enemy_7_poses.webp","enemy_8":"art/enemy_8.webp","enemy_8_extra":"art/enemy_8_extra.webp","enemy_8_poses":"art/enemy_8_poses.webp","enemy_9":"art/enemy_9.webp","enemy_9_extra":"art/enemy_9_extra.webp","enemy_9_poses":"art/enemy_9_poses.webp","fx":"art/fx.webp","gia-cat-luong_ascend":"art/gia-cat-luong_ascend.webp","gia-cat-luong_battle":"art/se-gia-cat-luong_battle.webp","gia-cat-luong_elite":"art/gia-cat-luong_elite.webp","gia-cat-luong_light":"art/gia-cat-luong_light.webp","gia-cat-luong_map":"art/gia-cat-luong_map.webp","gia-cat-luong_marshal":"art/gia-cat-luong_marshal.webp","gia-cat-luong_portrait":"art/gia-cat-luong_portrait.webp","gia-cat-luong_royal":"art/se-gia-cat-luong_royal.webp","gia-cat-luong_spirit":"art/gia-cat-luong_spirit.webp","gia-cat-luong_stand":"art/gia-cat-luong_stand.webp","gia-hu_ascend":"art/gia-hu_ascend.webp","gia-hu_battle":"art/se-gia-hu_battle.webp","gia-hu_elite":"art/gia-hu_elite.webp","gia-hu_light":"art/gia-hu_light.webp","gia-hu_map":"art/gia-hu_map.webp","gia-hu_marshal":"art/gia-hu_marshal.webp","gia-hu_portrait":"art/gia-hu_portrait.webp","gia-hu_royal":"art/se-gia-hu_royal.webp","gia-hu_spirit":"art/gia-hu_spirit.webp","gia-hu_stand":"art/gia-hu_stand.webp","guard":"art/guard.webp","ha-hau-don_ascend":"art/ha-hau-don_ascend.webp","ha-hau-don_battle":"art/se-ha-hau-don_battle.webp","ha-hau-don_elite":"art/ha-hau-don_elite.webp","ha-hau-don_light":"art/ha-hau-don_light.webp","ha-hau-don_map":"art/ha-hau-don_map.webp","ha-hau-don_marshal":"art/ha-hau-don_marshal.webp","ha-hau-don_portrait":"art/ha-hau-don_portrait.webp","ha-hau-don_royal":"art/se-ha-hau-don_royal.webp","ha-hau-don_spirit":"art/ha-hau-don_spirit.webp","ha-hau-don_stand":"art/ha-hau-don_stand.webp","ha-hau-uyen_ascend":"art/ha-hau-uyen_ascend.webp","ha-hau-uyen_battle":"art/se-ha-hau-uyen_battle.webp","ha-hau-uyen_elite":"art/ha-hau-uyen_elite.webp","ha-hau-uyen_light":"art/ha-hau-uyen_light.webp","ha-hau-uyen_map":"art/ha-hau-uyen_map.webp","ha-hau-uyen_marshal":"art/ha-hau-uyen_marshal.webp","ha-hau-uyen_portrait":"art/ha-hau-uyen_portrait.webp","ha-hau-uyen_royal":"art/se-ha-hau-uyen_royal.webp","ha-hau-uyen_spirit":"art/ha-hau-uyen_spirit.webp","ha-hau-uyen_stand":"art/ha-hau-uyen_stand.webp","hoa-da_ascend":"art/hoa-da_ascend.webp","hoa-da_battle":"art/se-hoa-da_battle.webp","hoa-da_elite":"art/hoa-da_elite.webp","hoa-da_light":"art/hoa-da_light.webp","hoa-da_map":"art/hoa-da_map.webp","hoa-da_marshal":"art/hoa-da_marshal.webp","hoa-da_portrait":"art/hoa-da_portrait.webp","hoa-da_royal":"art/se-hoa-da_royal.webp","hoa-da_spirit":"art/hoa-da_spirit.webp","hoa-da_stand":"art/hoa-da_stand.webp","hoang-nguyet-anh_ascend":"art/hoang-nguyet-anh_ascend.webp","hoang-nguyet-anh_battle":"art/se-hoang-nguyet-anh_battle.webp","hoang-nguyet-anh_elite":"art/hoang-nguyet-anh_elite.webp","hoang-nguyet-anh_light":"art/hoang-nguyet-anh_light.webp","hoang-nguyet-anh_map":"art/hoang-nguyet-anh_map.webp","hoang-nguyet-anh_marshal":"art/hoang-nguyet-anh_marshal.webp","hoang-nguyet-anh_portrait":"art/hoang-nguyet-anh_portrait.webp","hoang-nguyet-anh_royal":"art/se-hoang-nguyet-anh_royal.webp","hoang-nguyet-anh_spirit":"art/hoang-nguyet-anh_spirit.webp","hoang-nguyet-anh_stand":"art/hoang-nguyet-anh_stand.webp","hoang-trung_ascend":"art/hoang-trung_ascend.webp","hoang-trung_battle":"art/se-hoang-trung_battle.webp","hoang-trung_elite":"art/hoang-trung_elite.webp","hoang-trung_light":"art/hoang-trung_light.webp","hoang-trung_map":"art/hoang-trung_map.webp","hoang-trung_marshal":"art/hoang-trung_marshal.webp","hoang-trung_portrait":"art/hoang-trung_portrait.webp","hoang-trung_royal":"art/se-hoang-trung_royal.webp","hoang-trung_spirit":"art/hoang-trung_spirit.webp","hoang-trung_stand":"art/hoang-trung_stand.webp","hook":"art/hook.webp","hua-chu_ascend":"art/hua-chu_ascend.webp","hua-chu_battle":"art/se-hua-chu_battle.webp","hua-chu_elite":"art/hua-chu_elite.webp","hua-chu_light":"art/hua-chu_light.webp","hua-chu_map":"art/hua-chu_map.webp","hua-chu_marshal":"art/hua-chu_marshal.webp","hua-chu_portrait":"art/hua-chu_portrait.webp","hua-chu_royal":"art/se-hua-chu_royal.webp","hua-chu_spirit":"art/hua-chu_spirit.webp","hua-chu_stand":"art/hua-chu_stand.webp","khuong-duy_ascend":"art/khuong-duy_ascend.webp","khuong-duy_battle":"art/se-khuong-duy_battle.webp","khuong-duy_elite":"art/khuong-duy_elite.webp","khuong-duy_light":"art/khuong-duy_light.webp","khuong-duy_map":"art/khuong-duy_map.webp","khuong-duy_marshal":"art/khuong-duy_marshal.webp","khuong-duy_portrait":"art/khuong-duy_portrait.webp","khuong-duy_royal":"art/se-khuong-duy_royal.webp","khuong-duy_spirit":"art/khuong-duy_spirit.webp","khuong-duy_stand":"art/khuong-duy_stand.webp","lo-tuc_ascend":"art/lo-tuc_ascend.webp","lo-tuc_battle":"art/se-lo-tuc_battle.webp","lo-tuc_elite":"art/lo-tuc_elite.webp","lo-tuc_light":"art/lo-tuc_light.webp","lo-tuc_map":"art/lo-tuc_map.webp","lo-tuc_marshal":"art/lo-tuc_marshal.webp","lo-tuc_portrait":"art/lo-tuc_portrait.webp","lo-tuc_royal":"art/se-lo-tuc_royal.webp","lo-tuc_spirit":"art/lo-tuc_spirit.webp","lo-tuc_stand":"art/lo-tuc_stand.webp","lu-bo_ascend":"art/lu-bo_ascend.webp","lu-bo_battle":"art/se-lu-bo_battle.webp","lu-bo_elite":"art/lu-bo_elite.webp","lu-bo_light":"art/lu-bo_light.webp","lu-bo_map":"art/lu-bo_map.webp","lu-bo_marshal":"art/lu-bo_marshal.webp","lu-bo_portrait":"art/lu-bo_portrait.webp","lu-bo_royal":"art/se-lu-bo_royal.webp","lu-bo_spirit":"art/lu-bo_spirit.webp","lu-bo_stand":"art/lu-bo_stand.webp","lu-mong_ascend":"art/lu-mong_ascend.webp","lu-mong_battle":"art/se-lu-mong_battle.webp","lu-mong_elite":"art/lu-mong_elite.webp","lu-mong_light":"art/lu-mong_light.webp","lu-mong_map":"art/lu-mong_map.webp","lu-mong_marshal":"art/lu-mong_marshal.webp","lu-mong_portrait":"art/lu-mong_portrait.webp","lu-mong_royal":"art/se-lu-mong_royal.webp","lu-mong_spirit":"art/lu-mong_spirit.webp","lu-mong_stand":"art/lu-mong_stand.webp","luc-ton_ascend":"art/luc-ton_ascend.webp","luc-ton_battle":"art/se-luc-ton_battle.webp","luc-ton_elite":"art/luc-ton_elite.webp","luc-ton_light":"art/luc-ton_light.webp","luc-ton_map":"art/luc-ton_map.webp","luc-ton_marshal":"art/luc-ton_marshal.webp","luc-ton_portrait":"art/luc-ton_portrait.webp","luc-ton_royal":"art/se-luc-ton_royal.webp","luc-ton_spirit":"art/luc-ton_spirit.webp","luc-ton_stand":"art/luc-ton_stand.webp","luu-bi_ascend":"art/luu-bi_ascend.webp","luu-bi_battle":"art/se-luu-bi_battle.webp","luu-bi_elite":"art/luu-bi_elite.webp","luu-bi_light":"art/luu-bi_light.webp","luu-bi_map":"art/luu-bi_map.webp","luu-bi_marshal":"art/luu-bi_marshal.webp","luu-bi_portrait":"art/luu-bi_portrait.webp","luu-bi_royal":"art/se-luu-bi_royal.webp","luu-bi_spirit":"art/luu-bi_spirit.webp","luu-bi_stand":"art/luu-bi_stand.webp","ma-sieu_ascend":"art/ma-sieu_ascend.webp","ma-sieu_battle":"art/se-ma-sieu_battle.webp","ma-sieu_elite":"art/ma-sieu_elite.webp","ma-sieu_light":"art/ma-sieu_light.webp","ma-sieu_map":"art/ma-sieu_map.webp","ma-sieu_marshal":"art/ma-sieu_marshal.webp","ma-sieu_portrait":"art/ma-sieu_portrait.webp","ma-sieu_royal":"art/se-ma-sieu_royal.webp","ma-sieu_spirit":"art/ma-sieu_spirit.webp","ma-sieu_stand":"art/ma-sieu_stand.webp","manh-hoach_ascend":"art/manh-hoach_ascend.webp","manh-hoach_battle":"art/se-manh-hoach_battle.webp","manh-hoach_elite":"art/manh-hoach_elite.webp","manh-hoach_light":"art/manh-hoach_light.webp","manh-hoach_map":"art/manh-hoach_map.webp","manh-hoach_marshal":"art/manh-hoach_marshal.webp","manh-hoach_portrait":"art/manh-hoach_portrait.webp","manh-hoach_royal":"art/se-manh-hoach_royal.webp","manh-hoach_spirit":"art/manh-hoach_spirit.webp","manh-hoach_stand":"art/manh-hoach_stand.webp","nghiem-nhan_ascend":"art/nghiem-nhan_ascend.webp","nghiem-nhan_battle":"art/se-nghiem-nhan_battle.webp","nghiem-nhan_elite":"art/nghiem-nhan_elite.webp","nghiem-nhan_light":"art/nghiem-nhan_light.webp","nghiem-nhan_map":"art/nghiem-nhan_map.webp","nghiem-nhan_marshal":"art/nghiem-nhan_marshal.webp","nghiem-nhan_portrait":"art/nghiem-nhan_portrait.webp","nghiem-nhan_royal":"art/se-nghiem-nhan_royal.webp","nghiem-nhan_spirit":"art/nghiem-nhan_spirit.webp","nghiem-nhan_stand":"art/nghiem-nhan_stand.webp","nguy-dien_ascend":"art/nguy-dien_ascend.webp","nguy-dien_battle":"art/se-nguy-dien_battle.webp","nguy-dien_elite":"art/nguy-dien_elite.webp","nguy-dien_light":"art/nguy-dien_light.webp","nguy-dien_map":"art/nguy-dien_map.webp","nguy-dien_marshal":"art/nguy-dien_marshal.webp","nguy-dien_portrait":"art/nguy-dien_portrait.webp","nguy-dien_royal":"art/se-nguy-dien_royal.webp","nguy-dien_spirit":"art/nguy-dien_spirit.webp","nguy-dien_stand":"art/nguy-dien_stand.webp","nhan-luong_ascend":"art/nhan-luong_ascend.webp","nhan-luong_battle":"art/se-nhan-luong_battle.webp","nhan-luong_elite":"art/nhan-luong_elite.webp","nhan-luong_light":"art/nhan-luong_light.webp","nhan-luong_map":"art/nhan-luong_map.webp","nhan-luong_marshal":"art/nhan-luong_marshal.webp","nhan-luong_portrait":"art/nhan-luong_portrait.webp","nhan-luong_royal":"art/se-nhan-luong_royal.webp","nhan-luong_spirit":"art/nhan-luong_spirit.webp","nhan-luong_stand":"art/nhan-luong_stand.webp","phap-chinh_ascend":"art/phap-chinh_ascend.webp","phap-chinh_battle":"art/se-phap-chinh_battle.webp","phap-chinh_elite":"art/phap-chinh_elite.webp","phap-chinh_light":"art/phap-chinh_light.webp","phap-chinh_map":"art/phap-chinh_map.webp","phap-chinh_marshal":"art/phap-chinh_marshal.webp","phap-chinh_portrait":"art/phap-chinh_portrait.webp","phap-chinh_royal":"art/se-phap-chinh_royal.webp","phap-chinh_spirit":"art/phap-chinh_spirit.webp","phap-chinh_stand":"art/phap-chinh_stand.webp","quach-gia_ascend":"art/quach-gia_ascend.webp","quach-gia_battle":"art/se-quach-gia_battle.webp","quach-gia_elite":"art/quach-gia_elite.webp","quach-gia_light":"art/quach-gia_light.webp","quach-gia_map":"art/quach-gia_map.webp","quach-gia_marshal":"art/quach-gia_marshal.webp","quach-gia_portrait":"art/quach-gia_portrait.webp","quach-gia_royal":"art/se-quach-gia_royal.webp","quach-gia_spirit":"art/quach-gia_spirit.webp","quach-gia_stand":"art/quach-gia_stand.webp","quan-ngan-binh_ascend":"art/quan-ngan-binh_ascend.webp","quan-ngan-binh_battle":"art/se-quan-ngan-binh_battle.webp","quan-ngan-binh_elite":"art/quan-ngan-binh_elite.webp","quan-ngan-binh_light":"art/quan-ngan-binh_light.webp","quan-ngan-binh_map":"art/quan-ngan-binh_map.webp","quan-ngan-binh_marshal":"art/quan-ngan-binh_marshal.webp","quan-ngan-binh_portrait":"art/quan-ngan-binh_portrait.webp","quan-ngan-binh_royal":"art/se-quan-ngan-binh_royal.webp","quan-ngan-binh_spirit":"art/quan-ngan-binh_spirit.webp","quan-ngan-binh_stand":"art/quan-ngan-binh_stand.webp","quan-vu_ascend":"art/quan-vu_ascend.webp","quan-vu_battle":"art/se-quan-vu_battle.webp","quan-vu_divine":"art/quan-vu_divine.webp","quan-vu_divine_portrait":"art/quan-vu_divine_portrait.webp","quan-vu_elite":"art/quan-vu_elite.webp","quan-vu_light":"art/quan-vu_light.webp","quan-vu_map":"art/quan-vu_map.webp","quan-vu_marshal":"art/quan-vu_marshal.webp","quan-vu_portrait":"art/quan-vu_portrait.webp","quan-vu_royal":"art/se-quan-vu_royal.webp","quan-vu_spirit":"art/quan-vu_spirit.webp","quan-vu_stand":"art/quan-vu_stand.webp","spark":"art/spark.webp","tao-nhan_ascend":"art/tao-nhan_ascend.webp","tao-nhan_battle":"art/se-tao-nhan_battle.webp","tao-nhan_elite":"art/tao-nhan_elite.webp","tao-nhan_light":"art/tao-nhan_light.webp","tao-nhan_map":"art/tao-nhan_map.webp","tao-nhan_marshal":"art/tao-nhan_marshal.webp","tao-nhan_portrait":"art/tao-nhan_portrait.webp","tao-nhan_royal":"art/se-tao-nhan_royal.webp","tao-nhan_spirit":"art/tao-nhan_spirit.webp","tao-nhan_stand":"art/tao-nhan_stand.webp","tao-thao_ascend":"art/tao-thao_ascend.webp","tao-thao_battle":"art/se-tao-thao_battle.webp","tao-thao_elite":"art/tao-thao_elite.webp","tao-thao_light":"art/tao-thao_light.webp","tao-thao_map":"art/tao-thao_map.webp","tao-thao_marshal":"art/tao-thao_marshal.webp","tao-thao_portrait":"art/tao-thao_portrait.webp","tao-thao_royal":"art/se-tao-thao_royal.webp","tao-thao_spirit":"art/tao-thao_spirit.webp","tao-thao_stand":"art/tao-thao_stand.webp","thai-su-tu_ascend":"art/thai-su-tu_ascend.webp","thai-su-tu_battle":"art/se-thai-su-tu_battle.webp","thai-su-tu_elite":"art/thai-su-tu_elite.webp","thai-su-tu_light":"art/thai-su-tu_light.webp","thai-su-tu_map":"art/thai-su-tu_map.webp","thai-su-tu_marshal":"art/thai-su-tu_marshal.webp","thai-su-tu_portrait":"art/thai-su-tu_portrait.webp","thai-su-tu_royal":"art/se-thai-su-tu_royal.webp","thai-su-tu_spirit":"art/thai-su-tu_spirit.webp","thai-su-tu_stand":"art/thai-su-tu_stand.webp","thai-van-co_ascend":"art/thai-van-co_ascend.webp","thai-van-co_battle":"art/se-thai-van-co_battle.webp","thai-van-co_elite":"art/thai-van-co_elite.webp","thai-van-co_light":"art/thai-van-co_light.webp","thai-van-co_map":"art/thai-van-co_map.webp","thai-van-co_marshal":"art/thai-van-co_marshal.webp","thai-van-co_portrait":"art/thai-van-co_portrait.webp","thai-van-co_royal":"art/se-thai-van-co_royal.webp","thai-van-co_spirit":"art/thai-van-co_spirit.webp","thai-van-co_stand":"art/thai-van-co_stand.webp","tieu-kieu_ascend":"art/tieu-kieu_ascend.webp","tieu-kieu_battle":"art/se-tieu-kieu_battle.webp","tieu-kieu_elite":"art/tieu-kieu_elite.webp","tieu-kieu_light":"art/tieu-kieu_light.webp","tieu-kieu_map":"art/tieu-kieu_map.webp","tieu-kieu_marshal":"art/tieu-kieu_marshal.webp","tieu-kieu_portrait":"art/tieu-kieu_portrait.webp","tieu-kieu_royal":"art/se-tieu-kieu_royal.webp","tieu-kieu_spirit":"art/tieu-kieu_spirit.webp","tieu-kieu_stand":"art/tieu-kieu_stand.webp","tiles":"art/tiles.webp","ton-kien_ascend":"art/ton-kien_ascend.webp","ton-kien_battle":"art/se-ton-kien_battle.webp","ton-kien_elite":"art/ton-kien_elite.webp","ton-kien_light":"art/ton-kien_light.webp","ton-kien_map":"art/ton-kien_map.webp","ton-kien_marshal":"art/ton-kien_marshal.webp","ton-kien_portrait":"art/ton-kien_portrait.webp","ton-kien_royal":"art/se-ton-kien_royal.webp","ton-kien_spirit":"art/ton-kien_spirit.webp","ton-kien_stand":"art/ton-kien_stand.webp","ton-quyen_ascend":"art/ton-quyen_ascend.webp","ton-quyen_battle":"art/se-ton-quyen_battle.webp","ton-quyen_elite":"art/ton-quyen_elite.webp","ton-quyen_light":"art/ton-quyen_light.webp","ton-quyen_map":"art/ton-quyen_map.webp","ton-quyen_marshal":"art/ton-quyen_marshal.webp","ton-quyen_portrait":"art/ton-quyen_portrait.webp","ton-quyen_royal":"art/se-ton-quyen_royal.webp","ton-quyen_spirit":"art/ton-quyen_spirit.webp","ton-quyen_stand":"art/ton-quyen_stand.webp","ton-sach_ascend":"art/ton-sach_ascend.webp","ton-sach_battle":"art/se-ton-sach_battle.webp","ton-sach_elite":"art/ton-sach_elite.webp","ton-sach_light":"art/ton-sach_light.webp","ton-sach_map":"art/ton-sach_map.webp","ton-sach_marshal":"art/ton-sach_marshal.webp","ton-sach_portrait":"art/ton-sach_portrait.webp","ton-sach_royal":"art/se-ton-sach_royal.webp","ton-sach_spirit":"art/ton-sach_spirit.webp","ton-sach_stand":"art/ton-sach_stand.webp","ton-thuong-huong_ascend":"art/ton-thuong-huong_ascend.webp","ton-thuong-huong_battle":"art/se-ton-thuong-huong_battle.webp","ton-thuong-huong_elite":"art/ton-thuong-huong_elite.webp","ton-thuong-huong_light":"art/ton-thuong-huong_light.webp","ton-thuong-huong_map":"art/ton-thuong-huong_map.webp","ton-thuong-huong_marshal":"art/ton-thuong-huong_marshal.webp","ton-thuong-huong_portrait":"art/ton-thuong-huong_portrait.webp","ton-thuong-huong_royal":"art/se-ton-thuong-huong_royal.webp","ton-thuong-huong_spirit":"art/ton-thuong-huong_spirit.webp","ton-thuong-huong_stand":"art/ton-thuong-huong_stand.webp","tran-cung_ascend":"art/tran-cung_ascend.webp","tran-cung_battle":"art/se-tran-cung_battle.webp","tran-cung_elite":"art/tran-cung_elite.webp","tran-cung_light":"art/tran-cung_light.webp","tran-cung_map":"art/tran-cung_map.webp","tran-cung_marshal":"art/tran-cung_marshal.webp","tran-cung_portrait":"art/tran-cung_portrait.webp","tran-cung_royal":"art/se-tran-cung_royal.webp","tran-cung_spirit":"art/tran-cung_spirit.webp","tran-cung_stand":"art/tran-cung_stand.webp","trieu-van_ascend":"art/trieu-van_ascend.webp","trieu-van_battle":"art/se-trieu-van_battle.webp","trieu-van_elite":"art/trieu-van_elite.webp","trieu-van_light":"art/trieu-van_light.webp","trieu-van_map":"art/trieu-van_map.webp","trieu-van_marshal":"art/trieu-van_marshal.webp","trieu-van_portrait":"art/trieu-van_portrait.webp","trieu-van_royal":"art/se-trieu-van_royal.webp","trieu-van_spirit":"art/trieu-van_spirit.webp","trieu-van_stand":"art/trieu-van_stand.webp","truong-giac_ascend":"art/truong-giac_ascend.webp","truong-giac_battle":"art/se-truong-giac_battle.webp","truong-giac_elite":"art/truong-giac_elite.webp","truong-giac_light":"art/truong-giac_light.webp","truong-giac_map":"art/truong-giac_map.webp","truong-giac_marshal":"art/truong-giac_marshal.webp","truong-giac_portrait":"art/truong-giac_portrait.webp","truong-giac_royal":"art/se-truong-giac_royal.webp","truong-giac_spirit":"art/truong-giac_spirit.webp","truong-giac_stand":"art/truong-giac_stand.webp","truong-lieu_ascend":"art/truong-lieu_ascend.webp","truong-lieu_battle":"art/se-truong-lieu_battle.webp","truong-lieu_elite":"art/truong-lieu_elite.webp","truong-lieu_light":"art/truong-lieu_light.webp","truong-lieu_map":"art/truong-lieu_map.webp","truong-lieu_marshal":"art/truong-lieu_marshal.webp","truong-lieu_portrait":"art/truong-lieu_portrait.webp","truong-lieu_royal":"art/se-truong-lieu_royal.webp","truong-lieu_spirit":"art/truong-lieu_spirit.webp","truong-lieu_stand":"art/truong-lieu_stand.webp","truong-phi_ascend":"art/truong-phi_ascend.webp","truong-phi_battle":"art/se-truong-phi_battle.webp","truong-phi_elite":"art/truong-phi_elite.webp","truong-phi_light":"art/truong-phi_light.webp","truong-phi_map":"art/truong-phi_map.webp","truong-phi_marshal":"art/truong-phi_marshal.webp","truong-phi_portrait":"art/truong-phi_portrait.webp","truong-phi_royal":"art/se-truong-phi_royal.webp","truong-phi_spirit":"art/truong-phi_spirit.webp","truong-phi_stand":"art/truong-phi_stand.webp","tu-hoang_ascend":"art/tu-hoang_ascend.webp","tu-hoang_battle":"art/se-tu-hoang_battle.webp","tu-hoang_elite":"art/tu-hoang_elite.webp","tu-hoang_light":"art/tu-hoang_light.webp","tu-hoang_map":"art/tu-hoang_map.webp","tu-hoang_marshal":"art/tu-hoang_marshal.webp","tu-hoang_portrait":"art/tu-hoang_portrait.webp","tu-hoang_royal":"art/se-tu-hoang_royal.webp","tu-hoang_spirit":"art/tu-hoang_spirit.webp","tu-hoang_stand":"art/tu-hoang_stand.webp","tu-ma-y_ascend":"art/tu-ma-y_ascend.webp","tu-ma-y_battle":"art/se-tu-ma-y_battle.webp","tu-ma-y_elite":"art/tu-ma-y_elite.webp","tu-ma-y_light":"art/tu-ma-y_light.webp","tu-ma-y_map":"art/tu-ma-y_map.webp","tu-ma-y_marshal":"art/tu-ma-y_marshal.webp","tu-ma-y_portrait":"art/tu-ma-y_portrait.webp","tu-ma-y_royal":"art/se-tu-ma-y_royal.webp","tu-ma-y_spirit":"art/tu-ma-y_spirit.webp","tu-ma-y_stand":"art/tu-ma-y_stand.webp","tuan-uc_ascend":"art/tuan-uc_ascend.webp","tuan-uc_battle":"art/se-tuan-uc_battle.webp","tuan-uc_elite":"art/tuan-uc_elite.webp","tuan-uc_light":"art/tuan-uc_light.webp","tuan-uc_map":"art/tuan-uc_map.webp","tuan-uc_marshal":"art/tuan-uc_marshal.webp","tuan-uc_portrait":"art/tuan-uc_portrait.webp","tuan-uc_royal":"art/se-tuan-uc_royal.webp","tuan-uc_spirit":"art/tuan-uc_spirit.webp","tuan-uc_stand":"art/tuan-uc_stand.webp","van-xu_ascend":"art/van-xu_ascend.webp","van-xu_battle":"art/se-van-xu_battle.webp","van-xu_elite":"art/van-xu_elite.webp","van-xu_light":"art/van-xu_light.webp","van-xu_map":"art/van-xu_map.webp","van-xu_marshal":"art/van-xu_marshal.webp","van-xu_portrait":"art/van-xu_portrait.webp","van-xu_royal":"art/se-van-xu_royal.webp","van-xu_spirit":"art/van-xu_spirit.webp","van-xu_stand":"art/van-xu_stand.webp","vien-thieu_ascend":"art/vien-thieu_ascend.webp","vien-thieu_battle":"art/se-vien-thieu_battle.webp","vien-thieu_elite":"art/vien-thieu_elite.webp","vien-thieu_light":"art/vien-thieu_light.webp","vien-thieu_map":"art/vien-thieu_map.webp","vien-thieu_marshal":"art/vien-thieu_marshal.webp","vien-thieu_portrait":"art/vien-thieu_portrait.webp","vien-thieu_royal":"art/se-vien-thieu_royal.webp","vien-thieu_spirit":"art/vien-thieu_spirit.webp","vien-thieu_stand":"art/vien-thieu_stand.webp","vuong-di_ascend":"art/vuong-di_ascend.webp","vuong-di_battle":"art/se-vuong-di_battle.webp","vuong-di_elite":"art/vuong-di_elite.webp","vuong-di_light":"art/vuong-di_light.webp","vuong-di_map":"art/vuong-di_map.webp","vuong-di_marshal":"art/vuong-di_marshal.webp","vuong-di_portrait":"art/vuong-di_portrait.webp","vuong-di_royal":"art/se-vuong-di_royal.webp","vuong-di_spirit":"art/vuong-di_spirit.webp","vuong-di_stand":"art/vuong-di_stand.webp","theme0":"art/theme0.ogg","alt0":"art/alt0.mp3","theme1":"art/theme1.ogg","alt1":"art/alt1.mp3","theme2":"art/theme2.ogg","alt2":"art/alt2.mp3","theme3":"art/theme3.ogg","alt3":"art/alt3.mp3"};
 /* Tam Quốc • Canvas 2D. Tất cả mốc thời gian tính bằng mili giây. */
@@ -3832,12 +3833,63 @@ const statPack=(a         )=>Object.fromEntries(statKeys.map((k,i)=>[k,a[i]]))
 const extraWeapon=(id       ,name       ,stats         ,type='p',target='',cap=40,star=false,level=1)       =>({
  id:'wp_'+id,name,might:stats[0],weight:stats[1],hit:stats[2],crit:stats[3],min:stats[4],max:stats[5],type,effective:target?[target]:[],cap,uses:cap,star,level,kills:0,blessing:'',brave:false,immortal:false
 })
+
+/* Tiến trình binh khí: tướng mới cầm đồ thường, đồ tốt mua/rơi/rương theo hồi, binh khí chính ở mốc sau */
+function fam51(name){
+ const n=name||''
+ if(/Song Kiếm/.test(n))return'songkiem'
+ if(/Song Đao/.test(n))return'songdao'
+ if(/Song Luân/.test(n))return'songluan'
+ if(/Song Phiến/.test(n))return'songphien'
+ if(/Song Kích/.test(n))return'songkich'
+ if(/Cung/.test(n))return'cung'
+ if(/Nỏ/.test(n))return'no'
+ if(/Phủ|Chùy|Bổng|Quyền/.test(n))return'phu'
+ if(/Kích/.test(n))return'kich'
+ if(/Thương|Mâu/.test(n))return'thuong'
+ if(/Đao/.test(n))return'dao'
+ if(/Kiếm/.test(n))return'kiem'
+ if(/Phiến|Quạt/.test(n))return'phien'
+ if(/Thư|Quyển|Sách/.test(n))return'thu'
+ if(/Trượng/.test(n))return'truong'
+ return'ky'
+}
+const famNoun51={dao:'đao',kiem:'kiếm',songkiem:'song kiếm',songdao:'song đao',songluan:'song luân',songphien:'song phiến',songkich:'song kích',thuong:'thương',kich:'kích',cung:'cung',no:'nỏ',phu:'phủ',phien:'quạt lông',thu:'binh thư',truong:'trượng',ky:'pháp khí'}
+const famKind51={dao:'blade',kiem:'sword',songkiem:'w13',songdao:'w33',songluan:'w7',songphien:'w32',songkich:'w15',thuong:'spear',kich:'halberd',cung:'bow',no:'bow',phu:'axe',phien:'fan',thu:'book',truong:'staff',ky:'talisman'}
+function commonWeapon51(i,v,type,e){
+ const fam=fam51(ART[i].weapon)
+ const w=extraWeapon('common_'+i,famNoun51[fam][0].toUpperCase()+famNoun51[fam].slice(1)+' thường',[Math.max(4,v[0]-2),v[1],Math.min(97,v[2]+2),Math.max(0,v[3]-2),v[4],v[5]],type,e,40,false,1)
+ w.fam51=fam;w.tier51=0;return w
+}
+function nativeWeapon51(i){
+ const [cl,stats,skills,v,type,e]=unitRows[i]
+ const w=extraWeapon('native_'+i,ART[i].weapon,v,type,e,70,[0,2,12,16,11,10,31,35,39].includes(i),5)
+ w.brave=[7,13,17,55,68].includes(i);w.immortal=i===16
+ if(i===29)w.name='Phá Sơn Phủ'
+ w.fam51=fam51(w.name);w.tier51=5;w.art51=i;return w
+}
+const tierName51=['thường','thép','tinh cương','huyền thiết','thần binh']
+const tierPrice51=[0,180,380,650,1000]
+function tierWeapon51(fam,tier,base,type,e,uid){
+ const b=base||[7,5,88,4,1,1]
+ const w=extraWeapon(uid,famNoun51[fam][0].toUpperCase()+famNoun51[fam].slice(1)+' '+tierName51[tier],[Math.max(5,b[0]-2+tier),Math.max(2,b[1]-(tier>2?1:0)),Math.min(97,b[2]+2+tier),Math.max(0,b[3]-2+tier*2),b[4],b[5]],type||'p',e||'',40,false,Math.min(5,tier+1))
+ w.fam51=fam;w.tier51=tier;return w
+}
+function chapter51(){return Math.min(12,Math.max(...G.progress)+1)}
+function tierUnlock51(ch){return ch>=8?4:ch>=6?3:ch>=4?2:ch>=2?1:0}
+function joined51(u){
+ if(typeof loop373==='function'&&loop373(G)>=110)return true
+ const t=u.team;if(t<0)return false
+ const ch=cast37[t].findIndex(list=>list.includes(u.i))
+ return ch>=0&&ch<=G.progress[t]
+}
+function ownsNative51(u){return u.gear.some(w=>w.id==='wp_native_'+u.i)}
 function recruit(i       ,team       )     {
  let [cl,stats,skills,v,type,e]=unitRows[i],art=ART[i],hero=i<heroCount
  if([1,17,52].includes(i)){cl=5;stats=stats.slice();stats[8]=6}
- const wep=extraWeapon('native_'+i,art.weapon,v,type,e,hero?70:200,[0,2,12,16,11,10,31,35,39].includes(i),5)
- wep.brave=[7,13,17,55,68].includes(i);wep.immortal=i===16
- if(i===29)wep.name='Phá Sơn Phủ'
+ const wep=hero&&team>=0?commonWeapon51(i,v,type,e):extraWeapon('native_'+i,art.weapon,v,type,e,hero?70:200,[0,2,12,16,11,10,31,35,39].includes(i),5)
+ if(!(hero&&team>=0)){wep.brave=[7,13,17,55,68].includes(i);wep.immortal=i===16}
+ if(i===29&&!(hero&&team>=0))wep.name='Phá Sơn Phủ'
  const reserve=type==='m'?extraWeapon('fan_'+i,'Linh phù',[4,3,92,0,1,2],'m'):cl===3?extraWeapon('bow_'+i,'Cung gỗ',[5,3,92,1,2,2],'p','air'):extraWeapon('sword_'+i,'Kiếm sắt',[5,3,93,2,1,1])
  return {id:'unit_'+art.id.replaceAll('-','_'),name:art.name,i,team,side:+!hero,leader:R.some(f=>f.hero===i),cls:CL[cl].id,skills:skills?skills.split(' ').map(s=>'sk_'+s):[],gear:[wep,reserve],eq:0,shields:cl===2?[6,6]:[],amulet:i===80?1:0,lv:hero&&team>=0?1:hero?7:1,cap:20,exp:0,promoted:false,dead:false,life:stats[0],rage:0,pos:0,done:false,guard:false,boss:false,grounded:false,status:'',venom:0,...statPack(stats),growth:growthFor(i,cl,type)}
 }
@@ -5235,7 +5287,7 @@ function prepare(m       ,list         ){
    const u=recruit(i,-1);u.id+='_mob_'+B.units.length;u.boss=boss
    if(i===dragonIndex){u.lv=22;u.spd=Math.max(u.spd,12+wp(u).weight);u.mag=16;u.skills=['sk_ward'];u.hp+=G.hard?35:0}
    else{
-    scaleEnemy(u,rank,boss)
+    scaleEnemy(u,rank,boss);assignDrop51(u,boss)
     if(boss&&i<soldierIndex){u.str+=2;u.mag+=2;u.name=['Kỳ chủ','Đô úy','Nỏ thần','Pháp chủ','Lang vương','Kỵ soái','Long úy'][i-heroCount];u.mov=3}
    }
    place(u,p)
@@ -5474,11 +5526,11 @@ function skills383(){
  const shortWhy=w=>!w?'':/cấp 18/.test(w)?'Lv18':/Mở cấp 3/.test(w)?'Lv3':/chuyển chức/.test(w)?'Lv12':/cấp 6/.test(w)?'Lv6':/Hồi (\d+)/.test(w)?'Hồi '+w.match(/Hồi (\d+)/)[1]:/Thiếu/.test(w)?'Thiếu SK':w
  const tap=[1,2,3].map(t=>{
   const why=u.done?'Đã hành động':skillWhy51(u,t)
-  return btn(icon51(t===3?'ult':skillIcon51(skillName51(u,t)))+'<b>'+skillName51(u,t)+'</b>'+(why?'<small>'+shortWhy(why)+'</small>':''),'closeBox();chooseSkill51('+t+')',why?'':'act',!!why)
+  return btn(icon51(skillIcon51(skillName51(u,t),'',u.i))+'<b>'+skillName51(u,t)+'</b>'+(why?'<small>'+shortWhy(why)+'</small>':''),'closeBox();chooseSkill51('+t+')',why?'':'act',!!why)
  }).join('')
  const war=scroll340[u.i].map(s=>{
   const why=u.done?'Đã hành động':reason340(u,s)
-  return btn(icon51(skillIcon51(s.name,s.shape))+'<b>'+s.name+'</b>'+(why?'<small>'+shortWhy(why)+'</small>':''),'closeBox();choose340('+s.j+')',why?'':'act',!!why)
+  return btn(icon51(skillIcon51(s.name,s.shape,u.i))+'<b>'+s.name+'</b>'+(why?'<small>'+shortWhy(why)+'</small>':''),'closeBox();choose340('+s.j+')',why?'':'act',!!why)
  }).join('')
  box('Kỹ năng · '+u.name,'<div class="skillTab51">'+tap+war+'</div>')
 }
@@ -5595,7 +5647,7 @@ async function resolve340(u,s,p,cells,list){
    if(n<0)B.maxHit50=Math.max(B.maxHit50||0,-n)
    revive(v)
    if(!v.life){
-    B.kills++;killer373(u,v)
+    B.kills++;killer373(u,v);dropKill51(u,v)
     if(!u.side){
      killXp+=Math.max(20,45+2*(v.lv-u.lv))
      if(w){w.kills++;if(w.kills===35&&!w.blessing){w.blessing=rnd()<.5?'blue':'red';say(w.name+' thức tỉnh · '+(w.blessing==='blue'?'Sao xanh (Thánh Binh)':'Sao đỏ (Ma Binh)'))}}
@@ -5860,7 +5912,7 @@ function scaleEnemy(u     ,rank       ,boss=false){
 }
 function wave(i       ,p       ){
  let u=recruit(i,-1),m=B.map
- scaleEnemy(u,m.n+Number(m.kind==='side'));u.pos=p
+ scaleEnemy(u,m.n+Number(m.kind==='side'));assignDrop51(u,false);u.pos=p
  if(dark(m)&&(trait(u,'horse')||trait(u,'air'))){u.grounded=true;u.eq=1;u.mov=Math.min(u.mov,4);u.spd-=2;u.def-=2}
  return u
 }
@@ -5965,42 +6017,89 @@ const esc51=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'
 
 /* Icon vẽ tay sơn mài/vàng đồng — dùng chung skill + trang bị */
 function icon51(kind,sm){
+ if(typeof kind==='string'&&/^w\d+$/.test(kind)&&window.WEP51){
+  const A=window.WEP51,n=+kind.slice(1),p=[n%A.cols,Math.floor(n/A.cols)]
+  const x=p[0]/(A.cols-1)*100,y=p[1]/(A.rows-1)*100
+  return '<span class="ico51'+(sm?' sm':'')+'" style="background-image:url('+A.uri+');background-size:'+(A.cols*100)+'% '+(A.rows*100)+'%;background-position:'+x+'% '+y+'%"></span>'
+ }
  const A=window.ICON51; if(!A)return '<span class="ico51'+(sm?' sm':'')+'"></span>'
  const p=A.pos[kind]||A.pos.aura
  const x=A.cols>1?(p[0]/(A.cols-1)*100):0, y=A.rows>1?(p[1]/(A.rows-1)*100):0
  return '<span class="ico51'+(sm?' sm':'')+'" style="background-image:url('+A.uri+');background-size:'+(A.cols*100)+'% '+(A.rows*100)+'%;background-position:'+x+'% '+y+'%"></span>'
 }
-function skillIcon51(name,shape){
+function skillIcon51(name,shape,heroI){
  const s=(name||'')+' '+(shape||'')
- if(/Hổ|Mãnh Thú|Báo/.test(s))return 'tiger'
- if(/Phù|Chú|Nguyền/.test(s))return 'talisman'
- if(/Địa|Thổ|Sơn|Chấn|Động Đất/.test(s))return 'earth'
- if(/Ám|U Minh|Hắc|Ma |Quỷ|Mộng|Ảo/.test(s))return 'dark'
- if(/Vạn Tiễn|Mưa Tên|Loạn Tiễn/.test(s))return 'volley'
- if(/Trống|Cổ Vũ|Hiệu Lệnh/.test(s))return 'drum'
- if(/Phản|Nghịch/.test(s))return 'counter'
- if(/Thanh Tẩy|Giải|Tịnh/.test(s))return 'cleanse'
- if(/Triệu|Gọi|Viện/.test(s))return 'summon'
- if(/Long|Rồng/.test(s)&&!/Đao/.test(s))return 'dragon'
- if(/Hỏa|Hoả|Liệt|Viêm|Xích|Hồng Liên|Đốt|F/.test(s)&&!/Hàn|Băng/.test(s))return 'fire'
- if(/Băng|Hàn|Tuyết|Sương|Thủy|Thuỷ|Hải|Giang|Lạc Thủy/.test(s))return 'ice'
- if(/Lôi|Sét|Điện|Thiên Lôi/.test(s))return 'bolt'
- if(/Hồi|Y |Dược|Cứu|Phục Mệnh|Nhân Đức|An Tuất|Hộ Quân|Tiếp/.test(s))return 'heal'
- if(/Thuẫn|Khiên|Hộ|Trấn|Cố Thủ|Thiết Bích|Kim Thân/.test(s))return 'shield'
+ /* Binh khí trong tên chiêu phải ra đúng hình binh khí đó */
+ if(/Song Kiếm|Liên Kiếm/.test(s))return /Sương|Hàn|Băng/.test(s)?'w49':'w13'
+ if(/Song Đao|Song Sát/.test(s))return 'w33'
+ if(/Song Luân/.test(s))return 'w7'
+ if(/Song Phiến|Điệp Vũ|Điệp Nguyệt|Điệp Ảnh|Vạn Điệp|Đào Hoa/.test(s))return 'w32'
+ if(/Song Kích/.test(s))return 'w15'
+ if(/Liêm Xích|Câu Liêm/.test(s))return 'w16'
+ if(/Ngọc Tiêu|Lạc Thần|Kinh Hồng/.test(s))return 'w19'
+ if(/Hồ Già|Tứ Huyền|Văn Cơ/.test(s))return 'w54'
+ if(/Kim Châm|Thanh Nang|Hồ Lô|Ma Phí/.test(s))return 'w26'
+ if(/Phi Nhận|Liệt Nhận/.test(s))return 'w27'
+ if(/Nộ Quyền|Băng Quyền|Thiết Quyền/.test(s))return 'w37'
+ if(/Liên Châu|Bát Nỗ|Cơ Nỏ/.test(s))return 'w40'
  if(/Tiễn|Cung|Xạ|Nỏ/.test(s))return 'bow'
- if(/Thương|Kích|Mâu/.test(s))return 'spear'
- if(/Quạt|Phiến|Phong|Trận Đồ|Bát Trận|Kế|Mưu|Thư|Phù|Ấn|Nguyệt|U Minh|Mộng|Ảo/.test(s))return 'fan'
- if(/Đao|Trảm|Kiếm|Phá|Cuồng|Nộ|Vô Song|Long/.test(s))return 'blade'
+ if(/Phủ/.test(s))return 'axe'
+ if(/Kích/.test(s))return 'halberd'
+ if(/Thương|Mâu/.test(s))return 'spear'
+ if(/Đao|Trảm/.test(s))return 'blade'
+ if(/Kiếm/.test(s))return 'sword'
+ if(/Phiến|Quạt/.test(s))return /Hàn|Băng/.test(s)?'w35':'fan'
+ if(/Lôi|Sét|Điện/.test(s))return 'bolt'
+ if(/Hỏa|Hoả|Phần|Liệt Diệm|Viêm|Xích Bích|Hồng Liên|Đốt|Phượng/.test(s))return 'fire'
+ if(/Băng|Hàn|Sương|Tuyết/.test(s))return 'ice'
+ if(/Thủy|Thuỷ|Giang|Lãng|Hải|Triều|Lạc Thủy|Độ Giang|Xuất Thủy/.test(s))return 'ice'
+ if(/Hổ/.test(s))return 'tiger'
+ if(/Long|Rồng/.test(s))return 'dragon'
+ if(/Ưng/.test(s))return 'bow'
+ if(/Kỵ|Mã/.test(s))return 'spear'
+ if(/Hồi|Nhân Đức|Tế Thế|An Bang|An Tuất|Tiếp Sức|Cứu/.test(s))return 'heal'
+ if(/Khiên|Thuẫn|Hộ Chủ|Hộ Quân|Cố Thủ|Thiết Bích|Bát Môn|Thủ Thành|Bất Khuất|Kim Thân/.test(s))return 'shield'
+ if(/Trống|Hiệu Lệnh|Quân Uy|Minh Ước|Chiến Cổ|Triều Trận|Hội Quân/.test(s))return 'drum'
+ if(/Phù|Ấn|Chú|Nguyền/.test(s))return 'talisman'
+ if(/Trận Đồ|Liên Hoàn Kế|Kỳ Mưu|Mưu|Mặc|Binh Thư|Ly Gián|Định Cục|Định Quân/.test(s))return 'book'
+ if(/Ám|U Minh|Hắc|Ma |Quỷ|Mộng|Ảo|Độc|Ly Gián|Loạn/.test(s))return 'dark'
+ if(/Địa|Thổ|Sơn|Nhạc|Chấn|Bạt Sơn|Nứt Đất/.test(s))return 'earth'
+ if(/Phản|Nghịch/.test(s))return 'counter'
+ if(/Thanh Tẩy|Giải|Tịnh|Thanh Tâm/.test(s))return 'cleanse'
+ if(/Triệu|Gọi|Viện|Nghĩa Tòng/.test(s))return 'summon'
+ if(/Vạn Tiễn|Mưa Tên/.test(s))return 'volley'
+ if(/Phong|Gió|Đông Phong|Xuân Phong/.test(s))return 'fan'
+ if(/Nguyệt/.test(s))return 'dark'
+ if(shape==='I')return 'fire'
+ if(shape==='B')return 'ice'
+ if(shape==='T')return 'bolt'
+ if(shape==='R')return 'volley'
+ if(shape==='P')return 'bow'
+ if(shape==='H')return 'heal'
+ if(shape==='U')return 'dark'
+ if(shape==='L')return 'spear'
+ if(heroI!=null&&ART[heroI])return famKind51[fam51(ART[heroI].weapon)]||'aura'
  return 'aura'
 }
-function gearIcon51(w){
+function gearIcon51(w,u){
+ if(w&&typeof w==='object'){
+  if(w.art51!=null)return 'w'+w.art51
+  const m=/^wp_native_(\d+)$/.exec(w.id||'')
+  if(m&&+m[1]<56)return 'w'+m[1]
+  if(w.fam51)return famKind51[w.fam51]||'sword'
+ }
  const s=(w?.name||w||'')+''
+ if(/Song Kiếm/.test(s))return 'w13'
+ if(/Song Đao/.test(s))return 'w33'
+ if(/Song Luân/.test(s))return 'w7'
+ if(/Song Phiến/.test(s))return 'w32'
+ if(/Song Kích/.test(s))return 'w15'
  if(/Cung|Nỏ|Tiễn/.test(s))return 'bow'
  if(/Thương|Mâu/.test(s))return 'spear'
  if(/Kích/.test(s))return 'halberd'
- if(/Phủ|Rìu/.test(s))return 'axe'
- if(/Quạt|Phiến/.test(s))return 'fan'
- if(/Thư|Sách|Binh Pháp/.test(s))return 'book'
+ if(/Phủ|Rìu|Chùy|Bổng/.test(s))return 'axe'
+ if(/Phiến|Quạt/.test(s))return 'fan'
+ if(/Thư|Sách|Quyển|Binh Pháp/.test(s))return 'book'
  if(/Trượng|Pháp/.test(s))return 'staff'
  if(/Đao/.test(s))return 'blade'
  return 'sword'
@@ -6024,9 +6123,35 @@ function itemIcon51(k,name){
 }
 
 function lootPush51(title,items,who){ if(!B||!items?.length)return; (B.lootQ51??=[]).push({title,items,who:who||''}); save() }
-function lootShow51(ev){ return new Promise(res=>{ const el=document.createElement('div');el.className='loot51';el.id='loot51';el.setAttribute('role','dialog');el.setAttribute('aria-label',ev.title);el.innerHTML='<div class="card51"><h3>'+esc51(ev.title)+'</h3>'+(ev.who?'<div class="who51">'+esc51(ev.who)+' nhận được</div>':'')+ev.items.map(it=>'<div class="item51"><div class="icon51">'+icon51(window.ICON51?.pos[it.icon]?it.icon:itemIcon51('',it.name))+'</div><div><b>'+esc51(it.name)+(it.qty>1?' × '+it.qty:'')+'</b>'+(it.desc?'<small>'+esc51(it.desc)+'</small>':'')+'</div></div>').join('')+'<button type="button">Nhận</button></div>';document.body.append(el);const btn=el.querySelector('button');btn.focus();btn.onclick=()=>{el.remove();res()} }) }
+function lootShow51(ev){ return new Promise(res=>{ const el=document.createElement('div');el.className='loot51';el.id='loot51';el.setAttribute('role','dialog');el.setAttribute('aria-label',ev.title);el.innerHTML='<div class="card51"><h3>'+esc51(ev.title)+'</h3>'+(ev.who?'<div class="who51">'+esc51(ev.who)+' nhận được</div>':'')+ev.items.map(it=>'<div class="item51"><div class="icon51">'+icon51(window.ICON51?.pos[it.icon]||/^w\d+$/.test(it.icon||'')?it.icon:itemIcon51('',it.name))+'</div><div><b>'+esc51(it.name)+(it.qty>1?' × '+it.qty:'')+'</b>'+(it.desc?'<small>'+esc51(it.desc)+'</small>':'')+'</div></div>').join('')+'<button type="button">Nhận</button></div>';document.body.append(el);const btn=el.querySelector('button');btn.focus();btn.onclick=()=>{el.remove();res()} }) }
 async function lootFlush51(){ if(lootBusy51||!B?.lootQ51?.length)return; lootBusy51=true; try{ while(B?.lootQ51?.length&&screen==='fight'){ await lootShow51(B.lootQ51[0]); B.lootQ51.shift(); save() } }finally{lootBusy51=false} }
 window.lootPush51=lootPush51;window.lootFlush51=lootFlush51
+function mapChapter51(){const m=B?.map;return m?.kind==='story'?m.n+1:chapter51()}
+function assignDrop51(u,boss){
+ if(!u.side||u.i===dragonIndex||B?.rogue50)return
+ const ch=mapChapter51()
+ const tier=ch>=8?4:ch>=6?3:ch>=4?2:1
+ if(boss){u.drop51={tier:Math.min(4,tier+1),boss:true};return}
+ if(((B.units.length*7+(B.map.seed||0))%5)===0)u.drop51={tier}
+}
+function giveDropWeapon51(a,tier,source){
+ const ch=mapChapter51()
+ if(ch>=7&&a.i<heroCount&&!ownsNative51(a)&&a.gear.length<5){
+  const w=nativeWeapon51(a.i);a.gear.push(w);forgeJade(a)
+  say(a.name+' nhận binh khí chính '+w.name)
+  lootPush51(source,[{icon:'w'+a.i,name:w.name,qty:1,desc:'Binh khí chính của '+a.name+' · Lực '+w.might+' · Trúng '+w.hit+' · Chí mạng '+w.crit+' · Bền '+w.uses+'/'+w.cap+'.'}],a.name)
+  return
+ }
+ const fam=fam51(ART[a.i].weapon),base=unitRows[a.i][3]
+ const w=tierWeapon51(fam,tier,base,unitRows[a.i][4],unitRows[a.i][5],'loot_'+a.i+'_'+B.turn+'_'+B.kills+'_'+tier)
+ if(a.gear.length>=5){B.loot+=120;say(a.name+' túi đầy, đổi '+w.name+' thành 120 vàng');lootPush51(source,[{icon:'gold',name:'Vàng',qty:120,desc:'Túi binh khí đầy nên đổi '+w.name+' thành vàng.'}],a.name);return}
+ a.gear.push(w);say(a.name+' nhận '+w.name)
+ lootPush51(source,[{icon:famKind51[fam],name:w.name,qty:1,desc:'Binh khí '+tierName51[tier]+' · Lực '+w.might+' · Trúng '+w.hit+' · Chí mạng '+w.crit+' · Bền '+w.uses+'/'+w.cap+'.'}],a.name)
+}
+function dropKill51(a,d){
+ if(!a||a.side||!d?.drop51||d.dropDone||d.life>0)return
+ d.dropDone=true;giveDropWeapon51(a,d.drop51.tier,'Địch rơi đồ')
+}
 function forgeJade(u     ){
  if(u.i!==0||!u.promoted||u.side)return
  const w=u.gear.find(v=>v.id==='wp_native_0')
@@ -6124,7 +6249,7 @@ function attack(a     ,d     ,extra=false,counter=false,skill=0){
  if(d.side&&d.boss)track36()
  if(skill&&hit&&damage>0&&a.i<heroCount)signature(a,d)
  if(!d.life){
-  if(d.side){B.kills++;killer373(a,d)}
+  if(d.side){B.kills++;killer373(a,d);dropKill51(a,d)}
   w.kills++;if(w.kills===35&&!w.blessing){w.blessing=rnd()<.5?'blue':'red';say(w.name+' thức tỉnh · '+(w.blessing==='blue'?'Sao xanh (Thánh Binh)':'Sao đỏ (Ma Binh)'))}
   if(!a.side&&has(a,'steal')&&!d.boss&&d.i>=heroCount&&d.i<bossIndex&&d.i!==dragonIndex&&!wp(d).star&&!wp(d).brave){ B.loot+=30;const lootItems51=[{icon:'🪙',name:'Vàng',qty:30,desc:'Đoạt binh · Thu vào kho quân khi thắng trận.'}];if(wp(d).min===1&&wp(d).max===1&&wp(d).type===a.gear[0].type&&wp(d).level<=a.wlv&&a.gear.length<5){const got51={...wp(d),id:'wp_loot_'+a.i+'_'+[2,3,4].find(k=>!a.gear.some(w=>w.id==='wp_loot_'+a.i+'_'+k)),cap:28,uses:28};a.gear.push(got51);lootItems51.push({icon:'⚔️',name:got51.name,qty:1,desc:'Vũ khí dự phòng · Lực '+got51.might+' · Trúng '+got51.hit+' · Chí mạng '+got51.crit+' · Bền 28/28.'});say(a.name+' đoạt '+got51.name+' từ '+d.name)}say(a.name+' đoạt 30 vàng từ '+d.name);lootPush51('Địch rơi đồ',lootItems51,a.name) }
   window.V5?.onKill?.(a,d)
@@ -6349,7 +6474,7 @@ function landing(u     ){
  }
  if(t===11&&!G.flags[flag(m,'chest')]&&(has(u,'lock')||G.bag.key>0)){
   if(!has(u,'lock'))G.bag.key--
-  G.flags[flag(m,'chest')]=true;B.loot+=150;G.bag.herb++;B.tiles[p]=dark(m)?12:0;say(u.name+' mở rương · 150 vàng và 1 thuốc');lootPush51('Mở rương',[{icon:'🪙',name:'Vàng',qty:150,desc:'Thu vào kho quân khi thắng trận.'},{icon:'🌿',name:'Kim sang dược',qty:1,desc:'Hồi 20 máu trong trận.'}],u.name)
+  G.flags[flag(m,'chest')]=true;B.loot+=150;G.bag.herb++;B.tiles[p]=dark(m)?12:0;say(u.name+' mở rương · 150 vàng và 1 thuốc');lootPush51('Mở rương',[{icon:'gold',name:'Vàng',qty:150,desc:'Thu vào kho quân khi thắng trận.'},{icon:'herb',name:'Kim sang dược',qty:1,desc:'Hồi 20 máu trong trận.'}],u.name);giveDropWeapon51(u,mapChapter51()>=6?3:mapChapter51()>=4?2:1,'Mở rương')
  }
  if(t===10&&!G.flags[flag(m,'altar')]){
   G.flags[flag(m,'altar')]=true;const s=SK.map((_,k)=>SK[(m.seed+k)%SK.length]).find(s=>!u.skills.includes(s.id)&&!u.bench?.includes(s.id))
@@ -7193,9 +7318,29 @@ function meet(i,j){
 }
 function market(){
  const items=IT.filter(t=>t.price&&t.id!=='it_clean'&&(t.id!=='it_revive'||G.tower>=1))
- box('Quân nhu · '+G.gold+' vàng',`<div class="stack">${items.map(t=>{let k=t.id.slice(3);return `<div class="between box market51">${icon51(itemIcon51(k,t.name))}<div class="grow"><b>${t.name} × ${G.bag[k]}</b><p class="muted">${t.desc}</p></div>${btn('<span class="coin">'+t.price+'</span>',"buy('"+k+"')",'',G.gold<t.price)}</div>`}).join('')}<p class="muted">Dùng vật phẩm trong Quân phổ, hoặc ghé Lò Rèn để rèn và khắc ấn vũ khí.</p></div>`)
+ const ch=chapter51(),tier=tierUnlock51(ch)
+ const fams=[...new Set(G.army.filter(joined51).map(u=>fam51(ART[u.i].weapon)))]
+ const tierRows=tier?fams.map(f=>{const w=tierWeapon51(f,tier,[8,5,88,5,1,1]);return `<div class="between box market51">${icon51(famKind51[f])}<div class="grow"><b>${w.name}</b><p class="muted">Binh khí ${tierName51[tier]} · mở từ Hồi ${[0,2,4,6,8][tier]} · chọn tướng nhận khi mua</p></div>${btn('<span class="coin">'+tierPrice51[tier]+'</span>',"buyWeapon51('"+f+"',"+tier+")",'',G.gold<tierPrice51[tier])}</div>`}).join(''):'<p class="muted">Hồi 1 Quân nhu chỉ có binh khí thường. Từ Hồi 2 mở binh khí thép, Hồi 4 tinh cương, Hồi 6 huyền thiết, Hồi 8 thần binh và binh khí chính của tướng.</p>'
+ const nativeRows=ch>=8?G.army.filter(u=>joined51(u)&&!ownsNative51(u)).map(u=>`<div class="between box market51">${icon51('w'+u.i)}<div class="grow"><b>${ART[u.i].weapon}</b><p class="muted">Binh khí chính của ${u.name}</p></div>${btn('<span class="coin">850</span>',"buyNative51("+u.i+")",'',G.gold<850||u.gear.length>=5)}</div>`).join(''):''
+ box('Quân nhu · '+G.gold+' vàng',`<div class="stack"><b class="label">Binh khí · Hồi ${ch}</b>${tierRows}${nativeRows?'<b class="label">Binh khí chính · từ Hồi 8</b>'+nativeRows:''}<b class="label">Vật phẩm</b>${items.map(t=>{let k=t.id.slice(3);return `<div class="between box market51">${icon51(itemIcon51(k,t.name))}<div class="grow"><b>${t.name} × ${G.bag[k]}</b><p class="muted">${t.desc}</p></div>${btn('<span class="coin">'+t.price+'</span>',"buy('"+k+"')",'',G.gold<t.price)}</div>`}).join('')}<p class="muted">Địch có dấu ◆ mang binh khí, hạ là rơi. Rương chứa binh khí tốt dần theo hồi; từ Hồi 7 rương/boss cho binh khí chính của tướng mở/hạ. Dùng vật phẩm trong Quân phổ, ghé Lò Rèn để rèn và khắc ấn.</p></div>`)
 }
 function buy(k){let t=IT.find(t=>t.id==='it_'+k);if(G.gold<t.price)return;G.gold-=t.price;G.bag[k]++;let s=dlg.scrollTop;camp(G.route);market();dlg.scrollTop=s}
+function buyWeapon51(fam,tier){
+ const price=tierPrice51[tier];if(G.gold<price)return
+ const heroes=G.army.filter(u=>joined51(u)&&fam51(ART[u.i].weapon)===fam)
+ box('Chọn tướng nhận binh khí','<div class="stack">'+heroes.map(u=>btn(icon51('w'+u.i,true)+' '+u.name+' · đang cầm '+wp(u).name,"giveWeapon51("+u.i+",'"+fam+"',"+tier+")",'poi',u.gear.length>=5)).join('')+btn('Quay lại Quân nhu','market()','gold')+'</div>')
+}
+function giveWeapon51(i,fam,tier){
+ const u=G.army[i],price=tierPrice51[tier]
+ if(!u||G.gold<price||u.gear.length>=5)return
+ const base=unitRows[i][3]
+ const w=tierWeapon51(fam,tier,base,unitRows[i][4],unitRows[i][5],'shop_'+i+'_'+tier+'_'+G.rng)
+ G.gold-=price;u.gear.push(w);u.eq=u.gear.length-1;save();camp(G.route);market()
+}
+function buyNative51(i){
+ const u=G.army[i];if(!u||G.gold<850||ownsNative51(u)||u.gear.length>=5)return
+ G.gold-=850;u.gear.push(nativeWeapon51(i));u.eq=u.gear.length-1;forgeJade(u);save();camp(G.route);market()
+}
 function armyList(tab=G.route){
  box('Quân phổ · 56 tướng','<div class="stack"><div class="between">'+btn('◆ Xem nội tại','book35('+tab+')','mini')+'<small>★ Đã chuyển chức</small></div><div class="tabs4">'+R.map((t,k)=>btn(t.short,'armyList('+k+')',k===tab?'act':'')).join('')+'</div><div class="tiles">'+G.army.filter(u=>u.team===tab).map(u=>card(u,'inspect('+u.i+')',false,u.dead?'Tử trận':'Cấp '+u.lv+(u.promoted?' ★':''))).join('')+'</div></div>',true)
 }
@@ -7236,10 +7381,10 @@ function skillRows51(u){
  const critScale=j=>['Bấm chủ động trong trận thay đòn thường: tốn '+skillCost51[j+1]+' sĩ khí · hồi chiêu '+skillCd51[j+1]+' lượt · tầm vũ khí '+w.min+'–'+w.max+' ô',
   'Sát thương = (Công ×2 − Thủ/Kháng phép địch) × '+(100+bonus)+'% (gồm sát thương kỹ năng vũ khí '+w.crit+'%'+(killBonus(w)?' + mạng hạ địch +'+killBonus(w)+'%':'')+(has(u,'edge')?' + Sát ý 8%':'')+')',
   'Đòn này vẫn có '+u.skl+'% − May địch ÷ 2 chí mạng riêng, khi chí mạng sát thương ×1,5']
- rows.push({icon:skillIcon51(art.skill),name:art.skill,sub:'Kỹ năng 1 · 20 sĩ khí',lock:u.lv<3?'Mở cấp 3':'',desc:art.description,scale:critScale(0)})
- rows.push({icon:skillIcon51(art.animations.burst.title),name:art.animations.burst.title,sub:'Tuyệt kỹ · 35 sĩ khí',lock:!u.promoted?'Mở khi chuyển chức cấp 12':'',desc:art.animations.burst.description,scale:critScale(1)})
+ rows.push({icon:skillIcon51(art.skill,'',u.i),name:art.skill,sub:'Kỹ năng 1 · 20 sĩ khí',lock:u.lv<3?'Mở cấp 3':'',desc:art.description,scale:critScale(0)})
+ rows.push({icon:skillIcon51(art.animations.burst.title,'',u.i),name:art.animations.burst.title,sub:'Tuyệt kỹ · 35 sĩ khí',lock:!u.promoted?'Mở khi chuyển chức cấp 12':'',desc:art.animations.burst.description,scale:critScale(1)})
  const m=art.animations.master
- rows.push({icon:'ult',name:m.title,sub:'Thần kỹ · 50 sĩ khí',lock:!(u.promoted&&u.lv>=18)?'Mở cấp 18 sau chuyển chức':'',desc:m.description+' '+signatures[u.i],scale:critScale(2).concat(['Hiệu ứng riêng: '+signatures[u.i]])})
+ rows.push({icon:skillIcon51(m.title,'',u.i),name:m.title,sub:'Thần kỹ · 50 sĩ khí',lock:!(u.promoted&&u.lv>=18)?'Mở cấp 18 sau chuyển chức':'',desc:m.description+' '+signatures[u.i],scale:critScale(2).concat(['Hiệu ứng riêng: '+signatures[u.i]])})
  scroll340[u.i].forEach(s=>{
   const power=(magic||['I','T','B','U'].includes(s.shape)?u.mag:u.str)+7+(u.path380===1?3:0)
   const cost=window.V5?.skillCost&&B?V5.skillCost(u,s):s.cost
@@ -7248,10 +7393,10 @@ function skillRows51(u){
   if(!s.ally)scale.push('Sát thương mỗi mục tiêu ≈ '+Math.ceil(power*(s.j?1.32:1)*(s.e==='x'?1:.77))+' − Thủ/Kháng phép địch × 0,68 (lực chiêu '+power+' = '+(magic||['I','T','B','U'].includes(s.shape)?'Phép ':'Sức ')+(magic||['I','T','B','U'].includes(s.shape)?u.mag:u.str)+' + 7'+(u.path380===1?' + Võ Thánh 3':'')+', hệ số '+(s.j?'1,32':'1')+(s.e==='x'?'':' × 0,77')+')')
   else if('hc'.includes(s.e))scale.push('Hồi máu mỗi đồng đội: '+Math.round(7+u.mag*.7+5*s.j)+' HP = 7 + Phép × 0,7 ('+Math.round(u.mag*.7)+')'+(s.j?' + 5':''))
   scale.push('Hiệu ứng: '+s.effect+('advbsw'.includes(s.e)?' trong 2 lượt':'')+'; hạ địch nhận EXP theo cấp địch, không hạ địch nhận 20 EXP (3 lần đầu mỗi trận)')
-  rows.push({icon:skillIcon51(s.name,s.shape),name:s.name,sub:'Chiến kỹ '+(s.j+1)+' · '+cost+' sĩ khí',lock:s.j&&!u.promoted?'Mở khi chuyển chức':!s.j&&u.lv<6&&!u.promoted?'Mở cấp 6':'',desc:s.effect+('advbsw'.includes(s.e)?' trong 2 lượt':'')+' · '+s.zone+'.',scale})
+  rows.push({icon:skillIcon51(s.name,s.shape,u.i),name:s.name,sub:'Chiến kỹ '+(s.j+1)+' · '+cost+' sĩ khí',lock:s.j&&!u.promoted?'Mở khi chuyển chức':!s.j&&u.lv<6&&!u.promoted?'Mở cấp 6':'',desc:s.effect+('advbsw'.includes(s.e)?' trong 2 lượt':'')+' · '+s.zone+'.',scale})
  })
  const z=native35(u)
- if(z)rows.push({icon:'passive',name:z[0],sub:'Nội tại độc quyền'+(u.lv>=24?' · Thức tỉnh':''),desc:explain35(u).replace(/<[^>]+>/g,''),scale:['Hiệu lực từ cấp 1 khi '+z[3],'Mức hiện tại: +'+z[2]+(u.lv>=24?' (đã Thức tỉnh ×1,5)':' · cấp 24 Thức tỉnh tăng thành +'+Math.ceil(z[2]*1.5))]})
+ if(z)rows.push({icon:skillIcon51(z[0],'',u.i),name:z[0],sub:'Nội tại độc quyền'+(u.lv>=24?' · Thức tỉnh':''),desc:explain35(u).replace(/<[^>]+>/g,''),scale:['Hiệu lực từ cấp 1 khi '+z[3],'Mức hiện tại: +'+z[2]+(u.lv>=24?' (đã Thức tỉnh ×1,5)':' · cấp 24 Thức tỉnh tăng thành +'+Math.ceil(z[2]*1.5))]})
  u.skills.map(k=>SK.find(s=>s.id===k)).filter(Boolean).forEach(s=>rows.push({icon:'passive',name:s.name,sub:'Bị động',lock:u.lv<6&&!u.promoted?'Mở cấp 6':'',desc:s.desc,scale:['Hiệu lực thường trực từ cấp 6 khi điều kiện trong mô tả thỏa mãn.']}))
  const pals=G?G.army.filter(v=>bonded(u,v)):[]
  rows.push({icon:'bond',name:'Duyên hỗ trợ',sub:pals.length?pals.map(v=>v.name).join(', '):'Chưa có',desc:pals.length?'Đồng đội hợp duyên: '+pals.map(v=>v.name).join(', ')+'.':'Chưa có đồng đội hợp duyên.',scale:['Mỗi đồng đội hợp duyên trong 3 ô: +5 Trúng và +5 Né (cộng dồn từng người)']})
@@ -7266,7 +7411,7 @@ function skillDetail51(i,n){
 
 function inspect(i){
  const u=B?B.units[i]:G.army[i],c=job(u),w=wp(u),m=!u.side&&ART[u.i].animations.master
- const gear=u.gear.map((v,n)=>btn(icon51(gearIcon51(v))+`<div class="grow">${wk(v)} · ${v.uses}/${v.cap}<br><small>${v.type==='m'?'Phép':'Vật lý'} ${v.might+(v.forge50||0)} · Nặng ${Math.max(0,v.weight-((v.forge50||0)>=3?1:0))} · Trúng ${v.hit+(v.forge50||0)*3} · Sát thương kỹ năng +${v.crit+killBonus(v)+((v.forge50||0)>=5?10:0)}% · Tầm ${v.min}–${v.max} · ${v.kills} mạng${v.brave?' · Liên kích':''}${v.immortal?' · Hồi sinh 1 lần/trận':''}${v.effective.length?' · Khắc '+({horse:'kỵ binh',armor:'giáp',air:'phi kỵ',beast:'thú',dragon:'rồng'})[v.effective[0]]:''}</small></div>`,'equip('+i+','+n+')','poi '+(n===u.eq?'act':''),!!(B&&(u.side||u.done||locked||u.grounded&&!footWeapon(v)||!v.uses||other||u!==selected||B.map.kind==='end'&&u.leader))||v.level>u.wlv)).join('')
+ const gear=u.gear.map((v,n)=>btn(icon51(gearIcon51(v,u))+`<div class="grow">${wk(v)} · ${v.uses}/${v.cap}<br><small>${v.type==='m'?'Phép':'Vật lý'} ${v.might+(v.forge50||0)} · Nặng ${Math.max(0,v.weight-((v.forge50||0)>=3?1:0))} · Trúng ${v.hit+(v.forge50||0)*3} · Sát thương kỹ năng +${v.crit+killBonus(v)+((v.forge50||0)>=5?10:0)}% · Tầm ${v.min}–${v.max} · ${v.kills} mạng${v.brave?' · Liên kích':''}${v.immortal?' · Hồi sinh 1 lần/trận':''}${v.effective.length?' · Khắc '+({horse:'kỵ binh',armor:'giáp',air:'phi kỵ',beast:'thú',dragon:'rồng'})[v.effective[0]]:''}</small></div>`,'equip('+i+','+n+')','poi '+(n===u.eq?'act':''),!!(B&&(u.side||u.done||locked||u.grounded&&!footWeapon(v)||!v.uses||other||u!==selected||B.map.kind==='end'&&u.leader))||v.level>u.wlv)).join('')
  const bag=B||u.dead?'':IT.filter(t=>!['herb','key','revive'].includes(t.id.slice(3))).map(t=>{const k=t.id.slice(3);return btn(icon51(itemIcon51(k,t.name),true)+' '+(k==='seal'&&m?'Chuyển chức · '+m.rank:t.name)+(k==='clean'?' · 180 vàng':' ×'+G.bag[k]),"useItem("+i+",'"+k+"')",'mini',!itemOK(u,k)||(!G.bag[k]&&k!=='clean'),t.desc)}).join('')
  const chips={def:(shield(u)?'+'+shield(u):'')+(u.relic50==='than_quy'?'+2':''),mov:u.relic50==='thanh_long'?'+1':'',str:u.relic50==='ma_than'?'+2':''}
  const statRows=statKeys.map((k,j)=>'<div class="fe51stat"><span>'+statVN[j]+'</span>'+(chips[k]?'<span class="fe51chip">'+chips[k]+'</span>':'')+'<b>'+u[k]+'</b></div>').join('')
@@ -7278,13 +7423,13 @@ function inspect(i){
  <div class="fe51head"><div class="fe51name">${u.leader?'★ ':''}${u.name}</div><div class="fe51lv">LV <b>${u.lv}</b>/${u.cap}</div>
  <div class="fe51hp">HP <b>${u.life}</b> / ${u.hp}</div><div class="fe51title">${faction} · ${rank}</div>
  <div class="fe51exp"><span>EXP</span><div class="fe51expbar"><i style="width:${u.lv>=u.cap?100:u.exp}%"></i></div><span>${u.lv>=u.cap?'MAX':u.exp+'/100'}</span></div></div>
- ${(()=>{const wt=icon51(gearIcon51(w),true)+' '+wk(w)+' · '+w.uses+'/'+w.cap;const fs=wt.length>40?9:wt.length>34?12:wt.length>28?13:14;return '<button type="button" class="fe51weapon" style="font-size:'+fs+'px" onclick="document.getElementById(\'gear51\')?.scrollIntoView({behavior:\'smooth\',block:\'center\'})">'+wt+'</button>'})()}
+ ${(()=>{const wt=icon51(gearIcon51(w,u),true)+' '+wk(w)+' · '+w.uses+'/'+w.cap;const fs=wt.length>40?9:wt.length>34?12:wt.length>28?13:14;return '<button type="button" class="fe51weapon" style="font-size:'+fs+'px" onclick="document.getElementById(\'gear51\')?.scrollIntoView({behavior:\'smooth\',block:\'center\'})">'+wt+'</button>'})()}
  <div class="fe51cutin">${u.i<heroCount?'<img alt="" src="'+artUrl(ART[u.i].path+(u.i===0&&u.promoted?'_divine_portrait':'_portrait'))+'">':portrait(u.i,'fe51img')}<div class="fe51rank">${rank}</div></div>
  <div class="fe51main"><div class="fe51stats">${statRows}</div>
  <div class="fe51skills">${skillRows}</div></div>
  <div class="fe51derived"><span>Công <b>${atk}</b></span><span>Trúng gốc <b>${w.hit+(w.forge50||0)*3+(w.blessing==='blue'?10:0)+3*u.skl+(has(u,'eagle')?12:0)}</b></span><span>Né gốc <b>${Math.max(0,speed(u)*2)+u.lck+(has(u,'wind')?12:0)}</b></span><span>Chí mạng <b>${critRate382(u)}%</b></span><span>Tốc đánh <b>${speed(u)}</b></span><span>Khiên <b>${u.shields.length}/4</b></span><span>Bùa <b>×${u.amulet}</b></span></div>
  ${u.side?lore36(u):path380(u)}
- <div class="stack" id="gear51"><b class="label">Vũ khí · Chọn để đổi</b>${gear}</div>
+ <div class="stack" id="gear51"><b class="label">Vũ khí · Chọn để đổi</b>${u.side&&u.drop51&&!u.dropDone?'<p class="warm">◆ Đang mang binh khí '+tierName51[u.drop51.tier]+' — hạ để rơi đồ.</p>':''}${!u.side&&u.i<heroCount&&!ownsNative51(u)?'<p class="muted">Binh khí chính: <b>'+ART[u.i].weapon+'</b> — Quân nhu từ Hồi 8 (850 vàng), rương/boss từ Hồi 7.</p>':''}${gear}</div>
  ${!B&&!u.dead?'<div class="actions">'+(window.V5?.openBlacksmith?btn('⚒ Rèn / Khắc Ấn','V5.openBlacksmith('+i+')','act mini'):'')+(window.V5?.openRelics?btn('✦ Linh Ấn','V5.openRelics('+i+')','act mini'):'')+'</div>':''}
  <div class="actions">${!B?u.gear.map((v,n)=>v.id.startsWith('wp_loot_')?btn('Bán '+v.name+' · 15 vàng','sellLoot('+i+','+n+')','mini'):'').join(''):''}</div>
  ${!B&&u.bench?.length?'<b>Kỹ năng dự bị · Chọn để đổi</b><div class="actions">'+u.bench.map((id,k)=>btn(SK.find(t=>t.id===id).name,'swapTrait('+i+','+k+')','mini')).join('')+'</div>':''}
@@ -7324,7 +7469,7 @@ function guide(){
  <p>Tỷ lệ chí mạng bằng SKL người đánh trừ một nửa LCK mục tiêu. Không giới hạn trần 99 sát thương (tối đa 999). Khi chiến kỹ kết liễu địch, tướng nhận đủ EXP hạ gục và cộng điểm mạng cho vũ khí.</p>
  <h3>Lò Rèn, Khắc Ấn & Ma Binh / Thánh Binh</h3><p>Thắng trận thưởng Tinh Thiết (⚒). Dùng Vàng và Tinh Thiết tại Lò Rèn để cường hóa vũ khí từ +1 đến +5 (+1 Công, +3 Trúng mỗi cấp; +3 giảm 1 Nặng; +5 thêm +10% sát thương kỹ năng), hoặc Khắc Ấn (Hỏa Văn, Huyết Ấn, Tật Phong, Phá Giáp, Cuồng Nộ). Vũ khí tích lũy sát thương kỹ năng từ mạng thứ 16 và thức tỉnh ở mạng 35 thành Sao Xanh (Thánh Binh: +2 Công, +10 Trúng, +15% ST kỹ năng, vô hạn độ bền) hoặc Sao Đỏ (Ma Binh: +6 Công, +25% ST kỹ năng, xuyên 1 khiên, 12% phản phệ không gây tử vong).</p>
  <h3>10 Linh Ấn Thần Thú</h3><p>Hạ lần đầu mỗi Thần Thú sẽ mở Linh Ấn tương ứng (gắn tại mục Linh Ấn hoặc Chi tiết tướng) mang hiệu ứng độc nhất như Hồi sinh Niết bàn, Khiên Kim Nhân, Hút máu U Minh hay Thiên Lôi Bích Lân.</p>
- <h3>Cửu U Ma Tháp · Roguelite</h3><p>Chế độ chơi vô tận truy cập từ màn hình chính hoặc Doanh trại (lưu tách biệt, không ảnh hưởng chiến dịch chính). Tự do chọn 4 trong toàn bộ 56 danh tướng ở trạng thái Chuyển chức cấp 15, vượt các tầng 18×18, chọn 1 trong 3 Phúc Ấn sau mỗi tầng, có chế độ Thử Thách Ngày (Daily Seed) và xuất Thẻ Thành Tích PNG.</p>
+ <h3>Cửu U Ma Tháp · Roguelite</h3><p>Chế độ chơi vô tận truy cập từ màn hình chính hoặc Doanh trại (lưu tách biệt, không ảnh hưởng chiến dịch chính). Tự do chọn 4 trong toàn bộ 56 danh tướng ở trạng thái Chuyển chức cấp 15, cấp sẵn binh khí chính rèn +2 (chế độ riêng, không ảnh hưởng chính truyện), vượt các tầng 18×18, chọn 1 trong 3 Phúc Ấn sau mỗi tầng, có chế độ Thử Thách Ngày (Daily Seed) và xuất Thẻ Thành Tích PNG.</p>
  <h3>New Game+ (Vòng 110+) & Chân kết cục #4</h3><p>Sau khi hoàn thành Cửu U, có thể khởi hành Vòng mới (NG+): giữ nguyên Linh Ấn, vũ khí đã rèn/khắc ấn, Tinh Thiết và mở sẵn toàn bộ 56 tướng từ Hồi 1. Tại các trận gặp 4 anh em nhà họ Tạ (Hồi 6 Thục, Hồi 7 Ngô, Hồi 6 Ngụy, Hồi 8 Quần), đưa Chủ Soái đứng cạnh khi họ còn ≤ 40% HP để Trao Vật Chứng và cứu cả 4 người — mở khóa Chân kết cục #4 “Chuyến Đò Bình Minh”.</p>
  <h3>Điều khiển</h3><p>Chạm hoặc kéo bản đồ, chụm 2 ngón để thu phóng trên di động. Dùng nút Tướng kế để chuyển nhanh sang tướng chưa hành động. Trong Menu có nút tải ngoại tuyến chương kế (~8 MB), tùy chỉnh tốc độ và chế độ Dev (Diễn võ).</p></section>`,true)
 }
@@ -7767,6 +7912,7 @@ function paintUnit(g,u,t,move){
   g.fillStyle='#0d121d';g.fillRect(-30,27,60,9);g.fillStyle=b;g.fillRect(-28,29,Math.max(2,56*u.life/u.hp),5)
   if(u.fieldBuff&&buff340(u)){g.fillStyle=u.side?'#ff9662':'#70ffb1';g.font='bold 24px system-ui';g.textAlign='center';g.fillText(u.side?'↓':'↑',26,-19)}
   if(u.venom||u.status==='ice'){g.fillStyle=u.venom?'#9af359':'#8bfcff';g.fillRect(23,-32,10,10)}
+  if(u.side&&u.drop51&&!u.dropDone){g.fillStyle='#2a1c05f2';g.fillRect(14,-38,23,23);g.fillStyle='#ffd76a';g.font='bold 17px system-ui';g.textAlign='center';g.fillText('◆',25,-20)}
   if(u.rage===100){g.fillStyle=u.side?'#ff613e':'#ffe66c';g.fillRect(-27,35,54,3)}
   g.restore()
 }
@@ -8541,7 +8687,7 @@ function archive30(i=0,inBattle=false){
  box('Chuyện bên quân trướng · '+(i+1)+' / '+tales30.length,'<div class="stack">'+btn('▶ Nghe đối thoại','closeBox();talk51(window.__duet51,()=>archive30('+i+'))','gold')+'<div class="actions">'+btn('‹ Trước','archive30('+((i+35)%36)+')')+btn('Tiếp ›','archive30('+((i+1)%36)+')','gold')+'</div></div>')
 }
 
-Object.assign(window,{startBoard,skills383,skillHelp379,finale378,sheet375,showWarning36,book35,choose340,cast340,cancel340,plan50,zoom50,jump50,roster50,toggleMeter,togglePerformance,exportOld,archive30,rewind30,sellLoot,swapTrait,switchMusic,hunt,bossDemo,showcase,pickEnemy,pickDuel,setGroup,demonstrate,home,options,guide,resume,closeBox,exportSave,openSave,confirmRetreat,retreat,audioToggle,newGame,createGame,pickFirst,mode,camp,council,meet,rescue,world,forkWay,toggleParty,market,buy,armyList,inspect,skillDetail51,chooseSkill51,equip,useItem,launch,tap,journal,toggleAI,cycleScenes,pace,danger,askPass,pass,cancelMove,assist,strike,skipScene:()=>{skip=true}})
+Object.assign(window,{market,buy,buyWeapon51,giveWeapon51,buyNative51,startBoard,skills383,skillHelp379,finale378,sheet375,showWarning36,book35,choose340,cast340,cancel340,plan50,zoom50,jump50,roster50,toggleMeter,togglePerformance,exportOld,archive30,rewind30,sellLoot,swapTrait,switchMusic,hunt,bossDemo,showcase,pickEnemy,pickDuel,setGroup,demonstrate,home,options,guide,resume,closeBox,exportSave,openSave,confirmRetreat,retreat,audioToggle,newGame,createGame,pickFirst,mode,camp,council,meet,rescue,world,forkWay,toggleParty,market,buy,armyList,inspect,skillDetail51,chooseSkill51,equip,useItem,launch,tap,journal,toggleAI,cycleScenes,pace,danger,askPass,pass,cancelMove,assist,strike,skipScene:()=>{skip=true}})
 dlg.addEventListener('cancel',e=>{if(dlg.dataset.fixed==='1')e.preventDefault()})
 dlg.addEventListener('click',e=>{if(e.target===dlg&&dlg.dataset.fixed!=='1'){let b=dlg.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)closeBox()}})
 document.addEventListener('pointerdown',unlockSound,true)
@@ -8624,7 +8770,7 @@ window.__V5Bridge={
  heroCount,bossIndex,dragonIndex,encNames50,
  recruit,begin,copy,clamp,dist,x,y,xy,adj,grid,wp,wk,team,at,say,toast,box,closeBox,btn,portrait,card,
  lines37,forecast,lookup,reach,positions,scaleEnemy,forgeJade,promote,learn,loop373,won373,flag,chime,
- save,loadData,home,camp,inspect,options,chooseStart,intro373,startBoard,earn,expFlush51,lootPush51,lootFlush51,landing,refresh,focus50,zoom50,boardPaint,
+ save,loadData,home,camp,inspect,options,chooseStart,intro373,startBoard,earn,expFlush51,lootPush51,lootFlush51,nativeWeapon51,ownsNative51,market,skillIcon51,scroll340,innate35,exchange,dropKill51,landing,refresh,focus50,zoom50,boardPaint,
  visible50,ogg30,artUrl,images,img,restricted,$,root,dlg,syncMusic,releaseArt,onField,formation,open37,mainMap
 }
 window.V5?.init?.(window.__V5Bridge)
@@ -8639,7 +8785,7 @@ window.cacheArmy=async button=>{
   const reg=await Promise.race([navigator.serviceWorker.ready,new Promise((_,reject)=>setTimeout(reject,15000))])
   const c=await caches.open('tu-an-500-'+reg.scope)
   const skipExt=ogg30()?null:'.ogg'
-  const paths=['index.html','icons51.js','v5.js',...new Set(Object.values(SRC))].filter(p=>!skipExt||!p.endsWith(skipExt))
+  const paths=['index.html','icons51.js','weapons51.js','v5.js',...new Set(Object.values(SRC))].filter(p=>!skipExt||!p.endsWith(skipExt))
   let failed=0
   async function ensure(path){
    const req=new Request(new URL(path,reg.scope))

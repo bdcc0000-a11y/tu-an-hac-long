@@ -680,6 +680,8 @@
   if (u.path380 === 1) { u.str += 3; u.mag += 3 } else { u.hp += 6; u.def += 3 }
   E.forgeJade(u)
   E.learn(u, 'sk_edge')
+  // Ma Tháp là chế độ riêng: cấp sẵn binh khí chính rèn +2
+  if (E.nativeWeapon51) { u.gear[0] = E.nativeWeapon51(i); u.eq = 0 }
   if (u.gear[0]) { u.gear[0].forge50 = 2; u.gear[0].uses = u.gear[0].cap }
   u.life = u.hp; u.shields = [4]
   return u
@@ -1087,7 +1089,9 @@
    for (const k of E.statKeys) if (k !== 'mov') u[k] += Math.round(4 * u.growth[k] / 100)
    u.lv = 5; u.life = u.hp; u.scaled50 = true
    for (const pw of prev.gear) {
-    const tw = u.gear.find(x => x.id === pw.id)
+    let tw = u.gear.find(x => x.id === pw.id)
+    // NG+: giữ nguyên binh khí chính/đồ đã lấy ở vòng trước
+    if (!tw && (pw.id.startsWith('wp_native_') || pw.tier51 >= 3) && u.gear.length < 5) { tw = E.copy(pw); u.gear.push(tw) }
     if (tw) {
      if (pw.forge50) tw.forge50 = pw.forge50
      if (pw.enchant50) tw.enchant50 = pw.enchant50
@@ -1098,7 +1102,7 @@
   }
   E.setG(fresh); E.setB(null); E.setBase(null); E.closeBox(); E.save()
   E.camp(fresh.route)
-  E.toast('✦ Khởi hành Vòng ' + nextLoop + ' (New Game+) · Mở toàn bộ 56 tướng & giữ Linh Ấn + Vũ khí đã rèn!')
+  E.toast('✦ Khởi hành Vòng ' + nextLoop + ' (New Game+) · Mở toàn bộ 56 tướng, giữ Linh Ấn + binh khí chính/đồ tốt đã lấy!')
   return fresh
  }
 

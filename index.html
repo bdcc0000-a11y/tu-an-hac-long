@@ -4510,7 +4510,7 @@ function round37(){
   let cells=[u.pos,...adj(u.pos),...adj(u.pos).flatMap(adj)]
   let p=cells.find(p=>!at(p)&&cost(u,B.tiles[p])<99&&p!==B.keep)
   if(p==null){u.arrival++;continue}
-  u.pos=p;B.units.push(u);say(u.name+' xuất hiện ở '+(x(p)+1)+', '+(y(p)+1))
+  u.pos=p;B.units.push(u);stepSound51(u,0,B.tiles[p]);say(u.name+' xuất hiện ở '+(x(p)+1)+', '+(y(p)+1))
  }
  B.queues=B.queues.filter(v=>v.arrival>B.turn)
  if(k===38&&B.turn>=4)B.wards=[]
@@ -5202,7 +5202,7 @@ const has=(u,k)=>(u.side||u.lv>=6||u.promoted)&&u.skills.includes('sk_'+k)
 function basic380(u){return false}
 const skillCost51=[0,20,35,50],skillCd51=[0,3,4,5],skillLabel51=['','Kỹ năng 1','Tuyệt kỹ','Thần kỹ']
 let aimSkill51=0
-function skillName51(u,t){return t===1?ART[u.i].skill:t===2?ART[u.i].animations.burst.title:ART[u.i].animations.master.title}
+function skillName51(u,t){const a=ART[u.i];return t===1?a.skill:t===2?a.animations.burst?.title||a.skill+' · Tuyệt':a.animations.master?.title||a.skill+' · Thần'}
 function skillUnlock51(u,t){return u.i!==dragonIndex&&(t===1?u.lv>=3:t===2?(u.side?u.lv>=12:u.promoted):(u.side?u.lv>=18:u.promoted&&u.lv>=18))}
 function skillCdLeft51(u,t){return Math.max(0,(u.skillCD51?.[t-1]||0)-(B?.turn||1))}
 function skillReady51(u,t){return skillUnlock51(u,t)&&u.rage>=skillCost51[t]&&!skillCdLeft51(u,t)}
@@ -6510,11 +6510,11 @@ function nextRound(){
  if(B.wide&&B.turn<=B.map.limit)supply50()
  if(!B.scripted&&B.turn===2&&B.map.kind==='story'&&(B.map.r===0&&B.map.n===5||B.map.r===3&&B.map.n===7)){
    let p=(B.wide?adj(B.starts[0]).flatMap(adj):[0,77,33,44,22,66,11,55]).find(p=>!at(p)&&![3,5,13].includes(B.tiles[p]))
-   if(p!==undefined){let z=wave(61,p);z.id+='_ambush';z.pos=p;B.units.push(z);say('Phục binh! Ảnh kỵ chặn đường lui.')}
+   if(p!==undefined){let z=wave(61,p);z.id+='_ambush';z.pos=p;B.units.push(z);stepSound51(z,0,B.tiles[p]);stepSound51(z,1,B.tiles[p]);say('Phục binh! Ảnh kỵ chặn đường lui.')}
  }
  if(!B.wide&&B.map.goal==='hold'&&B.turn<=B.map.limit){
   let p=Array.from({length:H*2},(_,i)=>xy(W-1-Math.floor(i/H),(i+B.turn)%H)).find(p=>!at(p)&&![3,5,10,11,13,15].includes(B.tiles[p]))
-  if(p!==undefined){let z=wave(B.turn%2?64:68,p);z.id+='_wave_'+B.turn;z.pos=p;B.units.push(z);say('Địch tiếp viện ở sườn đông.')}
+  if(p!==undefined){let z=wave(B.turn%2?64:68,p);z.id+='_wave_'+B.turn;z.pos=p;B.units.push(z);stepSound51(z,0,B.tiles[p]);say('Địch tiếp viện ở sườn đông.')}
  }
  for(let boss of team(1).filter(v=>v.i>=bossIndex)){
    const it=tyrants[boss.i-bossIndex],distTo=(v     )=>dist(boss.pos,v.pos)
@@ -7046,32 +7046,74 @@ function tick51(p=0){
  }catch{}
 }
 function moveKind51(u){
- const j=job(u),id=j?.id||'',tr=j?.traits||[]
- if(id==='class_beast'||id==='class_dragon'||tr.includes('beast')||tr.includes('dragon')||(u.boss&&u.i>=58)||/Voi|Tượng|Thần thú/.test(u.name||''))return 'beast'
- if(id==='class_rider'||id==='class_wyvern'||tr.includes('horse')||tr.includes('air')||/Kỵ|Mã/.test(u.name||''))return 'horse'
- if(['class_bow','class_mage','class_medic'].includes(id))return 'light'
+ const j=job(u),id=j?.id||'',tr=j?.traits||[],name=u.name||''
+ if(u.i===dragonIndex||id==='class_dragon'||tr.includes('dragon')||/Hắc Long|Bích Lân Long/.test(name))return 'dragon'
+ if(u.i===72||u.i===79||/Tượng Binh|Cự Tượng|Voi/.test(name))return 'elephant'
+ if(u.i===75||/Xà Hậu/.test(name))return 'snake'
+ if(u.i===82||/Huyền Giáp Quy/.test(name))return 'turtle'
+ if(id==='class_wyvern'||tr.includes('air')||u.i===80||/Dực Điểu|Phi long kỵ/.test(name))return 'wing'
+ if(id==='class_beast'||tr.includes('beast')||[60,73,74,81].includes(u.i)||/U lang|Hỏa Khuyển|Kim Hổ|Bạch Hổ/.test(name))return 'beast'
+ if(/Dân|Mật sứ|Ngục tốt|Thái Văn Cơ/.test(name)&&u.side)return 'civil'
+ if((id==='class_rider'||tr.includes('horse'))&&!u.grounded)return 'horse'
+ if(id==='class_axe'||tr.includes('armor')||[57,66].includes(u.i)||u.grounded)return 'armor'
+ if(id==='class_bow')return 'bow'
+ if(id==='class_mage')return 'mage'
+ if(id==='class_medic')return 'medic'
+ if(id==='class_rogue')return 'rogue'
+ if(id==='class_lord')return 'lord'
  return 'foot'
 }
+function groundKind51(tile){
+ if(/Tuyết|Băng giá/.test(B?.map?.title||''))return 'snow'
+ return ({0:'grass',1:'grass',2:'dirt',3:'water',4:'forest',5:'rock',6:'stone',7:'dirt',8:'bridge',9:'bridge',10:'stone',11:'bridge',12:'stone',13:'stone',14:'stone',15:'stone'})[tile]||'dirt'
+}
 let noiseBuf51=null
-function stepSound51(u,n=0){
- const kind=moveKind51(u)
- window.__pace51.steps.push(kind)
+function stepSound51(u,n=0,tile){
+ const kind=moveKind51(u),ground=groundKind51(tile??B?.tiles?.[u.pos])
+ window.__pace51.steps.push(kind+':'+ground)
  if(!soundOn)return
  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()
-  if(!noiseBuf51){noiseBuf51=ac.createBuffer(1,ac.sampleRate*.3,ac.sampleRate);const d=noiseBuf51.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length)}
-  const conf={foot:[420,.075,.11,95],horse:[1500,.11,.07,150],beast:[180,.2,.3,52],light:[2400,.032,.06,0]}[kind]
-  const clop=(delay,pitch,gain)=>{
+  if(!noiseBuf51){noiseBuf51=ac.createBuffer(1,ac.sampleRate*.4,ac.sampleRate);const d=noiseBuf51.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length)}
+  // [lọc Hz, âm lượng, độ dài, tiếng thân Hz, kiểu lọc]
+  const conf={foot:[420,.075,.11,95,'lowpass'],lord:[520,.07,.12,105,'lowpass'],armor:[900,.06,.14,80,'bandpass'],bow:[2600,.034,.06,0,'highpass'],mage:[1500,.04,.1,170,'bandpass'],medic:[1800,.036,.08,0,'highpass'],rogue:[3200,.026,.05,0,'highpass'],civil:[700,.045,.1,85,'lowpass'],horse:[1500,.1,.07,150,'lowpass'],wing:[600,.055,.24,0,'bandpass'],beast:[300,.09,.13,70,'lowpass'],elephant:[150,.13,.3,44,'lowpass'],snake:[4200,.03,.26,0,'highpass'],turtle:[240,.09,.22,58,'lowpass'],dragon:[380,.1,.3,52,'bandpass']}[kind]||[420,.07,.11,95,'lowpass']
+  const gnd={grass:[900,.5,1.15],dirt:[500,.8,1],water:[1100,1,1.5],forest:[1300,.75,1.2],rock:[2100,.9,.8],stone:[2400,1,.75],bridge:[650,1.05,1.35],snow:[800,.85,1.6]}[ground]||[500,.8,1]
+  const panV=(n%2?.16:-.16)+(Math.random()*.06-.03)
+  const noise=(delay,pitch,gain,freq,dur,type)=>{
    const t=ac.currentTime+delay,src=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain()
-   src.buffer=noiseBuf51;src.playbackRate.value=pitch*(0.92+Math.random()*.16)
-   f.type=kind==='light'?'highpass':'lowpass';f.frequency.value=conf[0]*(0.9+Math.random()*.2)
-   g.gain.setValueAtTime(gain,t);g.gain.exponentialRampToValueAtTime(.0001,t+conf[2])
+   src.buffer=noiseBuf51;src.playbackRate.value=pitch*(0.9+Math.random()*.2)
+   f.type=type;f.frequency.value=freq*(0.88+Math.random()*.24);if(type==='bandpass')f.Q.value=kind==='wing'?.7:1.4
+   if(kind==='wing')f.frequency.exponentialRampToValueAtTime(freq*2.6,t+dur)
+   g.gain.setValueAtTime(gain,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur)
    let out=g
-   if(ac.createStereoPanner){const pan=ac.createStereoPanner();pan.pan.value=(n%2?.16:-.16);g.connect(pan);out=pan}
-   src.connect(f).connect(g);out.connect(ac.destination);src.start(t);src.stop(t+conf[2]+.03)
-   if(conf[3]){const o=ac.createOscillator(),og=ac.createGain();o.type='sine';o.frequency.setValueAtTime(conf[3]*pitch,t);o.frequency.exponentialRampToValueAtTime(conf[3]*.62,t+conf[2]);og.gain.setValueAtTime(gain*.85,t);og.gain.exponentialRampToValueAtTime(.0001,t+conf[2]);o.connect(og).connect(ac.destination);o.start(t);o.stop(t+conf[2]+.03)}
+   if(ac.createStereoPanner){const pan=ac.createStereoPanner();pan.pan.value=panV;g.connect(pan);out=pan}
+   src.connect(f).connect(g);out.connect(ac.destination);src.start(t);src.stop(t+dur+.03)
   }
-  if(kind==='horse'){clop(0,1,conf[1]);clop(.085,.88,conf[1]*.72)}
-  else clop(0,n%2?.94:1.04,conf[1]*(0.9+Math.random()*.2))
+  const tone=(delay,hz,gain,dur,type='sine')=>{
+   const t=ac.currentTime+delay,o=ac.createOscillator(),g=ac.createGain()
+   o.type=type;o.frequency.setValueAtTime(hz*(0.94+Math.random()*.12),t);o.frequency.exponentialRampToValueAtTime(Math.max(30,hz*.6),t+dur)
+   g.gain.setValueAtTime(gain,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur)
+   let out=g
+   if(ac.createStereoPanner){const pan=ac.createStereoPanner();pan.pan.value=panV;g.connect(pan);out=pan}
+   o.connect(g);out.connect(ac.destination);o.start(t);o.stop(t+dur+.03)
+  }
+  const step=(delay,pitch,gain)=>{
+   const dur=conf[2]*gnd[2]
+   noise(delay,pitch,gain*gnd[1],conf[0]*.55+gnd[0]*.45,dur,conf[4])
+   if(conf[3])tone(delay,conf[3]*pitch,gain*.8,dur)
+   if(kind==='armor'||kind==='lord'){tone(delay+.012,2350*pitch,gain*.32,.09,'triangle');tone(delay+.03,3170*pitch,gain*.18,.07,'triangle')}
+   if(kind==='mage')tone(delay,196*pitch,gain*.7,.12)
+   if(kind==='beast')noise(delay+.045,pitch*1.15,gain*.5,conf[0],dur*.7,'lowpass')
+   if(ground==='water'){noise(delay+.03,pitch*1.3,gain*.8,1600,.16,'bandpass');tone(delay+.05,720*pitch,gain*.25,.09)}
+   if(ground==='bridge')tone(delay,138*pitch,gain*.9,.18)
+   if(ground==='forest')noise(delay+.02,pitch*1.6,gain*.45,3400,.05,'highpass')
+   if(ground==='stone'||ground==='rock')tone(delay,1900*pitch,gain*.22,.05,'triangle')
+   if(ground==='snow')noise(delay+.04,pitch*.8,gain*.7,750,.2,'lowpass')
+   if(ground==='grass')noise(delay+.015,pitch*1.2,gain*.4,1900,.09,'highpass')
+  }
+  if(kind==='horse'){step(0,1,conf[1]);step(.085,.88,conf[1]*.72)}
+  else if(kind==='wing'){step(0,1,conf[1]);step(.13,.9,conf[1]*.6)}
+  else if(kind==='dragon'){step(0,1,conf[1]);step(.16,.85,conf[1]*.75)}
+  else step(0,n%2?.94:1.04,conf[1]*(0.9+Math.random()*.2))
  }catch{}
 }
 function prefs(){try{localStorage.setItem(saveID+'_cfg',JSON.stringify({targetFPS,showFps,rate,attackRate,scenes,soundOn,musicOn,cinemaVersion:2}))}catch{}}
@@ -7430,7 +7472,17 @@ function skillRows51(u){
  const hit0=w.hit+forge*3+(w.blessing==='blue'?10:0)+(w.enchant50==='wind'?8:0)+3*u.skl+(has(u,'eagle')?12:0)
  const bonus=basic380(u)?0:w.crit+killBonus(w)+(has(u,'edge')?8:0)+(w.blessing==='blue'?15:w.blessing==='red'?25:0)+(forge>=5?10:0)+(w.enchant50==='fury'?12:0)
  const rows=[]
+ const critScaleE=j=>['Địch tự bấm khi đủ sĩ khí: tốn '+skillCost51[j+1]+' sĩ khí · hồi chiêu '+skillCd51[j+1]+' lượt · tầm vũ khí '+w.min+'–'+w.max+' ô','Sát thương = (Công ×2 − Thủ/Kháng phép) × '+(100+bonus)+'%','Đòn này vẫn có chí mạng riêng theo Kỹ, khi chí mạng sát thương ×1,5']
  if(u.side){
+  const artE=ART[u.i]
+  if(artE?.skill&&u.i!==dragonIndex){
+   rows.push({icon:skillIcon51(artE.skill,'',u.i),name:artE.skill,sub:'Kỹ năng 1 · 20 sĩ khí',lock:u.lv<3?'Mở cấp 3':'',desc:u.i<heroCount?artE.description||'':'Chiêu chủ động của '+u.name+' bằng '+w.name+'.',scale:critScaleE(0)})
+   rows.push({icon:skillIcon51(artE.animations.burst?.title||artE.skill,'',u.i),name:u.i<heroCount?artE.animations.burst?.title||artE.skill+' · Tuyệt':artE.skill+' · Tuyệt',sub:'Tuyệt kỹ · 35 sĩ khí',lock:u.lv<12?'Mở cấp 12':'',desc:u.i<heroCount?artE.animations.burst?.description||'':'Tuyệt kỹ của '+u.name+'.',scale:critScaleE(1)})
+   rows.push({icon:skillIcon51(artE.animations.master?.title||artE.skill,'',u.i),name:artE.animations.master?.title||artE.skill+' · Thần',sub:'Thần kỹ · 50 sĩ khí',lock:u.lv<18?'Mở cấp 18':'',desc:u.i<heroCount?artE.animations.master?.description||'':'Thần kỹ của '+u.name+'.',scale:critScaleE(2)})
+  }
+  const sp=typeof spell36==='function'?spell36(u):null
+  if(sp)rows.push({icon:skillIcon51(sp[0],sp[1],u.i),name:sp[0],sub:'Chiêu niệm · báo vùng đỏ',desc:'Địch niệm chiêu, vùng đỏ hiện trước một lượt rồi giáng xuống; rời ô đỏ hoặc Giữ thế để giảm sát thương.',scale:['Sát thương theo Công/Phép của địch, Giữ thế giảm 4, tối thiểu 1.','Niệm xong địch mất hành động lượt đó.']})
+  if(scroll340[u.i])scroll340[u.i].forEach(s=>rows.push({icon:skillIcon51(s.name,s.shape,u.i),name:s.name,sub:'Chiến kỹ '+(s.j+1)+' · '+s.cost+' sĩ khí',lock:s.j&&u.lv<12?'Mở cấp 12':!s.j&&u.lv<6?'Mở cấp 6':'',desc:s.effect+' · '+s.zone+'.',scale:[s.zone+' · tiêu hao '+s.cost+' sĩ khí · hồi '+s.cd+' lượt']}))
   u.skills.map(k=>SK.find(s=>s.id===k)).filter(Boolean).forEach(s=>rows.push({icon:'passive',name:s.name,sub:'Bị động',desc:s.desc,scale:['Hiệu lực thường trực khi điều kiện trong mô tả thỏa mãn.']}))
   return rows
  }
@@ -7475,7 +7527,7 @@ function inspect(i){
  const magic=w.type==='m',atk=(magic?u.mag:u.str)+w.might+(w.forge50||0)+(w.blessing==='blue'?2:w.blessing==='red'?6:0)
  const rank=u.grounded?'Bộ binh':u.promoted?masterOf(u)?.rank||c.promoted:c.name
  const faction=u.side?'Hắc Đạo':(R[u.team]?.name||ART[u.i].faction)
- box('Chi tiết tướng',`<div class="fe51">
+ box(u.side?'Chi tiết địch':'Chi tiết tướng',`<div class="fe51">
  <div class="fe51head"><div class="fe51name">${u.leader?'★ ':''}${u.name}</div><div class="fe51lv">LV <b>${u.lv}</b>/${u.cap}</div>
  <div class="fe51hp">HP <b>${u.life}</b> / ${u.hp}</div><div class="fe51title">${faction} · ${rank}</div>
  <div class="fe51exp"><span>EXP</span><div class="fe51expbar"><i style="width:${u.lv>=u.cap?100:u.exp}%"></i></div><span>${u.lv>=u.cap?'MAX':u.exp+'/100'}</span></div></div>
@@ -7483,9 +7535,9 @@ function inspect(i){
  <div class="fe51cutin">${u.i<heroCount?'<img alt="" src="'+artUrl(ART[u.i].path+(u.i===0&&u.promoted?'_divine_portrait':'_portrait'))+'">':portrait(u.i,'fe51img')}<div class="fe51rank">${rank}</div></div>
  <div class="fe51main"><div class="fe51stats">${statRows}</div>
  <div class="fe51skills">${skillRows}</div></div>
- <div class="fe51derived"><span>Công <b>${atk}</b></span><span>Trúng gốc <b>${w.hit+(w.forge50||0)*3+(w.blessing==='blue'?10:0)+3*u.skl+(has(u,'eagle')?12:0)}</b></span><span>Né gốc <b>${Math.max(0,speed(u)*2)+u.lck+(has(u,'wind')?12:0)}</b></span><span>Chí mạng <b>${critRate382(u)}%</b></span><span>Tốc đánh <b>${speed(u)}</b></span><span>Khiên <b>${u.shields.length}/4</b></span><span>Bùa <b>×${u.amulet}</b></span></div>
+ <div class="fe51derived"><span>Công <b>${atk}</b></span><span>Trúng gốc <b>${w.hit+(w.forge50||0)*3+(w.blessing==='blue'?10:0)+3*u.skl+(has(u,'eagle')?12:0)}</b></span><span>Né gốc <b>${Math.max(0,speed(u)*2)+u.lck+(has(u,'wind')?12:0)}</b></span><span>Chí mạng <b>${critRate382(u)}%</b></span><span>Tốc đánh <b>${speed(u)}</b></span><span>Sĩ khí <b>${u.rage}%</b></span><span>Khiên <b>${u.shields.length}/4</b></span><span>Bùa <b>×${u.amulet}</b></span></div>
  ${u.side?lore36(u):path380(u)}
- <div class="stack" id="gear51"><b class="label">Vũ khí · Chọn để đổi</b>${u.side&&u.drop51&&!u.dropDone?'<p class="warm">◆ Đang mang binh khí '+tierName51[u.drop51.tier]+' — hạ để rơi đồ.</p>':''}${!u.side&&u.i<heroCount&&!ownsNative51(u)?'<p class="muted">Binh khí chính: <b>'+ART[u.i].weapon+'</b> — Quân nhu từ Hồi 8 (850 vàng), rương/boss từ Hồi 7.</p>':''}${gear}</div>
+ <div class="stack" id="gear51"><b class="label">${u.side?'Binh khí đang cầm':'Vũ khí · Chọn để đổi'}</b>${u.side&&u.drop51&&!u.dropDone?'<p class="warm">◆ Đang mang binh khí '+tierName51[u.drop51.tier]+' — hạ để rơi đồ.</p>':''}${!u.side&&u.i<heroCount&&!ownsNative51(u)?'<p class="muted">Binh khí chính: <b>'+ART[u.i].weapon+'</b> — Quân nhu từ Hồi 8 (850 vàng), rương/boss từ Hồi 7.</p>':''}${gear}</div>
  ${!B&&!u.dead?'<div class="actions">'+(window.V5?.openBlacksmith?btn('⚒ Rèn / Khắc Ấn','V5.openBlacksmith('+i+')','act mini'):'')+(window.V5?.openRelics?btn('✦ Linh Ấn','V5.openRelics('+i+')','act mini'):'')+'</div>':''}
  <div class="actions">${!B?u.gear.map((v,n)=>v.id.startsWith('wp_loot_')?btn('Bán '+v.name+' · 15 vàng','sellLoot('+i+','+n+')','mini'):'').join(''):''}</div>
  ${!B&&u.bench?.length?'<b>Kỹ năng dự bị · Chọn để đổi</b><div class="actions">'+u.bench.map((id,k)=>btn(SK.find(t=>t.id===id).name,'swapTrait('+i+','+k+')','mini')).join('')+'</div>':''}
@@ -7527,7 +7579,7 @@ function guide(){
  <h3>10 Linh Ấn Thần Thú</h3><p>Hạ lần đầu mỗi Thần Thú sẽ mở Linh Ấn tương ứng (gắn tại mục Linh Ấn hoặc Chi tiết tướng) mang hiệu ứng độc nhất như Hồi sinh Niết bàn, Khiên Kim Nhân, Hút máu U Minh hay Thiên Lôi Bích Lân.</p>
  <h3>Cửu U Ma Tháp · Roguelite</h3><p>Chế độ chơi vô tận truy cập từ màn hình chính hoặc Doanh trại (lưu tách biệt, không ảnh hưởng chiến dịch chính). Tự do chọn 4 trong toàn bộ 56 danh tướng ở trạng thái Chuyển chức cấp 15, cấp sẵn binh khí chính rèn +2 (chế độ riêng, không ảnh hưởng chính truyện), vượt các tầng 18×18, chọn 1 trong 3 Phúc Ấn sau mỗi tầng, có chế độ Thử Thách Ngày (Daily Seed) và xuất Thẻ Thành Tích PNG.</p>
  <h3>New Game+ (Vòng 110+) & Chân kết cục #4</h3><p>Sau khi hoàn thành Cửu U, có thể khởi hành Vòng mới (NG+): giữ nguyên Linh Ấn, vũ khí đã rèn/khắc ấn, Tinh Thiết và mở sẵn toàn bộ 56 tướng từ Hồi 1. Tại các trận gặp 4 anh em nhà họ Tạ (Hồi 6 Thục, Hồi 7 Ngô, Hồi 6 Ngụy, Hồi 8 Quần), đưa Chủ Soái đứng cạnh khi họ còn ≤ 40% HP để Trao Vật Chứng và cứu cả 4 người — mở khóa Chân kết cục #4 “Chuyến Đò Bình Minh”.</p>
- <h3>Điều khiển</h3><p>Chạm hoặc kéo bản đồ, chụm 2 ngón để thu phóng trên di động. Dùng nút Tướng kế để chuyển nhanh sang tướng chưa hành động. Trong Menu có nút tải ngoại tuyến chương kế (~8 MB), tùy chỉnh tốc độ và chế độ Dev (Diễn võ).</p></section>`,true)
+ <h3>Điều khiển</h3><p>Chạm tướng ta để điều khiển; chạm ra ngoài vạch di chuyển để hủy điều khiển; chạm tướng địch ngoài tầm để xem chi tiết địch (chỉ số, binh khí, đồ mang rơi, skill), địch trong tầm chạm để chọn mục tiêu đánh. Chạm hoặc kéo bản đồ, chụm 2 ngón để thu phóng trên di động. Dùng nút Tướng kế để chuyển nhanh sang tướng chưa hành động. Trong Menu có nút tải ngoại tuyến chương kế (~8 MB), tùy chỉnh tốc độ và chế độ Dev (Diễn võ).</p></section>`,true)
 }
 
 
@@ -8023,7 +8075,7 @@ async function moveUnit(u,path){
   boardPaint()
   let stepN51=-1;await tween(path.length*(autoplay?195:270)/rate,(progress,t)=>{
    const phase=progress*path.length,k=Math.min(path.length-1,Math.floor(phase)),f=phase-k
-    if(k!==stepN51){stepN51=k;stepSound51(u,k)}
+    if(k!==stepN51){stepN51=k;stepSound51(u,k,B.tiles[pts[k+1]])}
    const p=pts[k],q=pts[k+1]
    move.x=(x(p)+(x(q)-x(p))*f)*S+40
    move.y=(y(p)+(y(q)-y(p))*f)*S+40
@@ -8436,20 +8488,25 @@ function refresh(auto=false){
  updatePart('log',B.log.slice(-3).join('<br>'))
  hover(cursor)
 }
+function deselect51(){aim340=null;aimSkill51=0;selected=other=null;refresh()}
+function viewEnemy51(u){aim340=null;aimSkill51=0;other=null;selected=u;reveal=true;refresh();inspect(B.units.indexOf(u))}
 async function tap(p){
  if(restricted())return
  if(aiming340())return target340(p)
  let u=at(p)
- if(u&&!u.side){if(from!==null)cancelMove();selected=u;other=null;refresh();return}
- if(u?.side&&selected&&!selected.side&&!selected.done){
-  let a=positions(selected,u,reachMap)
-  if(!a.length){if(from!==null)return toast('Ngoài tầm. Hủy bước để di chuyển lại.');selected=u;other=null;reveal=true;refresh();return toast('Ngoài tầm. Đã hiện vùng uy hiếp của địch.')}
-  if(a[0]!==selected.pos)await moveTo(a[0])
-  other=u;refresh();warmDuel(selected,u);return
+ const controlling=selected&&!selected.side&&!selected.done
+ if(u&&!u.side){if(from!==null)cancelMove();aimSkill51=0;selected=u;other=null;refresh();return}
+ if(u?.side){
+  if(controlling){
+   let a=positions(selected,u,reachMap)
+   if(a.length){if(a[0]!==selected.pos)await moveTo(a[0]);other=u;refresh();warmDuel(selected,u);return}
+   if(from!==null)cancelMove()
+  }
+  viewEnemy51(u);return
  }
- if(u){selected=u;other=null;reveal=true;refresh();return}
- if(reachMap.has(p)&&from===null){await moveTo(p);refresh();return}
+ if(controlling&&from===null&&reachMap.has(p)){await moveTo(p);refresh();return}
  if(from!==null||other){cancelMove();return}
+ if(selected){deselect51();hover(p);return}
  hover(p)
 }
 async function moveTo(p){
@@ -8523,7 +8580,7 @@ async function aiAction(u){
  let {p,target}=order||attackPlan
  const distant=B.wide&&u.side&&!target&&(!team(0).some(v=>Math.min(dist(v.pos,u.pos),dist(v.pos,p))<=7)||(!visible50(u.pos)&&!visible50(p)))
  if(distant){
-  u.pos=p;u.done=true;u.guard=true
+  u.pos=p;u.done=true;u.guard=true;stepSound51(u,0,B.tiles[p]);stepSound51(u,1,B.tiles[p])
   return objective()
  }
  if(B.wide)focus50(u.pos,p)
@@ -8748,7 +8805,7 @@ function archive30(i=0,inBattle=false){
  box('Chuyện bên quân trướng · '+(i+1)+' / '+tales30.length,'<div class="stack">'+btn('▶ Nghe đối thoại','closeBox();talk51(window.__duet51,()=>archive30('+i+'))','gold')+'<div class="actions">'+btn('‹ Trước','archive30('+((i+35)%36)+')')+btn('Tiếp ›','archive30('+((i+1)%36)+')','gold')+'</div></div>')
 }
 
-window.__pace51.api={step:stepSound51,earn,expFlush51,pass,toggleAI,state:()=>({turn:B?.turn,phase:B?.phase,wide:!!B?.wide,foes:B?team(1).length:0,sel:selected?.name||null,rate,attackRate,autoplay}),unit0:()=>team(0)[0]}
+window.__pace51.api={step:stepSound51,earn,expFlush51,pass,toggleAI,state:()=>({turn:B?.turn,phase:B?.phase,wide:!!B?.wide,foes:B?team(1).length:0,sel:selected?.name||null,rate,attackRate,autoplay}),unit0:()=>team(0)[0],units:()=>B.units.map(u=>({name:u.name,side:u.side,pos:u.pos,i:u.i,cls:u.cls,life:u.life,done:u.done,drop:!!u.drop51})),tap:p=>tap(p),reach:()=>[...reachMap.keys()],tiles:()=>B.tiles,other:()=>other?.name||null}
 Object.assign(window,{market,buy,buyWeapon51,giveWeapon51,buyNative51,startBoard,skills383,skillHelp379,finale378,sheet375,showWarning36,book35,choose340,cast340,cancel340,plan50,zoom50,jump50,roster50,toggleMeter,togglePerformance,exportOld,archive30,rewind30,sellLoot,swapTrait,switchMusic,hunt,bossDemo,showcase,pickEnemy,pickDuel,setGroup,demonstrate,home,options,guide,resume,closeBox,exportSave,openSave,confirmRetreat,retreat,audioToggle,newGame,createGame,pickFirst,mode,camp,council,meet,rescue,world,forkWay,toggleParty,market,buy,armyList,inspect,skillDetail51,chooseSkill51,equip,useItem,launch,tap,journal,toggleAI,cycleScenes,pace,danger,askPass,pass,cancelMove,assist,strike,skipScene:()=>{skip=true}})
 dlg.addEventListener('cancel',e=>{if(dlg.dataset.fixed==='1')e.preventDefault()})
 dlg.addEventListener('click',e=>{if(e.target===dlg&&dlg.dataset.fixed!=='1'){let b=dlg.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)closeBox()}})

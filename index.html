@@ -5058,31 +5058,16 @@ function spell36(u){
  if(u.i===73)return ['Hỏa tức','I']
 }
 function lore36(u){
- const n=phase36(u),a=spell36(u),z=u.intent36
+ const n=phase36(u),a=spell36(u)
  let text=u.boss?(u.i===dragonIndex&&B.seals.length<4?'Còn phong ấn':ranks36[n]+' · Công +'+n+(n>=2?' · Vùng đánh mở rộng':'')):[57,66].includes(u.i)?'Hộ vệ · Che chắn đồng đội liền kề':u.i===69?'Phù trị · Cứu đồng đội trong 3 ô':[61,67,62].includes(u.i)?'Đột kích · Săn tuyến sau':[56,65,72].includes(u.i)?'Áp trận · Hỗ trợ bao vây':'Cơ động · Chọn địa hình'
- return '<div class="box"><b class="warm">'+text+'</b>'+(a?'<p>'+a[0]+' · Báo trước 1 lượt</p>':'')+(z?'<b class="bad">Đánh cuối lượt '+z.turn+' · '+z.pct+'% HP tối đa</b>':'')+'</div>'
+ return '<div class="box"><b class="warm">'+text+'</b>'+(a?'<p>'+a[0]+' · Tung ngay trong lượt địch</p>':'')+'</div>'
 }
 function alerts36(){return B.units.filter(u=>u.side&&u.life&&u.intent36)}
-function red36(){return [...new Set([...(B.rain||[]),...alerts36().flatMap(u=>u.intent36.cells)])]}
-function showWarning36(){
- if(restricted())return
- const all=alerts36()
- if(!all.length){
-  if(!B.rain?.length)return
-  const j=(B.view36||0)%B.rain.length,p=B.rain[j]
-  B.view36=j+1;focus50(p);hover(p)
-  toast('Huyết Vũ · Rời vùng đỏ trước lượt '+B.strikeTurn+' · −32% HP tối đa')
-  $('board').scrollIntoView({block:'nearest'});return
- }
- const j=(B.view36||0)%all.length,u=all[j],z=u.intent36
- B.view36=j+1;focus50(z.p);hover(z.p)
- toast(u.name+' · '+spell36(u)[0]+' · Rời vùng đỏ trước khi hết lượt '+z.turn+' · −'+z.pct+'% HP tối đa')
- $('board').scrollIntoView({block:'nearest'})
-}
+function red36(){return [...new Set(B.rain||[])]}
 function target36(u){
  const a=spell36(u),n=phase36(u)
  if(!a||u.intent36||B.turn<(u.ready36||0)||B.turn>=B.map.limit||u.i===dragonIndex&&B.seals.length<4)return
- if(!u.boss&&(alerts36().length>=(G.hard?2:1)||B.turn<2))return
+ if(!u.boss&&((B.cast36Turn===B.turn&&(B.cast36Count||0)>=(G.hard?2:1))||B.turn<2))return
  const foes=team(0),other=red36(),range=u.boss?5:ART[u.i].ranged?4:2
  let best=null,value=0
  for(const v of foes){
@@ -5099,7 +5084,7 @@ function target36(u){
   const hits=foes.filter(z=>cells.includes(z.pos)).length
   if(!hits||!u.boss&&hits<2&&u.i!==59&&u.i!==73)continue
   const merit=hits*10+(v.leader?2:0)+(has(v,'heal')?3:0)-dist(p,u.pos)*.1
-  if(merit>value){value=merit;best={cells,p,turn:B.turn+1,pct:(u.boss?[17,22,27,34][n]:15)+(G.hard?3:0)}}
+  if(merit>value){value=merit;best={cells,p,turn:B.turn,pct:(u.boss?[17,22,27,34][n]:15)+(G.hard?3:0)}}
  }
  return best
 }
@@ -5117,7 +5102,7 @@ async function impact36(u){
   return {v,dmg,txt:'−'+dmg}
  })
  if(list.length)await animate36(u,shape,z.p,z.cells,list,name)
- else say(name+' · Quân ta đã né hết')
+ else say(name+' · Không trúng ai')
  for(const {v,dmg} of list){
   v.life-=dmg
   const note=revive(v)
@@ -5172,7 +5157,9 @@ async function tactics36(u,plan){
  const z=target36(u)
  if(z&&(u.boss||!plan.target||team(0).filter(v=>z.cells.includes(v.pos)).length>=2)){
   u.intent36=z;u.ready36=B.turn+(n>=2?3:4)
-  say(u.name+' chuẩn bị '+spell36(u)[0]+' · Cuối lượt '+z.turn)
+  if(B.cast36Turn!==B.turn){B.cast36Turn=B.turn;B.cast36Count=0}
+  if(!u.boss)B.cast36Count=(B.cast36Count||0)+1
+  await impact36(u)
   return true
  }
  if(!u.boss&&[57,66].includes(u.i)&&B.turn>=(u.cover36||0)){
@@ -6221,7 +6208,7 @@ function attack(a     ,d     ,extra=false,counter=false,skill=0){
     if((!B.scripted||!B.shrines.length)&&a.leader&&w.id==='wp_sacred_'+a.team&&!B.seals.includes(a.team)){
      B.seals.push(a.team)
      if(B.scripted)emit373('seal'+a.team,G.progress[a.team]===12?stories37[57].seal[a.team]:[R[a.team].sword+' · Vỡ vảy'])
-     if(B.seals.length===4){d.mag+=4;d.str+=4;d.spd+=2;warnRain();say('Hắc Long cuồng nộ! Rời ô đỏ trước khi Huyết Vũ giáng xuống.')}
+     if(B.seals.length===4){d.mag+=4;d.str+=4;d.spd+=2;warnRain();say('Hắc Long cuồng nộ! Huyết Vũ sắp giáng xuống.')}
      text='Phá ấn '+B.seals.length+'/4'
     }
    }else{
@@ -7497,7 +7484,7 @@ function skillRows51(u){
    rows.push({icon:skillIcon51(artE.animations.master?.title||artE.skill,'',u.i),name:artE.animations.master?.title||artE.skill+' · Thần',sub:'Thần kỹ · 50 sĩ khí',lock:u.lv<18?'Mở cấp 18':'',desc:u.i<heroCount?artE.animations.master?.description||'':'Thần kỹ của '+u.name+'.',scale:critScaleE(2)})
   }
   const sp=typeof spell36==='function'?spell36(u):null
-  if(sp)rows.push({icon:skillIcon51(sp[0],sp[1],u.i),name:sp[0],sub:'Chiêu niệm · báo vùng đỏ',desc:'Địch niệm chiêu, vùng đỏ hiện trước một lượt rồi giáng xuống; rời ô đỏ hoặc Giữ thế để giảm sát thương.',scale:['Sát thương theo Công/Phép của địch, Giữ thế giảm 4, tối thiểu 1.','Niệm xong địch mất hành động lượt đó.']})
+  if(sp)rows.push({icon:skillIcon51(sp[0],sp[1],u.i),name:sp[0],sub:'Chiêu diện rộng · tung ngay',desc:'Địch tung chiêu diện rộng ngay trong lượt địch như tướng ta; Giữ thế để giảm sát thương.',scale:['Sát thương theo Công/Phép của địch, Giữ thế giảm 4, tối thiểu 1.','Tung chiêu xong địch mất hành động lượt đó, hồi chiêu vài lượt.']})
   if(scroll340[u.i])scroll340[u.i].forEach(s=>rows.push({icon:skillIcon51(s.name,s.shape,u.i),name:s.name,sub:'Chiến kỹ '+(s.j+1)+' · '+s.cost+' sĩ khí',lock:s.j&&u.lv<12?'Mở cấp 12':!s.j&&u.lv<6?'Mở cấp 6':'',desc:s.effect+' · '+s.zone+'.',scale:[s.zone+' · tiêu hao '+s.cost+' sĩ khí · hồi '+s.cd+' lượt']}))
   u.skills.map(k=>SK.find(s=>s.id===k)).filter(Boolean).forEach(s=>rows.push({icon:'passive',name:s.name,sub:'Bị động',desc:s.desc,scale:['Hiệu lực thường trực khi điều kiện trong mô tả thỏa mãn.']}))
   return rows
@@ -7994,7 +7981,6 @@ function boardPaint(t=performance.now(),ghost=[]){
  if(previewTargets.length&&window.V5?.paintPreview){
   for(const d of previewTargets)if(visible50(d.pos))V5.paintPreview(g,selected,d)
  }
- for(const z of alerts36())if(visible50(z.pos))label50(g,z.pos,'⚠ L'+z.intent36.turn,'#ffd07a')
  if(B.wide){
   const pins=[...B.camps.map((v,i)=>[v.p,i?'B':'A',v.closed?'#73f5bf':'#ffadff'])]
   if(B.map.k!==28&&B.keep!=null)pins.push([B.keep,'★','#ffe35c'])
@@ -8466,8 +8452,8 @@ function sheet375(menu=false){
  box(menu?'Quân lệnh':'Chi tiết',content.replace(/onclick="(?!(?:setAttackRate|audioToggle)\()/g,'onclick="closeBox();'))
 }
 function hud375(){
- const u=selected,a=aiming340(),row=(...v)=>'<div>'+v.join('')+'</div>',detail=btn('Chi tiết',u?'inspect('+B.units.indexOf(u)+')':'sheet375()','short375'),alert=alerts36().length||(B.rain?.length||0),readyCnt=team(0).filter(v=>!v.done).length
- updatePart('bar375','<b>'+ (B.phase?'Địch':'Ta')+' · '+B.turn+'/'+B.map.limit+'</b>'+(readyCnt>1&&!B.phase&&window.V5?.nextUnit?btn('Tướng kế','V5.nextUnit()','act',locked):'')+(B.wide?btn('−','zoom50(-1)')+btn('+','zoom50(1)')+btn('Sa bàn','plan50()','',locked):'')+btn(autoplay?'Dừng AI':alert?'⚠ Ô đỏ':'☰ Lệnh',autoplay?'toggleAI()':alert?'showWarning36()':'sheet375(true)',alert?'danger':'')+(alert||autoplay?btn('☰','sheet375(true)'):''))
+ const u=selected,a=aiming340(),row=(...v)=>'<div>'+v.join('')+'</div>',detail=btn('Chi tiết',u?'inspect('+B.units.indexOf(u)+')':'sheet375()','short375'),readyCnt=team(0).filter(v=>!v.done).length
+ updatePart('bar375','<b>'+ (B.phase?'Địch':'Ta')+' · '+B.turn+'/'+B.map.limit+'</b>'+(readyCnt>1&&!B.phase&&window.V5?.nextUnit?btn('Tướng kế','V5.nextUnit()','act',locked):'')+(B.wide?btn('−','zoom50(-1)')+btn('+','zoom50(1)')+btn('Sa bàn','plan50()','',locked):'')+btn(autoplay?'Dừng AI':'☰ Lệnh',autoplay?'toggleAI()':'sheet375(true)','')+(autoplay?btn('☰','sheet375(true)'):''))
  const brief=v=>v.name+' · '+v.life+'/'+v.hp+' HP · '+v.rage+'%'
  let h=row(u&&!u.side?'<b class="hero383">'+u.name+'<small>'+u.life+'/'+u.hp+' HP · '+u.rage+' SK</small></b>':'<b>'+(u?brief(u):$('objective').textContent)+'</b>',skillTab383(u),detail)
  if(a){
@@ -8496,9 +8482,9 @@ function refresh(auto=false){
  $('top').innerHTML=header(headTitle,attackControls()+btn(cin(),'cycleScenes()','',false,'Hoạt cảnh')+btn(autoplay?'Dừng AI':'Tự đánh','toggleAI()',autoplay?'danger':'',locked&&!autoplay))
  $('turn').textContent='Lượt '+B.turn+'/'+B.map.limit
  $('phase').textContent=B.phase?'Lượt địch':'Lượt ta'
- $('objective').textContent=objectiveLabel()+' · Địch '+team(1).length+(alerts36().length?' · Né ô đỏ trước khi hết lượt '+alerts36()[0].intent36.turn:'')+(B.rain?' · CUỒNG NỘ · Rời ô đỏ trước lượt '+B.strikeTurn+' (−32% HP)':'')
+ $('objective').textContent=objectiveLabel()+' · Địch '+team(1).length+(B.rain?' · CUỒNG NỘ · Huyết Vũ giáng lượt '+B.strikeTurn+' (−32% HP)':'')
  updatePart('army',team(0).map(u=>btn(portrait(u.i)+'<span>'+u.name+'</span><em>'+(u.broken50===B.turn?'⚡':'')+(u.rage===100?'★':'')+(u.guard?'盾':'')+(u.venom?'☠':'')+(u.status==='ice'?'❄':'')+'</em>','roster50('+u.pos+')',u===selected?'act':u.done?'spent':'',locked,u.name)).join(''))
- updatePart('commands',(alerts36().length?btn('⚠ Ô đỏ ×'+alerts36().length,'showWarning36()','danger mini',locked):'')+(window.V5?.nextUnit?btn('Tướng kế','V5.nextUnit()','act mini',locked||team(0).filter(v=>!v.done).length<2):'')+btn('↶ Hồi ngược '+(3-(B.rewinds||0))+'/3','rewind30()','mini',locked||autoplay||!history30.length||B.rewinds>=3)+btn('Vùng địch','danger()',reveal?'act mini':'mini',locked)+btn('Hết lượt','askPass()','gold grow',locked))
+ updatePart('commands',(window.V5?.nextUnit?btn('Tướng kế','V5.nextUnit()','act mini',locked||team(0).filter(v=>!v.done).length<2):'')+btn('↶ Hồi ngược '+(3-(B.rewinds||0))+'/3','rewind30()','mini',locked||autoplay||!history30.length||B.rewinds>=3)+btn('Vùng địch','danger()',reveal?'act mini':'mini',locked)+btn('Hết lượt','askPass()','gold grow',locked))
  const panel=$('panel');panel.className='panel';updatePart('panel',info())
  hud375()
  updatePart('log',B.log.slice(-3).join('<br>'))
@@ -8821,8 +8807,8 @@ function archive30(i=0,inBattle=false){
  box('Chuyện bên quân trướng · '+(i+1)+' / '+tales30.length,'<div class="stack">'+btn('▶ Nghe đối thoại','closeBox();talk51(window.__duet51,()=>archive30('+i+'))','gold')+'<div class="actions">'+btn('‹ Trước','archive30('+((i+35)%36)+')')+btn('Tiếp ›','archive30('+((i+1)%36)+')','gold')+'</div></div>')
 }
 
-window.__pace51.api={step:stepSound51,earn,expFlush51,pass,toggleAI,state:()=>({turn:B?.turn,phase:B?.phase,wide:!!B?.wide,foes:B?team(1).length:0,sel:selected?.name||null,rate,attackRate,autoplay}),unit0:()=>team(0)[0],units:()=>B.units.map(u=>({name:u.name,side:u.side,pos:u.pos,i:u.i,cls:u.cls,life:u.life,done:u.done,drop:!!u.drop51})),tap:p=>tap(p),reach:()=>[...reachMap.keys()],tiles:()=>B.tiles,other:()=>other?.name||null}
-Object.assign(window,{market,buy,buyWeapon51,giveWeapon51,buyNative51,startBoard,skills383,skillHelp379,finale378,sheet375,showWarning36,book35,choose340,cast340,cancel340,plan50,zoom50,jump50,roster50,toggleMeter,togglePerformance,exportOld,archive30,rewind30,sellLoot,swapTrait,switchMusic,hunt,bossDemo,showcase,pickEnemy,pickDuel,setGroup,demonstrate,home,options,guide,resume,closeBox,exportSave,openSave,confirmRetreat,retreat,audioToggle,newGame,createGame,pickFirst,mode,camp,council,meet,rescue,world,forkWay,toggleParty,market,buy,armyList,inspect,skillDetail51,chooseSkill51,equip,useItem,launch,tap,journal,toggleAI,cycleScenes,pace,danger,askPass,pass,cancelMove,assist,strike,skipScene:()=>{skip=true}})
+window.__pace51.api={team,tactics36,target36,spell36,battle:()=>B,step:stepSound51,earn,expFlush51,pass,toggleAI,state:()=>({turn:B?.turn,phase:B?.phase,wide:!!B?.wide,foes:B?team(1).length:0,sel:selected?.name||null,rate,attackRate,autoplay}),unit0:()=>team(0)[0],units:()=>B.units.map(u=>({name:u.name,side:u.side,pos:u.pos,i:u.i,cls:u.cls,life:u.life,done:u.done,drop:!!u.drop51})),tap:p=>tap(p),reach:()=>[...reachMap.keys()],tiles:()=>B.tiles,other:()=>other?.name||null}
+Object.assign(window,{market,buy,buyWeapon51,giveWeapon51,buyNative51,startBoard,skills383,skillHelp379,finale378,sheet375,book35,choose340,cast340,cancel340,plan50,zoom50,jump50,roster50,toggleMeter,togglePerformance,exportOld,archive30,rewind30,sellLoot,swapTrait,switchMusic,hunt,bossDemo,showcase,pickEnemy,pickDuel,setGroup,demonstrate,home,options,guide,resume,closeBox,exportSave,openSave,confirmRetreat,retreat,audioToggle,newGame,createGame,pickFirst,mode,camp,council,meet,rescue,world,forkWay,toggleParty,market,buy,armyList,inspect,skillDetail51,chooseSkill51,equip,useItem,launch,tap,journal,toggleAI,cycleScenes,pace,danger,askPass,pass,cancelMove,assist,strike,skipScene:()=>{skip=true}})
 dlg.addEventListener('cancel',e=>{if(dlg.dataset.fixed==='1')e.preventDefault()})
 dlg.addEventListener('click',e=>{if(e.target===dlg&&dlg.dataset.fixed!=='1'){let b=dlg.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)closeBox()}})
 document.addEventListener('pointerdown',unlockSound,true)

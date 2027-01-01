@@ -297,26 +297,29 @@ button,canvas,.unitbar img{user-select:none;-webkit-user-select:none;-webkit-tap
 .fe51exp{grid-column:1/-1;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--dim)}
 .fe51expbar{flex:1;height:9px;background:#0b101c;border:1px solid #65543d;border-radius:5px;overflow:hidden}
 .fe51expbar i{display:block;height:100%;background:linear-gradient(90deg,#37c8e8,#8ef0ff)}
-.fe51weapon{width:100%;min-height:46px;font-size:17px;background:linear-gradient(180deg,#2c4a63,#16283c);border-color:#7fb6d9;color:#eaf6ff;border-radius:8px}
-.fe51main{display:grid;grid-template-columns:86px minmax(0,1fr) 136px;gap:7px;align-items:start}
+.fe51weapon{width:100%;min-height:40px;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:6px 8px;background:linear-gradient(180deg,#2c4a63,#16283c);border-color:#7fb6d9;color:#eaf6ff;border-radius:8px}
+.fe51main{display:grid;grid-template-columns:92px minmax(0,1fr);gap:7px;align-items:start}
+.fe51cutin{position:relative;border:1px solid #65543d;border-radius:8px;overflow:hidden;background:#101623}
+.fe51cutin img{display:block;width:100%;height:auto;max-height:130px;object-fit:contain;object-position:center}
+.fe51cutin .fe51rank{position:absolute;right:0;bottom:0;padding:14px 10px 5px;text-align:right;font-weight:800;color:#ffe9ac;background:linear-gradient(0deg,#0b101ce8,transparent);font-size:14px}
 .fe51stats{display:grid;gap:4px}
 .fe51stat{display:flex;align-items:center;gap:4px;background:#0b101ccc;border:1px solid #3c4a63;border-radius:4px;padding:5px 6px;font-size:13px;color:var(--dim);min-height:31px}
 .fe51stat b{margin-left:auto;color:var(--paper);font-size:16px}
 .fe51chip{background:#bfe9ff;color:#0b3550;border-radius:9px;padding:0 5px;font-size:11px;font-weight:800}
-.fe51face{position:relative;border:1px solid #65543d;border-radius:8px;overflow:hidden;background:radial-gradient(circle at 50% 30%,#2c4a63,#101623 75%);min-height:300px}
-.fe51face img{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);width:205%;max-width:none;filter:drop-shadow(0 6px 10px #000a)}
+.fe51face{position:relative;border:1px solid #65543d;border-radius:8px;overflow:hidden;background:radial-gradient(circle at 50% 30%,#2c4a63,#101623 75%);min-height:300px;display:grid;place-items:center}
+.fe51face img{width:100%;height:100%;object-fit:cover;object-position:58% 50%;filter:drop-shadow(0 6px 10px #000a)}
 .fe51face .fe51rank{position:absolute;left:0;right:0;bottom:0;padding:20px 6px 6px;text-align:center;font-weight:800;color:#ffe9ac;background:linear-gradient(0deg,#0b101ce8,transparent);font-size:14px}
 .fe51skills{display:grid;gap:4px}
-.fe51skill{display:flex;align-items:center;gap:6px;text-align:left;min-height:44px;padding:5px 7px;font-size:13px;line-height:1.15;border-radius:6px;background:linear-gradient(180deg,#22344d,#131e30);border-color:#4a6484}
+.fe51skill{display:flex;align-items:center;justify-content:flex-start;gap:6px;text-align:left;min-height:40px;padding:4px 7px;font-size:13px;line-height:1.15;border-radius:6px;background:linear-gradient(180deg,#22344d,#131e30);border-color:#4a6484}
 .fe51skill .ic{flex:0 0 24px;width:24px;height:24px;display:grid;place-items:center;border-radius:50%;background:#0b3550;border:1px solid #7fb6d9;color:#bfe9ff;font-size:14px}
-.fe51skill small{display:block;color:var(--dim);font-size:11px;font-weight:500}
+.fe51skill small{display:inline-block;color:#ffd98a;font-size:10px;font-weight:700;margin-left:4px;white-space:nowrap}
 .fe51skill.locked{opacity:.62}
 .fe51derived{display:flex;flex-wrap:wrap;gap:5px;font-size:13px}
 .fe51derived span{background:#0b101c;border:1px solid #3c4a63;border-radius:12px;padding:4px 9px;color:var(--dim)}
 .fe51derived b{color:#ffe9ac}
 .fe51scale{display:grid;gap:5px}
 .fe51scale div{background:#0b101c;border:1px solid #3c4a63;border-radius:5px;padding:7px 10px;font-size:14px}
-@media(max-width:520px){.fe51main{grid-template-columns:80px minmax(0,1fr) 128px;gap:5px}.fe51face{min-height:284px}.fe51name{font-size:24px}}
+@media(max-width:520px){.fe51main{grid-template-columns:86px minmax(0,1fr);gap:6px}.fe51name{font-size:24px}}
 </style>
 <body>
 <main id="game"></main><dialog id="dlg"></dialog><div id="snack" role="status"></div>
@@ -7149,12 +7152,6 @@ function skillRows51(u){
  const hit0=w.hit+forge*3+(w.blessing==='blue'?10:0)+(w.enchant50==='wind'?8:0)+3*u.skl+(has(u,'eagle')?12:0)
  const bonus=basic380(u)?0:w.crit+killBonus(w)+(has(u,'edge')?8:0)+(w.blessing==='blue'?15:w.blessing==='red'?25:0)+(forge>=5?10:0)+(w.enchant50==='fury'?12:0)
  const rows=[]
- rows.push({icon:'⚔',name:'Đánh thường',sub:'Vũ khí đang cầm',desc:'Đòn đánh cơ bản bằng vũ khí đang cầm, tầm '+w.min+'–'+w.max+' ô'+(w.brave?', liên kích 2 đòn':'')+(w.effective.length?', khắc '+( {horse:'kỵ binh',armor:'giáp nặng',air:'phi kỵ',beast:'thú',dragon:'rồng'}[w.effective[0]])+' (uy lực ×3)':'')+'.',scale:[
-  'Công hiện tại: '+atk+' = '+(magic?'Phép ':'Sức ')+(magic?u.mag:u.str)+' + Uy lực '+w.might+(forge?' + Rèn +'+forge:'')+(w.blessing?' + '+(w.blessing==='blue'?'Sao xanh +2':'Sao đỏ +6'):''),
-  'Sát thương = Công − ('+(magic?'Kháng phép (Phép địch ÷ 2)':'Thủ địch + khiên + địa hình')+')'+', tối thiểu 0; khắc hệ nhân uy lực ×3, thắng thế vũ khí +2 Công, Phá Thế +25%',
-  'Trúng gốc: '+hit0+' = Trúng vũ khí '+w.hit+' + Kỹ ×3 ('+(3*u.skl)+')'+(forge?' + Rèn +'+(forge*3):'')+(has(u,'eagle')?' + Ưng nhãn 12':'')+' − Né địch (Tốc đánh địch ×2 + May địch)',
-  'Chí mạng tách riêng: '+(u.skl)+'% − May địch ÷ 2 khi đánh trúng; sát thương chí mạng = đánh thường ×1,5',
-  'Tốc đánh: '+speed(u)+' (Tốc '+u.spd+' − Nặng vũ khí '+Math.max(0,w.weight-(forge>=3?1:0))+'); hơn địch từ 5 điểm thì đánh đôi']})
  if(u.side){
   u.skills.map(k=>SK.find(s=>s.id===k)).filter(Boolean).forEach(s=>rows.push({icon:'⛨',name:s.name,sub:'Bị động',desc:s.desc,scale:['Hiệu lực thường trực khi điều kiện trong mô tả thỏa mãn.']}))
   return rows
@@ -7187,7 +7184,7 @@ function skillRows51(u){
 }
 function skillDetail51(i,n){
  const u=B?B.units[i]:G.army[i],r=skillRows51(u)[n];if(!r)return
- box(r.name,'<div class="stack"><b class="sky">'+u.name+' · '+r.sub+'</b>'+(r.lock?'<b class="warm">◇ '+r.lock+'</b>':'')+'<p>'+r.desc+'</p><b class="label">Scale</b><div class="fe51scale">'+r.scale.map(s=>'<div>'+s+'</div>').join('')+'</div><div class="actions">'+btn('Quay lại hồ sơ','inspect('+i+')','gold')+(!B&&r.relic&&window.V5?.openRelics?btn('✦ Gắn / tháo Linh Ấn','V5.openRelics('+i+')','act'):'')+'</div></div>')
+ box(r.name,'<div class="stack"><b class="sky">'+u.name+' · '+r.sub+'</b>'+(r.lock?'<b class="warm">◇ '+r.lock+'</b>':'')+'<p>'+r.desc+'</p><b class="label">Scale</b><div class="fe51scale">'+r.scale.map(s=>'<div>'+s+'</div>').join('')+'</div><div class="actions">'+btn('Quay lại chi tiết','inspect('+i+')','gold')+(!B&&r.relic&&window.V5?.openRelics?btn('✦ Gắn / tháo Linh Ấn','V5.openRelics('+i+')','act'):'')+'</div></div>')
 }
 
 function inspect(i){
@@ -7196,17 +7193,17 @@ function inspect(i){
  const bag=B||u.dead?'':IT.filter(t=>!['herb','key','revive'].includes(t.id.slice(3))).map(t=>{const k=t.id.slice(3);return btn((k==='seal'&&m?'Chuyển chức · '+m.rank:t.name)+(k==='clean'?' · 180 vàng':' ×'+G.bag[k]),"useItem("+i+",'"+k+"')",'mini',!itemOK(u,k)||(!G.bag[k]&&k!=='clean'),t.desc)}).join('')
  const chips={def:(shield(u)?'+'+shield(u):'')+(u.relic50==='than_quy'?'+2':''),mov:u.relic50==='thanh_long'?'+1':'',str:u.relic50==='ma_than'?'+2':''}
  const statRows=statKeys.map((k,j)=>'<div class="fe51stat"><span>'+statVN[j]+'</span>'+(chips[k]?'<span class="fe51chip">'+chips[k]+'</span>':'')+'<b>'+u[k]+'</b></div>').join('')
- const skillRows=skillRows51(u).map((r,n)=>btn('<span class="ic">'+r.icon+'</span><span>'+r.name+'<small>'+(r.lock||r.sub)+'</small></span>','skillDetail51('+i+','+n+')','fe51skill'+(r.lock?' locked':''))).join('')
+ const skillRows=skillRows51(u).map((r,n)=>btn('<span class="ic">'+r.icon+'</span><span>'+r.name+(r.lock?'<small>'+(r.lock.match(/cấp (\d+)/)?'Lv'+r.lock.match(/cấp (\d+)/)[1]:'Lv12')+'</small>':'')+'</span>','skillDetail51('+i+','+n+')','fe51skill'+(r.lock?' locked':''))).join('')
  const magic=w.type==='m',atk=(magic?u.mag:u.str)+w.might+(w.forge50||0)+(w.blessing==='blue'?2:w.blessing==='red'?6:0)
  const rank=u.grounded?'Bộ binh':u.promoted?masterOf(u)?.rank||c.promoted:c.name
  const faction=u.side?'Hắc Đạo':(R[u.team]?.name||ART[u.i].faction)
- box('Hồ sơ tướng',`<div class="fe51">
+ box('Chi tiết tướng',`<div class="fe51">
  <div class="fe51head"><div class="fe51name">${u.leader?'★ ':''}${u.name}</div><div class="fe51lv">LV <b>${u.lv}</b>/${u.cap}</div>
  <div class="fe51hp">HP <b>${u.life}</b> / ${u.hp}</div><div class="fe51title">${faction} · ${rank}</div>
  <div class="fe51exp"><span>EXP</span><div class="fe51expbar"><i style="width:${u.lv>=u.cap?100:u.exp}%"></i></div><span>${u.lv>=u.cap?'MAX':u.exp+'/100'}</span></div></div>
- ${btn('⚔ '+wk(w)+' · '+w.uses+'/'+w.cap,"document.getElementById('gear51')?.scrollIntoView({behavior:'smooth',block:'center'})",'fe51weapon')}
+ ${(()=>{const wt='⚔ '+wk(w)+' · '+w.uses+'/'+w.cap;const fs=wt.length>40?9:wt.length>34?12:wt.length>28?13:14;return '<button type="button" class="fe51weapon" style="font-size:'+fs+'px" onclick="document.getElementById(\'gear51\')?.scrollIntoView({behavior:\'smooth\',block:\'center\'})">'+wt+'</button>'})()}
+ <div class="fe51cutin">${u.i<heroCount?'<img alt="" src="'+artUrl(ART[u.i].path+(u.i===0&&u.promoted?'_divine_portrait':'_portrait'))+'">':portrait(u.i,'fe51img')}<div class="fe51rank">${rank}</div></div>
  <div class="fe51main"><div class="fe51stats">${statRows}</div>
- <div class="fe51face">${u.i<heroCount?'<img alt="" src="'+artUrl(ART[u.i].path+'_stand')+'">':portrait(u.i,'fe51img')}<div class="fe51rank">${rank}</div></div>
  <div class="fe51skills">${skillRows}</div></div>
  <div class="fe51derived"><span>Công <b>${atk}</b></span><span>Trúng gốc <b>${w.hit+(w.forge50||0)*3+(w.blessing==='blue'?10:0)+3*u.skl+(has(u,'eagle')?12:0)}</b></span><span>Né gốc <b>${Math.max(0,speed(u)*2)+u.lck+(has(u,'wind')?12:0)}</b></span><span>Chí mạng <b>${critRate382(u)}%</b></span><span>Tốc đánh <b>${speed(u)}</b></span><span>Khiên <b>${u.shields.length}/4</b></span><span>Bùa <b>×${u.amulet}</b></span></div>
  ${u.side?lore36(u):path380(u)}
@@ -7249,7 +7246,7 @@ function guide(){
  <h3>Phá Thế (Break) & Giao đấu</h3><p>Đánh bằng lợi thế khắc hệ vũ khí (Kiếm/Đao › Phủ/Bổng › Thương/Kích › Kiếm/Đao), đánh Gọng kìm, hoặc đánh vỡ lớp khiên cuối của địch sẽ kích hoạt ⚡ Phá Thế trong lượt đó: mục tiêu mất quyền phản kích, mất trạng thái Giữ thế và chịu thêm +25% sát thương từ mọi đòn tiếp theo!</p>
  <p>Tỷ lệ chí mạng bằng SKL người đánh trừ một nửa LCK mục tiêu. Không giới hạn trần 99 sát thương (tối đa 999). Khi chiến kỹ kết liễu địch, tướng nhận đủ EXP hạ gục và cộng điểm mạng cho vũ khí.</p>
  <h3>Lò Rèn, Khắc Ấn & Ma Binh / Thánh Binh</h3><p>Thắng trận thưởng Tinh Thiết (⚒). Dùng Vàng và Tinh Thiết tại Lò Rèn để cường hóa vũ khí từ +1 đến +5 (+1 Công, +3 Trúng mỗi cấp; +3 giảm 1 Nặng; +5 thêm +10% sát thương kỹ năng), hoặc Khắc Ấn (Hỏa Văn, Huyết Ấn, Tật Phong, Phá Giáp, Cuồng Nộ). Vũ khí tích lũy sát thương kỹ năng từ mạng thứ 16 và thức tỉnh ở mạng 35 thành Sao Xanh (Thánh Binh: +2 Công, +10 Trúng, +15% ST kỹ năng, vô hạn độ bền) hoặc Sao Đỏ (Ma Binh: +6 Công, +25% ST kỹ năng, xuyên 1 khiên, 12% phản phệ không gây tử vong).</p>
- <h3>10 Linh Ấn Thần Thú</h3><p>Hạ lần đầu mỗi Thần Thú sẽ mở Linh Ấn tương ứng (gắn tại mục Linh Ấn hoặc Hồ sơ tướng) mang hiệu ứng độc nhất như Hồi sinh Niết bàn, Khiên Kim Nhân, Hút máu U Minh hay Thiên Lôi Bích Lân.</p>
+ <h3>10 Linh Ấn Thần Thú</h3><p>Hạ lần đầu mỗi Thần Thú sẽ mở Linh Ấn tương ứng (gắn tại mục Linh Ấn hoặc Chi tiết tướng) mang hiệu ứng độc nhất như Hồi sinh Niết bàn, Khiên Kim Nhân, Hút máu U Minh hay Thiên Lôi Bích Lân.</p>
  <h3>Cửu U Ma Tháp · Roguelite</h3><p>Chế độ chơi vô tận truy cập từ màn hình chính hoặc Doanh trại (lưu tách biệt, không ảnh hưởng chiến dịch chính). Tự do chọn 4 trong toàn bộ 56 danh tướng ở trạng thái Chuyển chức cấp 15, vượt các tầng 18×18, chọn 1 trong 3 Phúc Ấn sau mỗi tầng, có chế độ Thử Thách Ngày (Daily Seed) và xuất Thẻ Thành Tích PNG.</p>
  <h3>New Game+ (Vòng 110+) & Chân kết cục #4</h3><p>Sau khi hoàn thành Cửu U, có thể khởi hành Vòng mới (NG+): giữ nguyên Linh Ấn, vũ khí đã rèn/khắc ấn, Tinh Thiết và mở sẵn toàn bộ 56 tướng từ Hồi 1. Tại các trận gặp 4 anh em nhà họ Tạ (Hồi 6 Thục, Hồi 7 Ngô, Hồi 6 Ngụy, Hồi 8 Quần), đưa Chủ Soái đứng cạnh khi họ còn ≤ 40% HP để Trao Vật Chứng và cứu cả 4 người — mở khóa Chân kết cục #4 “Chuyến Đò Bình Minh”.</p>
  <h3>Điều khiển</h3><p>Chạm hoặc kéo bản đồ, chụm 2 ngón để thu phóng trên di động. Dùng nút Tướng kế để chuyển nhanh sang tướng chưa hành động. Trong Menu có nút tải ngoại tuyến chương kế (~8 MB), tùy chỉnh tốc độ và chế độ Dev (Diễn võ).</p></section>`,true)
@@ -8072,7 +8069,7 @@ function info(){
  return `<div class="banner pad ${u.i>=heroCount?'mob':''}">${portrait(u.i)}<div class="fill"><div class="label">${u.grounded?'Bộ binh':masterOf(u)?.rank||job(u).name} · Cấp ${u.lv}</div><div class="between"><h3>${u.name}</h3><b>${u.life}/${u.hp}</b></div>${gauge(u.life,u.hp,u.side?'enemy':'')}</div></div>
  <div class="pad stack">
  ${'<div><div class="between"><b class="warm">Sĩ khí</b><small>'+u.rage+'%</small></div>'+gauge(u.rage,100,'fire')+'</div>'}
- <div class="between"><span class="muted">${wk(w)}<br>${w.uses}/${w.cap} · Tầm ${w.min}–${w.max}</span>${btn('Hồ sơ','inspect('+idx+')','mini',locked)}</div>
+ <div class="between"><span class="muted">${wk(w)}<br>${w.uses}/${w.cap} · Tầm ${w.min}–${w.max}</span>${btn('Chi tiết','inspect('+idx+')','mini',locked)}</div>
  ${skillBtns51(u)}
  ${skillTab383(u)}
  ${u.broken50===B.turn?'<span class="v5tag break">⚡ Đang Phá Thế (+25% ST nhận, không phản đòn)</span>':''}
@@ -8120,7 +8117,7 @@ function sheet375(menu=false){
  box(menu?'Quân lệnh':'Chi tiết',content.replace(/onclick="(?!(?:setAttackRate|audioToggle)\()/g,'onclick="closeBox();'))
 }
 function hud375(){
- const u=selected,a=aiming340(),row=(...v)=>'<div>'+v.join('')+'</div>',detail=btn('Chi tiết','sheet375()','short375'),alert=alerts36().length||(B.rain?.length||0),readyCnt=team(0).filter(v=>!v.done).length
+ const u=selected,a=aiming340(),row=(...v)=>'<div>'+v.join('')+'</div>',detail=btn('Chi tiết',u?'inspect('+B.units.indexOf(u)+')':'sheet375()','short375'),alert=alerts36().length||(B.rain?.length||0),readyCnt=team(0).filter(v=>!v.done).length
  updatePart('bar375','<b>'+ (B.phase?'Địch':'Ta')+' · '+B.turn+'/'+B.map.limit+'</b>'+(readyCnt>1&&!B.phase&&window.V5?.nextUnit?btn('Tướng kế','V5.nextUnit()','act',locked):'')+(B.wide?btn('−','zoom50(-1)')+btn('+','zoom50(1)')+btn('Sa bàn','plan50()','',locked):'')+btn(autoplay?'Dừng AI':alert?'⚠ Ô đỏ':'☰ Lệnh',autoplay?'toggleAI()':alert?'showWarning36()':'sheet375(true)',alert?'danger':'')+(alert||autoplay?btn('☰','sheet375(true)'):''))
  const brief=v=>v.name+' · '+v.life+'/'+v.hp+' HP · '+v.rage+'%'
  let h=row(u&&!u.side?'<b class="hero383">'+u.name+'<small>'+u.life+'/'+u.hp+' HP · '+u.rage+' SK</small></b>':'<b>'+(u?brief(u):$('objective').textContent)+'</b>',skillTab383(u),detail)

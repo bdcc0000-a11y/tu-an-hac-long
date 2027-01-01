@@ -193,6 +193,23 @@ button,canvas,.unitbar img{user-select:none;-webkit-user-select:none;-webkit-tap
 .talk51 .bub51 p{margin:3px 0 0;font-size:16px;line-height:1.45;color:#f5ead2}
 .talk51 .skip51{flex:none;min-width:64px;min-height:44px;border:1px solid #d7b16d88;border-radius:10px;background:#2a1e12;color:#f0c978;font-size:14px}
 .talk51 .next51{text-align:right;color:#d7b16d;font-size:12px}
+.exp51{position:fixed;left:0;right:0;bottom:0;z-index:95;display:flex;justify-content:center;padding:12px 14px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(transparent,#100c08e0 30%);cursor:pointer}
+.exp51 .card51{width:min(430px,100%);background:#1d150ff2;border:1px solid #d7b16d;border-radius:14px;padding:12px 14px;box-shadow:0 8px 28px #000c}
+.exp51 .head51{display:flex;align-items:center;gap:12px}
+.exp51 .head51 img{width:54px;height:64px;flex:none;object-fit:contain;object-position:bottom;filter:drop-shadow(0 3px 8px #000c)}
+.exp51 .head51 b{color:#f0c978;font-size:17px}
+.exp51 .lv51{color:#f5ead2;font-size:14px}
+.exp51 .lv51 .up51{color:#8fe388;font-weight:700}
+.exp51 .bar51{height:14px;margin-top:10px;border:1px solid #d7b16d88;border-radius:8px;background:#0d0a06;overflow:hidden}
+.exp51 .bar51 i{display:block;height:100%;width:0;background:linear-gradient(90deg,#7ec850,#c8f169);border-radius:8px}
+.exp51 .num51{display:flex;justify-content:space-between;margin-top:5px;color:#d7b16d;font-size:13px;font-variant-numeric:tabular-nums}
+.exp51 .stats51{display:grid;grid-template-columns:1fr 1fr;gap:5px 18px;margin-top:10px}
+.exp51 .st51{display:flex;justify-content:space-between;color:#8d8271;font-size:15px;font-variant-numeric:tabular-nums;opacity:.45;transition:opacity .18s,color .18s}
+.exp51 .st51.show51{opacity:1;color:#b8ab90}
+.exp51 .st51.gain51{color:#f5ead2}
+.exp51 .st51 .plus51{color:#8fe388;font-weight:700;margin-left:6px}
+.exp51 .mile51{margin-top:9px;color:#f0c978;font-size:14px;text-align:center}
+.exp51 .hint51{margin-top:7px;text-align:right;color:#d7b16d;font-size:12px}
 .line373{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #d7b16d26}.line373 img{width:56px;height:62px;flex:none;object-fit:contain;image-rendering:pixelated}.line373 p{margin:0;line-height:1.55}.dialogBody details summary{cursor:pointer}.dialogBody details p{line-height:1.55}
 
 .titleScreen{height:100vh;height:100svh;height:100dvh;min-height:0;justify-content:center;align-items:flex-start;padding:0 8vw;padding-left:max(8vw,env(safe-area-inset-left))}
@@ -5780,18 +5797,98 @@ function wave(i       ,p       ){
 
 const footWeapon=(w       )=>w.id.startsWith('wp_sword_')||w.id.startsWith('wp_loot_')&&w.type==='p'&&w.weight<=6&&w.max===1
 
+let expQ51=[],expBusy51=false
 function earn(u     ,value       ){
  if(u.side||u.lv>=u.cap||u.life<=0)return
  let gain=Math.min(100,Math.round(value*.78*(has(u,'elite')?1.35:1)))
+ if(gain<=0)return
+ const ev51={i:u.i,name:u.name,fromLv:u.lv,fromExp:u.exp,gain,ups:[]}
  u.exp+=gain
  while(u.exp>=100&&u.lv<u.cap){
   u.exp-=100;u.lv++
   const milestone={3:'Crit I',6:'Nội tại & Chiến kỹ 1',12:'Có thể dùng Ấn chuyển chức',18:u.promoted?'Crit III':'',24:'Thức tỉnh'}[u.lv]
   if(milestone)say(u.name+' · '+milestone)
-  const up=[]
-  statKeys.forEach((k,i)=>{if(rnd()*100<u.growth[k]){u[k]++;if(k==='hp')u.life++;up.push(statVN[i])}})
+  const before={},gains={},up=[]
+  statKeys.forEach(k=>before[k]=u[k])
+  statKeys.forEach((k,i)=>{gains[k]=0;if(rnd()*100<u.growth[k]){u[k]++;gains[k]=1;if(k==='hp')u.life++;up.push(statVN[i])}})
+  ev51.ups.push({lv:u.lv,milestone:milestone||'',before,gains})
   say(u.name+' lên cấp '+u.lv+' · '+up.join(', '))
  }
+ ev51.toLv=u.lv;ev51.toExp=u.exp
+ if(typeof B!=='undefined'&&B&&screen==='fight')expQ51.push(ev51)
+}
+function expWait51(ms,el){
+ return new Promise(res=>{
+  let done=false
+  const fin=()=>{if(done)return;done=true;clearTimeout(t);el.removeEventListener('pointerdown',fin);res()}
+  const t=setTimeout(fin,ms)
+  el.addEventListener('pointerdown',fin)
+ })
+}
+async function expShow51(ev){
+ const fast=autoplay
+ const el=document.createElement('div');el.className='exp51';el.id='exp51'
+ const img=ev.i<heroCount?'<img alt="" src="'+artUrl(ART[ev.i].path+'_stand')+'">':''
+ el.innerHTML='<div class="card51"><div class="head51">'+img+'<div><b>'+ev.name+'</b><div class="lv51">Cấp <span class="lvnum51">'+ev.fromLv+'</span></div></div></div><div class="bar51"><i></i></div><div class="num51"><span>EXP</span><span><span class="expnum51">'+ev.fromExp+'</span> / 100</span></div><div class="extra51"></div><div class="hint51">chạm để tua nhanh ▸</div></div>'
+ document.body.append(el)
+ const bar=el.querySelector('.bar51 i'),num=el.querySelector('.expnum51'),lvnum=el.querySelector('.lvnum51'),extra=el.querySelector('.extra51')
+ let skip=false
+ el.addEventListener('pointerdown',()=>{skip=true})
+ const animateBar=async(from,to)=>{
+  const dur=fast?160:Math.max(420,Math.min(1100,(to-from)*14))
+  const t0=performance.now()
+  await new Promise(res=>{
+   const step=t=>{
+    const p=skip?1:Math.min(1,(t-t0)/dur)
+    const v=Math.round(from+(to-from)*p)
+    bar.style.width=v+'%';num.textContent=v
+    if(p<1)requestAnimationFrame(step);else res()
+   }
+   requestAnimationFrame(step)
+  })
+  bar.style.width=to+'%';num.textContent=to
+ }
+ skip=false
+ if(ev.ups.length){
+  await animateBar(ev.fromExp,100)
+  for(const up of ev.ups){
+   skip=false
+   lvnum.innerHTML=up.lv+' <span class="up51">LÊN CẤP!</span>'
+   chime(880);setTimeout(()=>chime(1175),fast?60:160)
+   const rows=statKeys.map((k,idx)=>({k,label:statVN[idx]})).filter(r=>r.k!=='mov'||up.gains.mov>0)
+   extra.innerHTML='<div class="stats51">'+rows.map(r=>'<div class="st51" data-k="'+r.k+'"><span>'+r.label+'</span><span>'+up.before[r.k]+'<span class="plus51"></span></span></div>').join('')+'</div>'+(up.milestone?'<div class="mile51">✦ '+up.milestone+'</div>':'')
+   await expWait51(fast?120:420,el)
+   for(const r of rows){
+    const row=extra.querySelector('[data-k="'+r.k+'"]')
+    row.classList.add('show51')
+    if(up.gains[r.k]>0){
+     row.classList.add('gain51')
+     row.querySelector('.plus51').textContent='→ '+(up.before[r.k]+1)+' +1'
+     chime(1047)
+    }
+    await expWait51(fast?45:300,el)
+   }
+   await expWait51(fast?160:750,el)
+   extra.innerHTML='';lvnum.textContent=up.lv
+   bar.style.width='0%';num.textContent='0'
+  }
+  skip=false
+  if(ev.toExp>0)await animateBar(0,ev.toExp)
+ }else{
+  await animateBar(ev.fromExp,ev.toExp)
+ }
+ await expWait51(fast?120:480,el)
+ el.remove()
+}
+async function expFlush51(){
+ if(expBusy51)return
+ expBusy51=true
+ try{
+  while(expQ51.length&&typeof B!=='undefined'&&B&&screen==='fight'){
+   await expShow51(expQ51.shift())
+  }
+ }finally{expBusy51=false}
+ if(screen==='fight')save()
 }
 function forgeJade(u     ){
  if(u.i!==0||!u.promoted||u.side)return
@@ -6678,7 +6775,7 @@ function wantsBurst(i){
  return critStyle===0
 }
 function prefs(){try{localStorage.setItem(saveID+'_cfg',JSON.stringify({targetFPS,showFps,rate,attackRate,critStyle,scenes,soundOn,musicOn,cinemaVersion:2}))}catch{}}
-const attackRates=[1,1.5,2]
+const attackRates=[1,1.5]
 let attackRate=1,activeAttack=null
 function attackControls(){
  return '<div class="attackSpeeds" role="group" aria-label="Tốc độ ra đòn">'+attackRates.map(n=>
@@ -7838,7 +7935,7 @@ function objectiveLabel(){
  return ({boss:'Hạ tướng có sao đỏ',take:'Dừng trên ô Cờ',exit:'Đưa '+ART[R[m.r].hero].name+' vào Cổng',ritual:'Tế đàn còn lại · '+B.shrines.length,clear:'Hạ hết quân địch',hold:(B.wide?'Giữ thành ':'Sống sót hết ')+m.limit+' lượt',final:B.seals.length===4?'Đã phá giáp · Hạ Hắc Long':'Cần kiếm · '+R.filter((f,j)=>!B.seals.includes(j)).map(f=>f.short).join(', ')})[m.goal]
 }
 function journal(){if(!locked)box('Nhật ký trận','<details open><summary class=warm>Đối thoại</summary>'+lines37(B.dialogs)+'</details>'+B.log.slice().reverse().map(t=>'<p class="box">'+t+'</p>').join(''))}
-function pace(){rate=rate===1?1.5:rate===1.5?2:1;prefs();if(B)refresh()}
+function pace(){rate=rate===1?1.5:1;prefs();if(B)refresh()}
 function cycleScenes(){scenes=(scenes+1)%3;prefs();if(B)refresh()}
 function danger(){reveal=!reveal;refresh()}
 function showForecast(u,v){
@@ -8014,6 +8111,7 @@ function applyOrder(u,type,v){
  if(type==='saveTa')window.V5?.doSaveTa?.(u,v)
 }
 async function finishAction(u){
+ await expFlush51()
  if(u.life)landing(u)
  selected=from=other=null
  let result=objective()
@@ -8088,6 +8186,7 @@ async function enemyPhase(resuming=false){
   if(!u.life||u.done)continue
   if(dozes(u)){u.done=true;continue}
   let result=await aiAction(u)
+  await expFlush51()
   if(result)return end(result)
   if(!B.wide||++batch%4===0||u.fought){save();await wait(0)}
  }
@@ -8108,6 +8207,7 @@ async function toggleAI(){
   if(!u){await enemyPhase();if(B&&autoplay)locked=true;continue}
   if(!u.side)remember30()
   let result=await aiAction(u)
+  await expFlush51()
   if(result)return end(result)
   save();await wait(95/rate)
  }
@@ -8338,12 +8438,13 @@ try{
   showFps=cfg.showFps===true
   if(typeof cfg.musicOn==='boolean')musicOn=cfg.musicOn
   if(typeof cfg.soundOn==='boolean')soundOn=cfg.soundOn
-  if([1,1.5,2].includes(cfg.rate))rate=cfg.rate
+  if([1,1.5].includes(cfg.rate))rate=cfg.rate
   if([0,1,2].includes(cfg.critStyle))critStyle=cfg.critStyle
   if(attackRates.includes(cfg.attackRate))attackRate=cfg.attackRate
   if(cfg.cinemaVersion===2&&[0,1,2].includes(cfg.scenes))scenes=cfg.scenes
  }
 }catch{}
+prefs()
 applyPerformance()
 $('duelSpeed').innerHTML=attackControls()
 window.__V5Bridge={
@@ -8356,7 +8457,7 @@ window.__V5Bridge={
  heroCount,bossIndex,dragonIndex,encNames50,
  recruit,begin,copy,clamp,dist,x,y,xy,adj,grid,wp,wk,team,at,say,toast,box,closeBox,btn,portrait,card,
  lines37,forecast,lookup,reach,positions,scaleEnemy,forgeJade,promote,learn,loop373,won373,flag,chime,
- save,loadData,home,camp,inspect,options,chooseStart,intro373,startBoard,refresh,focus50,zoom50,boardPaint,
+ save,loadData,home,camp,inspect,options,chooseStart,intro373,startBoard,earn,expFlush51,refresh,focus50,zoom50,boardPaint,
  visible50,ogg30,artUrl,images,img,restricted,$,root,dlg,syncMusic,releaseArt,onField,formation,open37,mainMap
 }
 window.V5?.init?.(window.__V5Bridge)

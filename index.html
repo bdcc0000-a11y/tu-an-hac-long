@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="vi">
-<meta charset="utf-8"><link rel="icon" href="icon192.png"><link rel="manifest" href="app.webmanifest"><meta name="theme-color" content="#261a1d"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Tứ Ấn Hắc Long · V5.0 Mobile</title>
+<meta charset="utf-8"><link rel="icon" href="icon192.png"><link rel="manifest" href="app.webmanifest"><meta name="theme-color" content="#261a1d"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Tứ Ấn Hắc Long · V5.1 Mobile</title>
 <style>
 :root{color-scheme:dark;--paper:#f8edce;--text:#d9d3ca;--gold:#f5ca7c;--accent:#81e8be;--br:#71583a;--line:#ffffff23;--dim:#bcbac2;--sky:#77dcff;--red:#ff8f7c;--p:#121522;--back:#090b14;--coat:url('art/cover.webp')}
 *{box-sizing:border-box}html{min-height:100%;background:#090b14}body{margin:0;min-height:100svh;background:#080b17;color:var(--paper);font:16px/1.45 system-ui,"Segoe UI",sans-serif}
@@ -184,6 +184,15 @@ button,canvas,.unitbar img{user-select:none;-webkit-user-select:none;-webkit-tap
  .mobileGame .duelbar button{min-height:36px}
  .mobileGame .duelbar #ticker{overflow-wrap:anywhere}
 }
+.talk51{position:fixed;left:0;right:0;bottom:0;z-index:90;display:flex;align-items:flex-end;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(transparent,#100c08e8 26%);cursor:pointer}
+.talk51.rev{flex-direction:row-reverse}
+.talk51 img{width:88px;height:104px;flex:none;object-fit:contain;object-position:bottom;filter:drop-shadow(0 4px 10px #000c)}
+.talk51 .seal51{width:64px;height:104px;flex:none;display:grid;place-items:center;font-size:44px;color:#d7b16d}
+.talk51 .bub51{flex:1;min-height:76px;background:#1d150fee;border:1px solid #d7b16d88;border-radius:12px;padding:9px 12px 8px;box-shadow:0 6px 22px #000a}
+.talk51 .bub51 b{color:#f0c978;font-size:15px}
+.talk51 .bub51 p{margin:3px 0 0;font-size:16px;line-height:1.45;color:#f5ead2}
+.talk51 .skip51{flex:none;min-width:64px;min-height:44px;border:1px solid #d7b16d88;border-radius:10px;background:#2a1e12;color:#f0c978;font-size:14px}
+.talk51 .next51{text-align:right;color:#d7b16d;font-size:12px}
 .line373{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #d7b16d26}.line373 img{width:56px;height:62px;flex:none;object-fit:contain;image-rendering:pixelated}.line373 p{margin:0;line-height:1.55}.dialogBody details summary{cursor:pointer}.dialogBody details p{line-height:1.55}
 
 .titleScreen{height:100vh;height:100svh;height:100dvh;min-height:0;justify-content:center;align-items:flex-start;padding:0 8vw;padding-left:max(8vw,env(safe-area-inset-left))}
@@ -4501,9 +4510,37 @@ function lines37(a){
  return i<0?'<p class="'+(v.startsWith('(')?'muted':'')+'">'+v+'</p>':'<div class="line373">'+portrait(i)+'<p><b class="warm">'+ART[i].name+'</b>'+v.slice(ART[i].name.length)+'</p></div>'
  }).join('')
 }
-function intro373(){
- box('Tiếng gõ dưới cầu','<div class="stack"><small class="warm">TỨ ẤN HẮC LONG　·　MỞ MÀN</small>'+lines37(storyX.intro)+btn('Chọn phe khởi binh','chooseStart()','gold big')+'</div>')
-}
+
+const JOIN51={
+18:['{lord}, Hứa Chử này chỉ giỏi giữ cửa. Ai muốn qua, bước qua ta trước.','{lord}: Cửa của ta cần người giữ bằng cả mạng. Ngươi đến đúng lúc.','Hứa Chử: Vậy từ nay lưng của ngài, ta trông.'],
+19:['Chân Cơ: Thiếp không cầm kiếm, nhưng nghe được lòng người trong triều.','{lord}: Quân ta đang thiếu một đôi mắt như vậy.','Chân Cơ: Vậy xin cho thiếp theo quân, xem ai thật ai giả.'],
+24:['Viên Thiệu: Bốn đời tam công, nay ta vẫn chưa chịu cúi đầu trước Hắc Đạo.','{lord}: Danh vọng của ngài đủ gọi hào kiệt bốn phương.','Viên Thiệu: Được. Cờ này ta dựng cùng các ngươi.'],
+25:['Trương Giác: Trời đã chết, nhưng dân đói vẫn còn sống. Ta theo người cứu dân.','{lord}: Vậy đừng gọi sấm nữa, hãy gọi người về ruộng.','Trương Giác: Lời này, ta nghe.'],
+32:['Tiểu Kiều: Tỷ tỷ ở đâu, muội ở đó. Giang Đông không bỏ người nhà.','{lord}: Có muội, lòng quân Giang Đông yên hơn.','Tiểu Kiều: Muội sẽ giữ lửa bếp, các anh cứ giữ lửa trận.'],
+36:['Từ Hoảng: Búa này chỉ chém kẻ bán nước. Còn lại, ta nghe lệnh.','{lord}: Kỷ luật của ngươi là thứ quân ta cần nhất.','Từ Hoảng: Vậy xin nhận một chỗ trong hàng ngũ.'],
+40:['Hoàng Nguyệt Anh: Cơ quan của ta không giết người, nó mở đường cho người sống.','{lord}: Có nàng, thành trì nào cũng có lối vào.','Hoàng Nguyệt Anh: Vậy để ta xem bản đồ của chàng trước.'],
+41:['Nghiêm Nhan: Đầu ta có thể rơi, gối ta không quỳ trước Hắc Đạo.','{lord}: Lão tướng giữ khí tiết như vậy, quân trẻ mới có gương.','Nghiêm Nhan: Được, ta theo. Nhưng đừng bắt ta chạy nhanh.'],
+42:['Quan Ngân Bình: Cha ở đâu, con ở đó. Đao này con tự cầm được.','{lord}: Hổ phụ sinh hổ nữ. Vào hàng đi.','Quan Ngân Bình: Con sẽ không làm hổ thẹn họ Quan.'],
+45:['Lỗ Túc: Đánh nhau là hạ sách. Nhưng có kẻ không cho ta chọn sách khác.','{lord}: Vậy nhờ tiên sinh tính đường ít máu nhất.','Lỗ Túc: Được. Trước hết, giữ lương thảo cho dân.'],
+46:['Tôn Kiên: Giang Đông này ta dựng bằng máu. Ai động vào, qua ta trước.','{lord}: Có ngài, cờ Giang Đông không bao giờ ngã.','Tôn Kiên: Vậy xuất quân. Đừng để con cháu ta chờ lâu.'],
+47:['Bộ Luyện Sư: Thiếp không ra trận, nhưng doanh trại này thiếp giữ yên.','{lord}: Hậu phương yên, tiền tuyến mới vững.','Bộ Luyện Sư: Xin ngài cứ yên tâm ra trận.'],
+48:['Tào Nhân: Thành còn, người còn. Ta giữ cổng, ngài cứ tiến.','{lord}: Có ngươi giữ nhà, ta mới dám đi xa.','Tào Nhân: Cổng này, một bước ta cũng không lùi.'],
+49:['Vương Dị: Chồng con ta mất vì Hắc Đạo. Món nợ này ta tự đòi.','{lord}: Quân ta không để một người mẹ đơn độc báo thù.','Vương Dị: Vậy cho ta một con ngựa và một cây thương.'],
+51:['Bàng Đức: Quan tài ta đã đóng sẵn. Trận này không thắng, không về.','{lord}: Ta cần người sống trở về, không cần quan tài.','Bàng Đức: Vậy ta sẽ sống mà thắng.'],
+52:['Công Tôn Toản: Bạch mã của ta chỉ chạy về phía trước.','{lord}: Kỵ binh của ngài sẽ mở đường cho cả đạo quân.','Công Tôn Toản: Được. Nghe tiếng vó ngựa là biết ta tới.'],
+54:['Thái Văn Cơ: Tiếng đàn của thiếp từng khóc cho Lạc Dương. Nay xin gảy cho người sống.','{lord}: Có nàng, lòng quân sau trận còn chỗ để về.','Thái Văn Cơ: Vậy thiếp theo quân, giữ lại những câu chuyện.'],
+55:['Văn Xú: Hà Bắc chưa từng thiếu anh hùng. Ta là một trong số đó.','{lord}: Vậy chứng minh trên chiến trường đi.','Văn Xú: Cứ nhìn ta mà xem.']};
+let talk51q=[],talk51i=0,talk51done=null,talk51timer=null,talk51typing=false,talk51side=0,talk51last='';
+function talk51split(t){const out=[];let s=String(t||'').trim();while(s.length>92){let cut=Math.max(s.lastIndexOf('。',92),s.lastIndexOf('. ',92),s.lastIndexOf('…',92),s.lastIndexOf(', ',92),s.lastIndexOf(' ',92));if(cut<30)cut=92;out.push(s.slice(0,cut+1).trim());s=s.slice(cut+1).trim()}if(s)out.push(s);return out}
+function talk51parse(v){const m=String(v).match(/^([^:：·]{1,26})[:：]\s*(.*)$/);if(m&&!/^\(/.test(m[1]))return{name:m[1].trim(),text:m[2]};const d=String(v).match(/^([^·]{1,26}) · (.*)$/);if(d)return{name:d[1].trim(),text:d[2]};return{name:'',text:String(v)}}
+function talk51(lines,done){const rows=[];for(const v of words373(lines||[])){const p=talk51parse(v);for(const t of talk51split(p.text))rows.push({name:p.name,text:t})}if(!rows.length){done&&done();return}talk51q=rows;talk51i=0;talk51done=done||null;talk51last='';talk51side=0;if(B){B.talk51={lines:rows,idx:0};save()}talk51show()}
+function talk51resume(){if(B?.talk51?.lines?.length&&screen==='fight'&&!dlg.open){talk51q=B.talk51.lines;talk51i=B.talk51.idx||0;talk51done=null;talk51last='';talk51show();return true}return false}
+function talk51end(){clearInterval(talk51timer);document.getElementById('talk51')?.remove();talk51q=[];if(B?.talk51){delete B.talk51;save()}const d=talk51done;talk51done=null;d&&d()}
+function talk51show(){clearInterval(talk51timer);document.getElementById('talk51')?.remove();if(talk51i>=talk51q.length)return talk51end();const r=talk51q[talk51i];if(r.name&&r.name!==talk51last){talk51side=talk51last?1-talk51side:0;talk51last=r.name}const hi=ART.slice(0,56).findIndex(u=>u.name===r.name);const bossI=B?.units?.find(u=>u.side&&u.boss)?.i;const img=hi>=0?'<img class="talk51img" alt="" src="'+artUrl(ART[hi].path+'_stand')+'">':(r.name&&bossI!=null&&bossI<56?'<img class="talk51img" alt="" src="'+artUrl(ART[bossI].path+'_stand')+'">':'<div class="seal51">龍</div>');const el=document.createElement('div');el.id='talk51';el.className='talk51'+(talk51side?' rev':'');el.innerHTML=img+'<div class="bub51">'+(r.name?'<b>'+r.name+'</b>':'')+'<p></p><div class="next51">chạm để tiếp ▸</div></div><button class="skip51" type="button">Bỏ qua</button>';document.body.append(el);const p=el.querySelector('p');let n=0;talk51typing=true;const full=r.text;const step=autoplay?4:1;talk51timer=setInterval(()=>{n=Math.min(full.length,n+step);p.textContent=full.slice(0,n);if(n>=full.length){clearInterval(talk51timer);talk51typing=false;if(autoplay)talk51timer=setTimeout(()=>talk51next(),650)}},autoplay?8:24);el.onclick=e=>{if(e.target.closest('.skip51'))return talk51end();if(talk51typing){clearInterval(talk51timer);p.textContent=full;talk51typing=false;return}talk51next()};el.querySelector('.skip51').onclick=e=>{e.stopPropagation();talk51end()}}
+function talk51next(){talk51i++;if(B?.talk51){B.talk51.idx=talk51i;save()}talk51show()}
+function join51(m){if(!m||m.k>=48||!m.n)return[];const lord=ART[R[m.r].hero].name,out=[];for(const i of cast37[m.r][m.n]||[]){if(JOIN51[i])out.push(...JOIN51[i].map((v,j)=>{v=v.replaceAll('{lord}',lord);return j===0&&!v.startsWith(ART[i].name)?ART[i].name+': '+v:v}))}return out}
+window.talk51=talk51;window.talk51resume=talk51resume;
+function intro373(){ box('Tiếng gõ dưới cầu','<div class="stack"><small class="warm">TỨ ẤN HẮC LONG · MỞ MÀN</small><p>Đêm Trác Quận. Một tiếng gõ bốn nhịp dưới gầm cầu…</p>'+btn('Nghe mở màn','closeBox();talk51(storyX.intro,()=>chooseStart())','gold big')+btn('Bỏ qua mở màn','chooseStart()','mini')+'</div>') }
 function emit373(key,rows=stories37[B.map.k]?.mid?.[key]){
  if(!rows?.length||(B.seen373??={})[key])return
  const list=words373(rows);B.seen373[key]=true
@@ -4519,11 +4556,12 @@ function killer373(a,v){
  if(a.i===34&&v.boss)emit373('yuan')
 }
 function pending373(){
- if(!B?.scripted||autoplay||locked||screen!=='fight'||dlg.open)return
+ if(talk51resume())return
+ if(!B?.scripted||locked||screen!=='fight'||dlg.open||document.getElementById('talk51'))return
  const a=(B.events373||[]).slice(B.read373||0)
  if(!a.length)return
  B.read373=B.events373.length
- box(B.map.title,lines37(a)+btn('Tiếp tục','closeBox()','gold fill'))
+ talk51(a)
 }
 function checkEvents373(){
  const k=B.map.k,z=B.units.find(u=>u.side&&u.boss)
@@ -6792,7 +6830,7 @@ function home(r=rChoice){
  const best=window.V5?.rogueSummary?.()||''
  root.innerHTML=`<section class="titleScreen">
  <div class="embers">${Array.from({length:38},(_,i)=>'<i style="left:'+((i*41)%96)+'%;top:'+(40+i*59%60)+'%;animation-delay:-'+(i*13%10)+'s;animation-duration:'+(6+i%6)+'s"></i>').join('')}</div>
- <div class="gate374"><div class="orn">TỨ ẤN · V5.0</div><h1>Hắc Long</h1>
+ <div class="gate374"><div class="orn">TỨ ẤN · V5.1</div><h1>Hắc Long</h1>
  ${btn('Chơi mới','newGame()',stored?'':'gold')}
  ${btn('Chơi tiếp','resume()',stored?'gold':'',!stored)}
  ${window.V5?.openRogue?btn('Cửu U Ma Tháp · Roguelite'+(best?' ('+best+')':''),'V5.openRogue()','act'):''}
@@ -6803,7 +6841,7 @@ function newGame(){hard=false;pick=0;if(window.V5?.coldOpen)V5.coldOpen();else i
 function chooseStart(){
  const f=R[rChoice]
  box('Khởi binh · '+f.name,`<div class="stack"><div class="banner pad">${portrait(f.hero)}<div class="name" style="font-size:28px">${ART[f.hero].name}</div></div>
- ${routes(rChoice,'startRoute373')}<p>${Maps[rChoice*12].plot}
+ ${routes(rChoice,'startRoute373')}<p>${stories37[rChoice*12]?.obj||''}
 <div class="actions">${btn('Nhập tệp lưu','openSave()','mini')}${btn('Tùy chọn','options()','mini')}</div></p>
  <div class="warm">Khởi binh · ${cast37[rChoice][0].map(i=>ART[i].name).join(' · ')}</div>
  <div class="statline">${btn('Du hành','mode(false)',hard?'':'act')}${btn('Sinh tử','mode(true)',hard?'act':'')}</div>
@@ -6860,7 +6898,7 @@ function camp(r){
  const stage=()=>`<div class="panel"><div class="banner pad" style="min-height:145px">${portrait(f.hero)}<div class="stack"><div class="label">${f.name} · Hồi ${n+1} / 12</div><h2>${m.title}</h2></div></div>
  <div class="stack pad">
  <div class="stageDots">${Array.from({length:12},(_,i)=>'<b class="'+(n===i?'now':n>i?'past':'')+'">'+(n>i?'✓':i+1)+'</b>').join('')}</div>
- <p><b class="warm">${side384(m,lineup37(m,party).length)} × ${side384(m,lineup37(m,party).length)} · </b>${m.plot}${needsOrder(m)?'<br><b class="warm">Cần chiếm trại A hoặc B để lấy hổ phù.</b>':''}</p>
+ <p><b class="warm">${side384(m,lineup37(m,party).length)} × ${side384(m,lineup37(m,party).length)} · </b>${stories37[m.k]?.obj||m.title}${needsOrder(m)?'<br><b class="warm">Cần chiếm trại A hoặc B để lấy hổ phù.</b>':''}</p>
  ${fork?'<div class="statline">'+btn('7A · Đường núi','forkWay(false)',!G.flags.route_b?'act':'')+btn('7B · Đường sông','forkWay(true)',G.flags.route_b?'act':'')+'</div>':''}
  <div class="box"><b class="warm">${stories37[m.k]?.obj||goals[m.goal]} · ${m.limit} lượt</b><p class="muted">${namesArea[m.area]}${dark(m)?' · Kỵ binh xuống ngựa':''}</p></div>
  ${btn(icon('sword')+' Xuất trận','launch('+Maps.indexOf(m)+')','gold big')}
@@ -7016,8 +7054,8 @@ function useItem(i,k,path=0){
  if(k==='seal'&&masterOf(u))toast(u.name+' · '+masterOf(u).rank+' · Đã mở Crit II và chiến kỹ 2')
 }
 function guide(){
- box('Binh thư · V5.0',`<section class="manual">
- <h3>Thăng tiến nhanh (V5.0)</h3><p>Cấp 1 có nội tại độc quyền (cả 56 tướng đều có hiệu lực ngay từ cấp 1) và chí mạng ×1,5. Cấp 3 mở Crit I. Cấp 6 mở nhóm bị động và Chiến kỹ 1. Cấp 12 dùng 1 Ấn chuyển chức trong Quân phổ để chọn hướng Võ Thánh / Thần Tướng, mở Crit II và Chiến kỹ 2. Cấp 18 sau chuyển chức mở Crit III. Cấp 24 thức tỉnh nội tại độc quyền (+50% hiệu lực). Tướng mới gia nhập tự cân bằng cấp độ theo đội hình.</p>
+ box('Binh thư · V5.1',`<section class="manual">
+ <h3>Thăng tiến nhanh (V5.1)</h3><p>Cấp 1 có nội tại độc quyền (cả 56 tướng đều có hiệu lực ngay từ cấp 1) và chí mạng ×1,5. Cấp 3 mở Crit I. Cấp 6 mở nhóm bị động và Chiến kỹ 1. Cấp 12 dùng 1 Ấn chuyển chức trong Quân phổ để chọn hướng Võ Thánh / Thần Tướng, mở Crit II và Chiến kỹ 2. Cấp 18 sau chuyển chức mở Crit III. Cấp 24 thức tỉnh nội tại độc quyền (+50% hiệu lực). Tướng mới gia nhập tự cân bằng cấp độ theo đội hình.</p>
  <h3>Phá Thế (Break) & Giao đấu</h3><p>Đánh bằng lợi thế khắc hệ vũ khí (Kiếm/Đao › Phủ/Bổng › Thương/Kích › Kiếm/Đao), đánh Gọng kìm, hoặc đánh vỡ lớp khiên cuối của địch sẽ kích hoạt ⚡ Phá Thế trong lượt đó: mục tiêu mất quyền phản kích, mất trạng thái Giữ thế và chịu thêm +25% sát thương từ mọi đòn tiếp theo!</p>
  <p>Tỷ lệ chí mạng bằng SKL người đánh trừ một nửa LCK mục tiêu. Không giới hạn trần 99 sát thương (tối đa 999). Khi chiến kỹ kết liễu địch, tướng nhận đủ EXP hạ gục và cộng điểm mạng cho vũ khí.</p>
  <h3>Lò Rèn, Khắc Ấn & Ma Binh / Thánh Binh</h3><p>Thắng trận thưởng Tinh Thiết (⚒). Dùng Vàng và Tinh Thiết tại Lò Rèn để cường hóa vũ khí từ +1 đến +5 (+1 Công, +3 Trúng mỗi cấp; +3 giảm 1 Nặng; +5 thêm +10% sát thương Crit), hoặc Khắc Ấn (Hỏa Văn, Huyết Ấn, Tật Phong, Phá Giáp, Cuồng Nộ). Vũ khí tích lũy sát thương Crit từ mạng thứ 16 và thức tỉnh ở mạng 35 thành Sao Xanh (Thánh Binh: +2 Công, +10 Trúng, +15% Crit Dmg, vô hạn độ bền) hoặc Sao Đỏ (Ma Binh: +6 Công, +25% Crit Dmg, xuyên 1 khiên, 12% phản phệ không gây tử vong).</p>
@@ -7782,7 +7820,7 @@ async function startBoard(fresh=false){
  board.onpointerleave=()=>{clearTimeout(holdTimer);if(!restricted())hover(-1)}
  if(B.wide)install50(board)
  if(B.choice373){locked=false;return decision373()}
- if(!B.retry&&!B.dialogs?.length&&B.turn===1&&!B.phase&&team(0).some(u=>!u.done)){B.dialogs=[];briefing()}
+ if(B.talk51?.lines?.length&&!B.phase){talk51resume()}else if(!B.retry&&!B.dialogs?.length&&B.turn===1&&!B.phase&&team(0).some(u=>!u.done)){B.dialogs=[];briefing()}
  if(B.phase){locked=true;await enemyPhase(true);return}
  if(!team(0).some(u=>!u.done))return enemyPhase()
  refresh(true)
@@ -8107,15 +8145,13 @@ function end(result){
  B=null;base=null;save();chime(880)
  const huntRelic=firstHunt?window.V5?.relicInfo?.(tyrants[m.n]?.[0]):null
  let finale=m.kind==='end',title=finale?G.victory?'Thiên hạ thái bình':'Hắc Long đã bị phong ấn':'Đại thắng'
- box(title,`<div class="stack"><div class="banner pad">${portrait(R[m.r].hero)}<h3>${m.title}</h3></div>
+ const showWin51=()=>box(title,`<div class="stack"><div class="banner pad">${portrait(R[m.r].hero)}<h3>${m.title}</h3></div>
  <p>${finale?'Bốn luồng kiếm quang xé toạc tầng mây. Trên bờ sông, đoàn thuyền chở dân trở lại quê nhà. Hắc Long đã bị phong ấn.':m.kind==='hunt'?'Đã hạ '+m.title+'. '+(firstHunt?'Nhận Linh Ấn '+(huntRelic?.name||'')+', 5 Tinh Thiết, 150 vàng và 1 ấn chuyển chức!':'Đội hình đã trở về doanh trại.'):m.n===11?'Thánh binh đã thức tỉnh · '+R[m.r].sword:readyCouncil()?'Bốn đạo đã sẵn sàng hội quân.':m.kind==='side'&&m.n>=3?'Đài Hoàn Hồn đã cập nhật. Về bản đồ Giang Đông để hồi sinh tướng.':'Quân đã trở lại doanh trại. Lương thảo, Tinh Thiết và vũ khí dự phòng được bổ sung.'}</p>
  ${old.events373?.length?'<details class="box"><summary class="warm">Đọc lại thoại trong trận</summary>'+lines37(old.events373)+'</details>':''}
- ${lines37((old.events373||[]).slice(old.read373||0))}
- ${lines37(closing)}
  <div class="box between"><b>${old.turn} lượt · ${old.kills} địch</b><b class="coin">+${money}v · +⚒${firstHunt?5:3}</b></div>${summary}
  ${leveled.map(u=>'<small class="accent">'+u.name+' · Cấp '+u.lv+'</small>').join('')}
  ${finale&&!G.victory?'<p>Hãy hoàn thành những tuyến truyện còn lại.</p>':finale?'<p>Toàn chiến dịch · '+G.stats[0]+' địch bị hạ trong '+G.stats[1]+' lượt.</p>':''}
- ${btn('Về doanh trại','camp('+G.route+')','gold big')}</div>`,false,true)
+ ${btn('Về doanh trại','camp('+G.route+')','gold big')}</div>`,false,true);const closeTalk=[...(old.events373||[]).slice(old.read373||0),...closing];if(closeTalk.length)talk51(closeTalk,showWin51);else showWin51()
 }
 
 
@@ -8129,15 +8165,15 @@ function briefing(){
  const m=B.map,s=stories37[m.k],a=words373(s?.pre||(m.k===55?[]:tower37[m.k-51])||[])
  if(m.kind==='hunt'&&!G.flags[flag(m,'win')])a.push(...seals378[m.k-58].slice(2))
  if(loop373(G)>=110&&window.V5?.dejaVuLines)a.unshift(...V5.dejaVuLines(m.k))
- B.dialogs.push(...a);save()
- return box(m.title,'<div class="stack"><p>'+m.plot+'</p><b class="warm">'+mission37()+' · '+m.limit+' lượt</b><p>'+tips37()+'</p><small>Quân ta · '+team(0).map(v=>v.name).join(', ')+'<br>Địch · '+m.boss+' cùng '+(team(1).length+B.queues.length-1)+' thuộc hạ</small>'+lines37(a)+btn('Tiến quân','closeBox()','gold big')+'</div>')
+ const talk=[...join51(m),...a];B.dialogs.push(...talk);save()
+ window.__talk51=talk;return box(m.title,'<div class="stack"><b class="warm">Mục tiêu · '+mission37()+' · '+m.limit+' lượt</b><small>Quân ta · '+team(0).map(v=>v.name).join(', ')+'<br>Địch · '+m.boss+' cùng '+(team(1).length+B.queues.length-1)+' thuộc hạ</small>'+btn('Tiến quân','closeBox();talk51(window.__talk51)','gold big')+'</div>')
  }
  const c=team(0).find(u=>u.leader)||team(0)[0],m=B.map
  if(m.kind==='side'&&m.n<3){m.plot=storyX.train[m.n];B.dialogs.push(m.plot);say(m.plot)}
  const plan={exit:'Hộ tống ta tới cổng. Đừng ham truy kích!',hold:B.wide?'Không để địch dừng trên thành nhà dù chỉ một lượt!':'Giữ vững trận tuyến. Chờ hiệu trống rút quân!',ritual:'Phá cả hai tế đàn. Chia quân ra hai cánh!',take:'Chiếm cờ trước khi viện quân tới!',clear:'Giữ đường lui, quét sạch tàn quân!',boss:'Nhắm vào chủ tướng. Cẩn thận phục binh!',final:'Bốn kiếm cùng phá ấn. Sau đó mới có thể hạ rồng!'}
  B.dialogs.push(c.name+' · '+plan[m.goal]);say(B.dialogs.at(-1));save()
  const foe=team(1).find(v=>v.boss)
- box(m.title,'<div class="stack"><div class="banner pad">'+portrait(c.i)+'<h3>'+c.name+'</h3></div><p>'+m.plot+'</p>'+(B.wide?brief50():'')+'<b class="warm">'+plan[m.goal]+'</b>'+(foe?'<p>'+foe.name+' · '+['Muốn qua đây, cứ thử phá trận của ta!','Cung thủ, đợi chúng tiến vào tầm!','Đóng cổng! Tuyệt đối không để lọt một người!','Trống trận đã điểm. Hôm nay quyết một phen!'][m.seed%4]+'</p>':'')+btn('Tiến quân','closeBox()','gold big')+'</div>')
+ window.__talk51=[c.name+': '+plan[m.goal],...(foe?[foe.name+': '+['Muốn qua đây, cứ thử phá trận của ta!','Cung thủ, đợi chúng tiến vào tầm!','Đóng cổng! Tuyệt đối không để lọt một người!','Trống trận đã điểm. Hôm nay quyết một phen!'][m.seed%4]]:[])];box(m.title,'<div class="stack"><b class="warm">Mục tiêu · '+plan[m.goal]+' · '+m.limit+' lượt</b>'+(B.wide?brief50():'')+btn('Tiến quân','closeBox();talk51(window.__talk51)','gold big')+'</div>')
 }
 function dialogue(u,v){
  const i=tales30.findIndex(([a,b])=>pair(a,b)===pair(u.i,v.i))
@@ -8231,10 +8267,10 @@ const tales30=[
 [2,52,'Bạch Mã tướng quân, còn dám đấu thêm một hiệp?','Đợi ta đổi giáo. Lần này thử xem ngựa ai nhanh hơn!']
 ]
 function archive30(i=0,inBattle=false){
- const [a,b,s,t]=tales30[i]
+ const [a,b,s,t]=tales30[i];window.__duet51=[ART[a].name+': '+s,ART[b].name+': '+t];
  const row=(j,line)=>'<div class="box duet30">'+portrait(j)+'<div><b class="warm">'+ART[j].name+'</b><p>'+line+'</p></div></div>'
- if(inBattle)return box('Đàm thoại','<div class="stack">'+row(a,s)+row(b,t)+btn('Tiếp tục','closeBox()','gold big')+'</div>',false,true)
- box('Chuyện bên quân trướng · '+(i+1)+' / '+tales30.length,'<div class="stack">'+row(a,s)+row(b,t)+'<div class="actions">'+btn('‹ Trước','archive30('+((i+35)%36)+')')+btn('Tiếp ›','archive30('+((i+1)%36)+')','gold')+'</div></div>')
+ if(inBattle){talk51([ART[a].name+': '+s,ART[b].name+': '+t]);return}
+ box('Chuyện bên quân trướng · '+(i+1)+' / '+tales30.length,'<div class="stack">'+btn('▶ Nghe đối thoại','closeBox();talk51(window.__duet51,()=>archive30('+i+'))','gold')+'<div class="actions">'+btn('‹ Trước','archive30('+((i+35)%36)+')')+btn('Tiếp ›','archive30('+((i+1)%36)+')','gold')+'</div></div>')
 }
 
 Object.assign(window,{startBoard,skills383,skillHelp379,finale378,sheet375,showWarning36,book35,choose340,cast340,cancel340,plan50,zoom50,jump50,roster50,toggleMeter,togglePerformance,exportOld,archive30,rewind30,sellLoot,swapTrait,switchMusic,toggleCritStyle,hunt,bossDemo,showcase,pickEnemy,pickDuel,setGroup,demonstrate,home,options,guide,resume,closeBox,exportSave,openSave,confirmRetreat,retreat,audioToggle,newGame,createGame,pickFirst,mode,camp,council,meet,rescue,world,forkWay,toggleParty,market,buy,armyList,inspect,equip,useItem,launch,tap,journal,toggleAI,cycleScenes,pace,danger,askPass,pass,cancelMove,assist,strike,skipScene:()=>{skip=true}})

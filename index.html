@@ -286,6 +286,37 @@ button,canvas,.unitbar img{user-select:none;-webkit-user-select:none;-webkit-tap
 .boonCard:hover{border-color:#ffe08b}
 .coldCanvas{display:block;width:100%;height:auto;border:1px solid #8c6e43;border-radius:7px;background:#070a14;image-rendering:pixelated}
 .runCardPrev{display:block;width:100%;height:auto;border:1px solid #c9a15a;border-radius:7px;background:#090c18}
+
+/* FE Heroes style hero detail */
+.fe51{display:grid;gap:8px}
+.fe51head{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:end;border-bottom:2px solid #8e7957;padding-bottom:7px}
+.fe51name{font-size:25px;white-space:nowrap;font-weight:800;line-height:1.05;color:var(--paper)}
+.fe51lv{font-size:15px;color:var(--dim);white-space:nowrap}.fe51lv b{color:#ffe9ac;font-size:19px}
+.fe51hp{font-size:17px;white-space:nowrap}.fe51hp b{color:#7ee2a8;font-size:21px}
+.fe51title{text-align:right;color:#ffd98a;font-weight:700;font-size:14px}
+.fe51exp{grid-column:1/-1;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--dim)}
+.fe51expbar{flex:1;height:9px;background:#0b101c;border:1px solid #65543d;border-radius:5px;overflow:hidden}
+.fe51expbar i{display:block;height:100%;background:linear-gradient(90deg,#37c8e8,#8ef0ff)}
+.fe51weapon{width:100%;min-height:46px;font-size:17px;background:linear-gradient(180deg,#2c4a63,#16283c);border-color:#7fb6d9;color:#eaf6ff;border-radius:8px}
+.fe51main{display:grid;grid-template-columns:86px minmax(0,1fr) 136px;gap:7px;align-items:start}
+.fe51stats{display:grid;gap:4px}
+.fe51stat{display:flex;align-items:center;gap:4px;background:#0b101ccc;border:1px solid #3c4a63;border-radius:4px;padding:5px 6px;font-size:13px;color:var(--dim);min-height:31px}
+.fe51stat b{margin-left:auto;color:var(--paper);font-size:16px}
+.fe51chip{background:#bfe9ff;color:#0b3550;border-radius:9px;padding:0 5px;font-size:11px;font-weight:800}
+.fe51face{position:relative;border:1px solid #65543d;border-radius:8px;overflow:hidden;background:radial-gradient(circle at 50% 30%,#2c4a63,#101623 75%);min-height:300px}
+.fe51face img{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);width:205%;max-width:none;filter:drop-shadow(0 6px 10px #000a)}
+.fe51face .fe51rank{position:absolute;left:0;right:0;bottom:0;padding:20px 6px 6px;text-align:center;font-weight:800;color:#ffe9ac;background:linear-gradient(0deg,#0b101ce8,transparent);font-size:14px}
+.fe51skills{display:grid;gap:4px}
+.fe51skill{display:flex;align-items:center;gap:6px;text-align:left;min-height:44px;padding:5px 7px;font-size:13px;line-height:1.15;border-radius:6px;background:linear-gradient(180deg,#22344d,#131e30);border-color:#4a6484}
+.fe51skill .ic{flex:0 0 24px;width:24px;height:24px;display:grid;place-items:center;border-radius:50%;background:#0b3550;border:1px solid #7fb6d9;color:#bfe9ff;font-size:14px}
+.fe51skill small{display:block;color:var(--dim);font-size:11px;font-weight:500}
+.fe51skill.locked{opacity:.62}
+.fe51derived{display:flex;flex-wrap:wrap;gap:5px;font-size:13px}
+.fe51derived span{background:#0b101c;border:1px solid #3c4a63;border-radius:12px;padding:4px 9px;color:var(--dim)}
+.fe51derived b{color:#ffe9ac}
+.fe51scale{display:grid;gap:5px}
+.fe51scale div{background:#0b101c;border:1px solid #3c4a63;border-radius:5px;padding:7px 10px;font-size:14px}
+@media(max-width:520px){.fe51main{grid-template-columns:80px minmax(0,1fr) 128px;gap:5px}.fe51face{min-height:284px}.fe51name{font-size:24px}}
 </style>
 <body>
 <main id="game"></main><dialog id="dlg"></dialog><div id="snack" role="status"></div>
@@ -3728,14 +3759,14 @@ const SK        =[
  ['lock','Mở khóa','Mở rương không cần chìa.'],
  ['steal','Đoạt binh','Cướp vũ khí thường khi hạ địch, nhận thêm 30 vàng.'],
  ['eagle','Ưng nhãn','Tăng 12 chính xác.'],['wind','Tật phong','Tăng 12 né tránh.'],
- ['edge','Sát ý','Tăng 8% sát thương chí mạng.'],['river','Thủy quân','Bơi qua sông với chi phí 2 bước.'],
+ ['edge','Sát ý','Tăng 8% sát thương kỹ năng bấm.'],['river','Thủy quân','Bơi qua sông với chi phí 2 bước.'],
  ['song','Khích lệ','Tiếp sức cho đồng đội kề bên đã hành động. Không thể tiếp sức cho người biết Khích lệ.'],
  ['forest','Sơn hành','Qua rừng chỉ tốn 1 bước.'],['blood','Hấp huyết','Hồi một phần ba sát thương thực gây ra.'],
  ['poison','Độc hỏa','Khi gây sát thương, địch mất thêm 4 máu ở đầu hai lượt, không gây chết.'],
  ['ward','Hộ pháp','Cộng 4 kháng phép.'],['charge','Tiên phong','Tích thêm 20 sĩ khí mỗi lần tấn công.']
 ].map(([k,name,desc])=>({id:'sk_'+k,name,desc}))
 const IT       =[
- ['herb','Kim sang dược',55,'Hồi 20 máu trong trận.'],['key','Chìa đồng',75,'Mở một rương.'],['seal','Ấn chuyển chức',260,'Dùng từ cấp 12. Giữ cấp hiện tại, tăng chỉ số, mở Crit II và Chiến kỹ 2.'],['proof','Thiên Mệnh Ấn',0,'Nâng trần cấp thêm 10, tối đa 40.'],['hammer','Búa sửa',95,'Sửa đầy vũ khí thường đang cầm.'],['staff','Trượng Thần Công',0,'Sửa đầy cả thần binh ☆. Chỉ có hai cây.'],['wood','Khiên mộc',90,'Tự đỡ 2 đòn vật lý, cộng 3 thủ.'],['steel','Khiên thép',175,'Tự đỡ 4 đòn vật lý, cộng 6 thủ.'],['amulet','Bùa hộ mệnh',390,'Tự hồi sinh một lần với nửa máu.'],['revive','Hoàn Hồn Phù',420,'Cứu tướng tử trận tại Tháp Hoàn Hồn (mở bán sau tầng 1).'],['clean','Lễ giải nguyền',180,'Đổi Ma Binh Sao đỏ (+6 Công, +25% Crit Dmg, 12% phản phệ) thành Thánh Binh Sao xanh (+2 Công, +10 Trúng, +15% Crit Dmg, bất hoại).']
+ ['herb','Kim sang dược',55,'Hồi 20 máu trong trận.'],['key','Chìa đồng',75,'Mở một rương.'],['seal','Ấn chuyển chức',260,'Dùng từ cấp 12. Giữ cấp hiện tại, tăng chỉ số, mở Tuyệt kỹ và Chiến kỹ 2.'],['proof','Thiên Mệnh Ấn',0,'Nâng trần cấp thêm 10, tối đa 40.'],['hammer','Búa sửa',95,'Sửa đầy vũ khí thường đang cầm.'],['staff','Trượng Thần Công',0,'Sửa đầy cả thần binh ☆. Chỉ có hai cây.'],['wood','Khiên mộc',90,'Tự đỡ 2 đòn vật lý, cộng 3 thủ.'],['steel','Khiên thép',175,'Tự đỡ 4 đòn vật lý, cộng 6 thủ.'],['amulet','Bùa hộ mệnh',390,'Tự hồi sinh một lần với nửa máu.'],['revive','Hoàn Hồn Phù',420,'Cứu tướng tử trận tại Tháp Hoàn Hồn (mở bán sau tầng 1).'],['clean','Lễ giải nguyền',180,'Đổi Ma Binh Sao đỏ (+6 Công, +25% ST kỹ năng, 12% phản phệ) thành Thánh Binh Sao xanh (+2 Công, +10 Trúng, +15% ST kỹ năng, bất hoại).']
 ].map(([k,name,price,desc])=>({id:'it_'+k,name,price,desc}        ))
 const bonds=[[13,0],[13,3],[3,0],[1,12],[10,4],[14,8],[14,7],[8,22],[16,21],[7,20],[5,6],[5,18],[15,18],[11,19],[6,17],[9,2],[26,25],[23,24],[9,27],[1,13],[12,13],[14,16],[5,11],[9,26]]
 // class, HP/STR/MAG/SKL/SPD/LCK/DEF/WLV/MOV, passive skills, might/weight/hit/crit/range, type, effective
@@ -5099,7 +5130,31 @@ function begin(r       ,hard        ,first       ){
 const flag=(m       ,op       )=>'flag_'+m.id+'_'+op
 const rnd=()=>((G.rng=(Math.imul(G.rng,1664525)+1013904223)>>>0)/4294967296)
 const has=(u,k)=>(u.side||u.lv>=6||u.promoted)&&u.skills.includes('sk_'+k)
-function basic380(u){return !u.side&&!u.promoted&&u.lv<3}
+function basic380(u){return false}
+const skillCost51=[0,20,35,50],skillCd51=[0,3,4,5],skillLabel51=['','Kỹ năng 1','Tuyệt kỹ','Thần kỹ']
+let aimSkill51=0
+function skillName51(u,t){return t===1?ART[u.i].skill:t===2?ART[u.i].animations.burst.title:ART[u.i].animations.master.title}
+function skillUnlock51(u,t){return u.i!==dragonIndex&&(t===1?u.lv>=3:t===2?(u.side?u.lv>=12:u.promoted):(u.side?u.lv>=18:u.promoted&&u.lv>=18))}
+function skillCdLeft51(u,t){return Math.max(0,(u.skillCD51?.[t-1]||0)-(B?.turn||1))}
+function skillReady51(u,t){return skillUnlock51(u,t)&&u.rage>=skillCost51[t]&&!skillCdLeft51(u,t)}
+function skillWhy51(u,t){return !skillUnlock51(u,t)?(t===1?'Mở cấp 3':t===2?'Mở khi chuyển chức cấp 12':'Mở cấp 18 sau chuyển chức'):skillCdLeft51(u,t)?'Hồi '+skillCdLeft51(u,t)+' lượt':u.rage<skillCost51[t]?'Thiếu '+(skillCost51[t]-u.rage)+' sĩ khí':''}
+function chooseSkill51(t){if(restricted()||!selected||selected.side||selected.done)return;aimSkill51=aimSkill51===t?0:t;refresh()}
+function skillBtns51(u){
+ if(u.side||u.done||locked)return ''
+ return '<div class="actions">'+[1,2,3].map(t=>{const why=skillWhy51(u,t);return btn('<b>'+skillName51(u,t)+'</b><small>'+skillLabel51[t]+' · '+(why||skillCost51[t]+' sĩ khí · hồi '+skillCd51[t]+' lượt')+'</small>','chooseSkill51('+t+')','grow '+(aimSkill51===t?'act':''),!!why)}).join('')+'</div>'
+}
+function skillBtns375(u){
+ if(!u||u.side||u.done||locked)return ''
+ return [1,2,3].map(t=>{const why=!skillUnlock51(u,t)?(t===1?'Cấp 3':t===2?'Chuyển chức':'Cấp 18'):skillCdLeft51(u,t)?'Hồi '+skillCdLeft51(u,t):u.rage<skillCost51[t]?'Thiếu SK':'';return btn(skillLabel51[t]+'<small>'+(why||skillCost51[t]+' SK')+'</small>','chooseSkill51('+t+')','short375 '+(aimSkill51===t?'act':''),!!why)}).join('')
+}
+function aiSkill51(u,d){
+ for(const t of [3,2,1]){
+  if(!skillReady51(u,t))continue
+  const f=forecast(u,d)
+  if(f.skill>=d.life||u.rage>=85||(t===1&&u.rage>=55&&d.life>f.damage*1.6))return t
+ }
+ return 0
+}
 function tier380(u,r){
  if(u.side)return 1
  if(basic380(u))return 0
@@ -5110,7 +5165,7 @@ function tier380(u,r){
 function path380(u){
  if(u.side)return ''
  const path=u.path380===1?'Võ Thánh · +3 Công, +3 Phép, +3 lực chiến kỹ':u.path380===2?'Thần Tướng · +6 HP, +3 Thủ, +3 công khi phản kích':u.promoted?'Đã chuyển chức':'Cấp 12 · Chọn hướng bằng 1 Ấn chuyển chức'
- return '<div class="box stack"><b class="warm">'+path+'</b>'+[[1,'Nội tại độc quyền · '+native35(u)[0]],[3,'Crit I · '+ART[u.i].skill],[6,'Nội tại & Chiến kỹ 1 · '+scroll340[u.i][0].name],[12,'Chuyển chức · Crit II · '+ART[u.i].animations.burst.title+' & '+scroll340[u.i][1].name],[18,'Crit III · '+ART[u.i].animations.master.title],[24,'Thức tỉnh · Nội tại độc quyền mạnh hơn 50%']].map(([l,t])=>'<small>'+((l===12?u.promoted:l===18?u.promoted&&u.lv>=18:u.lv>=l||l<12&&u.promoted)?'✓ ':'◇ ')+'Cấp '+l+' · '+t+'</small>').join('')+'</div>'
+ return '<div class="box stack"><b class="warm">'+path+'</b>'+[[1,'Nội tại độc quyền · '+native35(u)[0]],[3,'Kỹ năng 1 · '+ART[u.i].skill],[6,'Nội tại & Chiến kỹ 1 · '+scroll340[u.i][0].name],[12,'Chuyển chức · Tuyệt kỹ · '+ART[u.i].animations.burst.title+' & '+scroll340[u.i][1].name],[18,'Thần kỹ · '+ART[u.i].animations.master.title],[24,'Thức tỉnh · Nội tại độc quyền mạnh hơn 50%']].map(([l,t])=>'<small>'+((l===12?u.promoted:l===18?u.promoted&&u.lv>=18:u.lv>=l||l<12&&u.promoted)?'✓ ':'◇ ')+'Cấp '+l+' · '+t+'</small>').join('')+'</div>'
 }
 const job=(u     )=>CL.find(j=>j.id===u.cls)
 const trait=(u     ,k       )=>!u.grounded&&job(u).traits.includes(k)
@@ -5272,7 +5327,7 @@ function explain35(u){
  const z=native35(u);if(!z)return ''
  const [name,k,n,c]=z
  const lv1Perk=k==='blast'?' (Giao đấu cấp 1: +2 Công)':['heal','pulse','spirit','dual','grudge'].includes(k)?' (Giao đấu cấp 1: +2 Thủ khi có đồng đội trong 2 ô)':''
- return '<div class="box"><b class="warm">◆ '+name+'</b> · '+({atk:'Công +'+n,def:'Thủ +'+n,crit:'Sát thương chí mạng +'+n+'%',evade:'Né +'+n+' điểm %',hit:'Trúng +'+n+' điểm %',blast:'Chiến kỹ gây thêm '+n+' sát thương trước giảm trừ của trại',pulse:'Chiến kỹ hỗ trợ hồi thêm '+n+' HP (trừ bản thân)',heal:'Chiến kỹ hồi thêm '+n+' HP',spirit:'Chiến kỹ hỗ trợ cho thêm '+n+' sĩ khí (trừ bản thân)',dual:'Chiến kỹ gây thêm hoặc hồi thêm '+n+' HP',grudge:'Chiến kỹ đánh thêm '+Math.ceil(n/3)+' sát thương hoặc tiếp thêm '+n+' sĩ khí cho đồng minh'})[k]+' khi '+c+'.'+lv1Perk+'</div>'
+ return '<div class="box"><b class="warm">◆ '+name+'</b> · '+({atk:'Công +'+n,def:'Thủ +'+n,crit:'Sát thương kỹ năng +'+n+'%',evade:'Né +'+n+' điểm %',hit:'Trúng +'+n+' điểm %',blast:'Chiến kỹ gây thêm '+n+' sát thương trước giảm trừ của trại',pulse:'Chiến kỹ hỗ trợ hồi thêm '+n+' HP (trừ bản thân)',heal:'Chiến kỹ hồi thêm '+n+' HP',spirit:'Chiến kỹ hỗ trợ cho thêm '+n+' sĩ khí (trừ bản thân)',dual:'Chiến kỹ gây thêm hoặc hồi thêm '+n+' HP',grudge:'Chiến kỹ đánh thêm '+Math.ceil(n/3)+' sát thương hoặc tiếp thêm '+n+' sĩ khí cho đồng minh'})[k]+' khi '+c+'.'+lv1Perk+'</div>'
 }
 function duel35(u,v,off){
  const z=native35(u)
@@ -5406,11 +5461,10 @@ function skills383(){
   return helpBtn379(s,btn('<b>'+s.name+'</b><small>'+(why||cost+' sĩ khí · '+s.zone)+'</small>','closeBox();choose340('+s.j+')',why?'':'act',!!why))
  }).join('')
  const pass=u.skills.map(k=>SK.find(s=>s.id===k)).filter(Boolean).map(s=>'<p><b>'+s.name+'</b> · '+s.desc+'</p>').join('')
- const odds=basic380(u)?[0,0,0]:!u.promoted?[100,0,0]:u.lv>=24?[10,30,60]:u.lv>=18?[20,35,45]:[40,60,0]
- const crit=[art.skill,art.animations.burst.title,art.animations.master.title].map((name,j)=>'<p>'+['I','II','III'][j]+' · '+name+' — '+(odds[j]?odds[j]+'%':['Cấp 3','Cấp 12 và chuyển chức','Cấp 18 và chuyển chức'][j])+'</p>').join('')
+ const tapSkills=[1,2,3].map(t=>'<p><b>'+skillLabel51[t]+' · '+skillName51(u,t)+'</b> — '+(skillWhy51(u,t)||'sẵn sàng')+' · tốn '+skillCost51[t]+' sĩ khí · hồi '+skillCd51[t]+' lượt</p>').join('')
  box('Kỹ năng · '+u.name,'<div class="skills383"><div class="between"><b class="warm">Cấp '+u.lv+'</b><span>Sĩ khí '+u.rage+'/100</span></div>'+active+
- '<details><summary>◆ Nội tại · '+z[0]+'</summary>'+explain35(u)+'<b class="warm">'+(u.lv>=6||u.promoted?'Bị động':'Bị động · Mở cấp 6')+'</b>'+pass+'</details>'+
- '<details><summary>Chí mạng · '+critRate382(u)+'% khi trúng</summary><p>'+(basic380(u)?'Đánh thường ×1,5.':'Tự kích hoạt khi chí mạng. Tỷ lệ chọn từng chiêu')+'</p>'+crit+'<p>'+signatures[u.i]+'</p></details></div>')
+ '<details open><summary>◆ Nội tại · '+z[0]+'</summary>'+explain35(u)+'<b class="warm">'+(u.lv>=6||u.promoted?'Bị động':'Bị động · Mở cấp 6')+'</b>'+pass+'</details>'+
+ '<details open><summary>Kỹ năng bấm trong trận</summary>'+tapSkills+'<p>'+signatures[u.i]+'</p><p>Chí mạng tách riêng: mọi đòn trúng có '+critRate382(u)+'% chí mạng, sát thương ×1,5.</p></details></div>')
 }
 function skillHelp379(j){
  const u=selected,s=scroll340[u?.i]?.[j]
@@ -5766,7 +5820,7 @@ function forecast(a     ,d     ,dragon=false,guard=false,counter=!!B&&!!B.phase!
  if(od?.[1]==='def')def+=od[2]
  let baseHit=clamp(w.hit+forge*3+(blue?10:0)+(enc==='wind'?8:0)+(oa?.[1]==='hit'?oa[2]:0)+edge*10+3*a.skl+s+(has(a,'eagle')?12:0),0,200)
  let avoid=clamp((od?.[1]==='evade'?od[2]:0)+Math.max(0,speed(d)*2)+d.lck+avo(t)+v+(has(d,'wind')?12:0),0,200)
- let bonus382=(oa?.[1]==='crit'?oa[2]:0)+(basic380(a)?0:w.crit+killBonus(w)+(has(a,'edge')?8:0)+(blue?15:red?25:0)+(forge>=5?10:0)+(enc==='fury'?12:0))
+ let bonus382=(oa?.[1]==='crit'?oa[2]:0)+(w.crit+killBonus(w)+(has(a,'edge')?8:0)+(blue?15:red?25:0)+(forge>=5?10:0)+(enc==='fury'?12:0))
  const ctx={atk,def,baseHit,avoid,bonus382,dmgMult:1,flat:enc==='fire'?3:0,edge,counter,magic}
  window.V5?.modForecast?.(a,d,ctx)
  atk=ctx.atk;def=Math.max(0,ctx.def);baseHit=clamp(ctx.baseHit,0,200);avoid=clamp(ctx.avoid,0,200);bonus382=ctx.bonus382
@@ -5780,7 +5834,7 @@ function forecast(a     ,d     ,dragon=false,guard=false,counter=!!B&&!!B.phase!
  const baseDmg=dmg(1)
  const canBreak50=!a.side||a.boss
  const willBreak=canBreak50&&!locked&&!isBroken&&!counter&&(baseDmg>0||breakShieldLast)&&(edge>0||(!a.side&&pinch)||breakShieldLast)
- return {innate:locked?null:oa?a.i:od?d.i:null,atk,def,edge,hit,crit,pinch,ward,willBreak,isBroken,damage:baseDmg,critical:Math.min(999,Math.round((basic380(a)?baseDmg*1.5:dmg(2))*(1+bonus382/100))),count:(w.brave?2:1)*(speed(a)-speed(d)>=5?2:1),factor,locked}
+ return {innate:locked?null:oa?a.i:od?d.i:null,atk,def,edge,hit,crit,pinch,ward,willBreak,isBroken,damage:baseDmg,critical:Math.min(999,Math.round(baseDmg*1.5)),skill:Math.min(999,Math.round(dmg(2)*(1+bonus382/100))),skillCrit:Math.min(999,Math.round(dmg(2)*(1+bonus382/100)*1.5)),count:(w.brave?2:1)*(speed(a)-speed(d)>=5?2:1),factor,locked}
 }
 
 
@@ -5806,7 +5860,7 @@ function earn(u     ,value       ){
  u.exp+=gain
  while(u.exp>=100&&u.lv<u.cap){
   u.exp-=100;u.lv++
-  const milestone={3:'Crit I',6:'Nội tại & Chiến kỹ 1',12:'Có thể dùng Ấn chuyển chức',18:u.promoted?'Crit III':'',24:'Thức tỉnh'}[u.lv]
+  const milestone={3:'Kỹ năng 1',6:'Nội tại & Chiến kỹ 1',12:'Có thể dùng Ấn chuyển chức',18:u.promoted?'Thần kỹ':'',24:'Thức tỉnh'}[u.lv]
   if(milestone)say(u.name+' · '+milestone)
   const before={},gains={},up=[]
   statKeys.forEach(k=>before[k]=u[k])
@@ -5932,19 +5986,19 @@ function back35(f,hit,crit){
  if(!z)return null
  return (z[1]==='evade'?!hit:z[1]==='crit'?crit:hit)?f.innate:null
 }
-function attack(a     ,d     ,extra=false,counter=false){
+function attack(a     ,d     ,extra=false,counter=false,skill=0){
  const w=wp(a),magic=w.type==='m',start=d.life,alife=a.life
  const hit=roll(forecast(a,d).hit),crit=hit&&rnd()*100<critRate382(a,d)
  const dragon=hit&&has(a,'dragon')&&rnd()*200<a.skl
  const guard=hit&&!magic&&has(d,'guard')&&rnd()*100<d.skl
  const f=forecast(a,d,dragon,guard,counter)
- const tier=crit?tier380(a,a.promoted?rnd()*100:0):0
+ const tier=skill
  const innate=back35(f,hit,crit)
- let text=crit?'Chí mạng':!hit?'Né':guard?'Đại thuẫn':dragon?'Ứng Long':''
+ let text=!hit?'Né':(skill?skillName51(a,skill):'')+(crit?(skill?' · ':'')+'CHÍ MẠNG':'')||(guard?'Đại thuẫn':dragon?'Ứng Long':'')
  if(hit&&!f.locked&&f.pinch)text+=' · Gọng kìm'
- a.rage=clamp(a.rage+(extra?6:has(a,'charge')?55:35)+(w.enchant50==='fury'?15:0))
+ if(!skill)a.rage=clamp(a.rage+(extra?6:has(a,'charge')?55:35)+(w.enchant50==='fury'?15:0))
  if(w.blessing!=='blue')w.uses--
- let damage=hit?(crit?f.critical:f.damage):0
+ let damage=hit?(skill?(crit?f.skillCrit:f.skill):crit?f.critical:f.damage):0
  let broke50=false,recoil=0
  if(hit){
    if(f.locked){
@@ -5963,8 +6017,8 @@ function attack(a     ,d     ,extra=false,counter=false){
      text+=' · Phản phệ −'+recoil
     }
    }
-   const special=crit&&tier?shieldLoss(a.i):0
-   if(crit&&tier&&a.i===55)d.guard=false
+   const special=skill?shieldLoss(a.i):0
+   if(skill&&a.i===55)d.guard=false
    breakShield(d,Math.max(special,!magic?(has(a,'geomancy')?2:1):0)+(w.blessing==='red'?1:0)+(w.enchant50==='pierce'?1:0))
    if(!f.locked)d.rage=clamp(d.rage+(d.side?12:24))
    if(damage&&has(a,'poison'))d.venom=2
@@ -5975,7 +6029,7 @@ function attack(a     ,d     ,extra=false,counter=false){
     if(near){near.life=Math.max(1,near.life-3);text+=' · Hỏa lan'}
    }
  }
- const chain=tier===3&&masterOf(a)
+ const chain=skill===3&&masterOf(a)
  if(chain){
   const n=chain.events.length
   for(let k=1;k<=n;k++)d.life=Math.max(0,d.life-(hitTotal(damage,k,n,true)-hitTotal(damage,k-1,n,true)))
@@ -5985,7 +6039,7 @@ function attack(a     ,d     ,extra=false,counter=false){
  if(hit&&!f.locked)window.V5?.onHit?.(a,d,{damage,hit,crit,broke50,tier})
  text+=revive(d)
  if(d.side&&d.boss)track36()
- if(crit&&tier&&damage>0&&a.i<heroCount)signature(a,d)
+ if(skill&&hit&&damage>0&&a.i<heroCount)signature(a,d)
  if(!d.life){
   if(d.side){B.kills++;killer373(a,d)}
   w.kills++;if(w.kills===35&&!w.blessing){w.blessing=rnd()<.5?'blue':'red';say(w.name+' thức tỉnh · '+(w.blessing==='blue'?'Sao xanh (Thánh Binh)':'Sao đỏ (Ma Binh)'))}
@@ -5997,23 +6051,24 @@ function attack(a     ,d     ,extra=false,counter=false){
  }
  if(innate!=null)text+=' ◆ '+innate35[innate][0]
  say(a.name+' → '+d.name+' · '+(hit?'−'+damage+' HP ':'')+text)
- const action=!hit?'dodge':crit?'crit':damage<=0||guard?'block':'attack'
+ const action=!hit?'dodge':skill?['','crit','burst','master'][skill]:crit?'crit':damage<=0||guard?'block':'attack'
  const xp=!a.side?(d.dead?Math.max(20,50+2*(d.lv-a.lv)):hit?20:6):0
  if(w.uses<=0){say('Hỏng '+w.name);fallbackWeapon(a)}
- return {tier,innate,a,d,start,alife,action,weapon:w.name,damage,hit,crit,broke50,text,back:false,xp,broken:!w.uses}
+ return {tier,skill,innate,a,d,start,alife,action,weapon:w.name,damage,hit,crit,broke50,text,back:false,xp,broken:!w.uses}
 }
-function exchange(a     ,d     ){
+function exchange(a     ,d     ,skill=0){
  let seq=[],xpa=0,xpd=0
- let follow=speed(a)-speed(d)>=5?a:speed(d)-speed(a)>=5?d:null
+ if(skill&&skillReady51(a,skill)){a.rage=Math.max(0,a.rage-skillCost51[skill]);(a.skillCD51??=[0,0,0])[skill-1]=B.turn+skillCd51[skill]}else skill=0
+ let follow=skill?(speed(d)-speed(a)>=5?d:null):speed(a)-speed(d)>=5?a:speed(d)-speed(a)>=5?d:null
  let broken=[]
  for(const who of [a,d,follow]){
   if(!who||broken.includes(who))continue
   if(who===d&&d.broken50===B.turn)continue
   let target=who===a?d:a
-  const times=wp(who).brave?2:1
+  const times=who===a&&skill?1:wp(who).brave?2:1
   for(let j=0;j<times;j++){
    if([a,d].some(q=>B?.scripted&&q.i===dragonIndex&&B.seals.length===4&&q.life===1||q.charmed&&q.life*10<q.hp*3||q.withdraw37&&q.life===1)||!a.life||!d.life||!reach(who,who.pos,target.pos))break
-   let s=attack(who,target,seq.some(s=>s.a.i===who.i&&s.a.side===who.side),who===d)
+   let s=attack(who,target,seq.some(s=>s.a.i===who.i&&s.a.side===who.side),who===d,who===a?skill:0)
    if(who===a)xpa+=s.xp;else xpd+=s.xp
    seq.push({...s,a:copy(s.a),d:copy(s.d)})
    if(s.broken){broken.push(who);break}
@@ -6570,8 +6625,8 @@ function showcase(){
  <optgroup label="10 loại lính mới">${options.slice(8,18).join('')}</optgroup>
  <optgroup label="Quân Hắc Đạo">${options.slice(0,8).join('')}</optgroup></select></div></div>
  <p class="muted">${enemyIntro(showEnemy)}</p><div class="actions gap">
- ${btn('Crit I','demonstrate(1,false)','act grow')+btn('Crit II','demonstrate(1,true)','gold grow')}</div>
- <div class="actions gap">${btn('Đánh thường','demonstrate(0)','mini act')+btn('Crit ×1,5','demonstrate(7)','mini gold')+btn('Né','demonstrate(2)','mini grow')+btn('Đỡ','demonstrate(3)','mini grow')+btn('Địch đánh','demonstrate(4)','mini grow')+btn('Địch chí mạng','demonstrate(5)','mini grow')}</div>
+ ${btn('Kỹ năng 1','demonstrate(1,false)','act grow')+btn('Tuyệt kỹ','demonstrate(1,true)','gold grow')}</div>
+ <div class="actions gap">${btn('Đánh thường','demonstrate(0)','mini act')+btn('Chí mạng ×1,5','demonstrate(7)','mini gold')+btn('Né','demonstrate(2)','mini grow')+btn('Đỡ','demonstrate(3)','mini grow')+btn('Địch đánh','demonstrate(4)','mini grow')+btn('Địch chí mạng','demonstrate(5)','mini grow')}</div>
  </div></div>
  <div class="between"><b>Tốc độ ra đòn</b>${attackControls()}</div>
  <small>Chạy thử hoạt ảnh, không dùng vật phẩm hoặc thay đổi chiến dịch.</small></div>`,true)
@@ -6588,8 +6643,8 @@ async function demonstrate(k,newCrit=true){
  const saved=scenes;scenes=0
  let action=['attack','crit','dodge','block','attack','crit'][k],damage=[12,28,0,0,7,24][k]
  if(a.i===0&&a.promoted&&k===1){damage=56;d.life=d.hp=Math.max(80,d.hp)}
- const q={a,d,newCrit,start:d.hp,alife:a.hp,action,damage,back:false,crit:k===1||k===5,hit:k!==2,text:['Đánh thường','Chí mạng','Né thành công','Đỡ đòn','Địch đánh','Địch chí mạng'][k]}
- if(basicDemo){q.tier=0;q.damage=damage=18;q.text='Chí mạng ×1,5'}
+ const q={a,d,skill:k===1?(newCrit?2:1):0,start:d.hp,alife:a.hp,action,damage,back:false,crit:k===5,hit:k!==2,text:['Đánh thường',skillName51(a,newCrit?2:1),'Né thành công','Đỡ đòn','Địch đánh','CHÍ MẠNG'][k]}
+ if(basicDemo){q.skill=0;q.crit=true;q.action='crit';q.damage=damage=18;q.text='CHÍ MẠNG ×1,5'}
  d.life=Math.max(0,d.hp-damage)
  try{await cinema([q])}finally{
   scenes=saved;locked=false
@@ -6625,7 +6680,7 @@ async function drawQuickSwing(s){
  const dest=s.back?s.a:s.d,dx=x(dest.pos)*S+40,dy=y(dest.pos)*S+30
  const color=s.broke50?'#ff9e42':s.crit?'#ffdc6e':s.a.side?'#ff8068':'#71ebff',miss=!s.hit
  let sounded=false
- const heavyMap=s.crit&&s.tier===0&&!s.back
+ const heavyMap=s.crit&&!s.skill&&!s.back
  const duration=heavyMap?920:autoplay?375:505
  const boom=heavyMap&&soundOn&&ac?soundBuffer(ART[s.a.i],'heavy',1500).catch(()=>null):null
  const before=[{...s.a,life:s.alife??s.a.life},{...s.d,life:s.start??s.d.life}]
@@ -6758,23 +6813,7 @@ function chime(hz=590){
  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume()
  const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.frequency.value=hz;o.type='triangle';g.gain.value=.07;g.gain.exponentialRampToValueAtTime(.0001,t+.18);o.connect(g).connect(ac.destination);o.start();o.stop(t+.2)}catch{}
 }
-let critStyle=1
-const critLabels=['Crit II','Luân phiên','Crit I']
-const critSeen=new Set()
-const nextBurst=i=>critStyle===0||critStyle===1&&!critSeen.has(i)
-function toggleCritStyle(){
- critStyle=(critStyle+1)%3
- critSeen.clear()
- prefs();options()
-}
-function wantsBurst(i){
- if(critStyle===1){
-  if(critSeen.has(i)){critSeen.delete(i);return false}
-  critSeen.add(i);return true
- }
- return critStyle===0
-}
-function prefs(){try{localStorage.setItem(saveID+'_cfg',JSON.stringify({targetFPS,showFps,rate,attackRate,critStyle,scenes,soundOn,musicOn,cinemaVersion:2}))}catch{}}
+function prefs(){try{localStorage.setItem(saveID+'_cfg',JSON.stringify({targetFPS,showFps,rate,attackRate,scenes,soundOn,musicOn,cinemaVersion:2}))}catch{}}
 const attackRates=[1,1.5,2]
 let attackRate=1,activeAttack=null
 function attackControls(){
@@ -6904,7 +6943,7 @@ function options(){
  <div class="between"><b>Nhạc nền</b>${btn(musicOn?"Bật":"Tắt","switchMusic()")}</div>
  <div class="between"><b>Hoạt cảnh</b>${btn(cin(),'cycleScenes();options()')}</div>
  <div class="between"><b>Chế độ Dev (Diễn võ)</b>${btn(isDev?"Bật":"Tắt","V5.toggleDevMode()")}</div>
- <div class="box">Chí mạng xảy ra ngẫu nhiên khi đánh trúng. Xem Luật để biết tỷ lệ.</div>
+ <div class="box">Kỹ năng 1 / Tuyệt kỹ / Thần kỹ bấm chủ động trong trận, tốn 20/35/50 sĩ khí. Chí mạng tách riêng: mọi đòn trúng đều có tỉ lệ chí mạng, sát thương ×1,5.</div>
  <div class="between"><b>Tốc độ ra đòn</b>${attackControls()}</div>
  <div class="between"><b>Tốc độ hành quân</b>${btn(String(rate).replace('.',',')+'×','pace();options()')}</div>
  ${screen==='fight'?(B?.rogue50?btn('Kết thúc & Xuất Thẻ PNG','V5.finishRogueEarly()','gold')+btn('Tạm rời Cửu U Ma Tháp','V5.exitRogue()','danger'):btn('Làm lại trận','confirmRetreat(true)')+btn('Rút về doanh trại','confirmRetreat(false)')):''}
@@ -7103,27 +7142,81 @@ function swapTrait(i,k,j=-1){
  if(!u.skills[j])return
  u.bench[k]=u.skills[j];u.skills[j]=skill;save();inspect(i)
 }
+
+function skillRows51(u){
+ const w=wp(u),art=ART[u.i],magic=w.type==='m',forge=w.forge50||0
+ const atk=(magic?u.mag:u.str)+w.might+forge+(w.blessing==='blue'?2:w.blessing==='red'?6:0)
+ const hit0=w.hit+forge*3+(w.blessing==='blue'?10:0)+(w.enchant50==='wind'?8:0)+3*u.skl+(has(u,'eagle')?12:0)
+ const bonus=basic380(u)?0:w.crit+killBonus(w)+(has(u,'edge')?8:0)+(w.blessing==='blue'?15:w.blessing==='red'?25:0)+(forge>=5?10:0)+(w.enchant50==='fury'?12:0)
+ const rows=[]
+ rows.push({icon:'⚔',name:'Đánh thường',sub:'Vũ khí đang cầm',desc:'Đòn đánh cơ bản bằng vũ khí đang cầm, tầm '+w.min+'–'+w.max+' ô'+(w.brave?', liên kích 2 đòn':'')+(w.effective.length?', khắc '+( {horse:'kỵ binh',armor:'giáp nặng',air:'phi kỵ',beast:'thú',dragon:'rồng'}[w.effective[0]])+' (uy lực ×3)':'')+'.',scale:[
+  'Công hiện tại: '+atk+' = '+(magic?'Phép ':'Sức ')+(magic?u.mag:u.str)+' + Uy lực '+w.might+(forge?' + Rèn +'+forge:'')+(w.blessing?' + '+(w.blessing==='blue'?'Sao xanh +2':'Sao đỏ +6'):''),
+  'Sát thương = Công − ('+(magic?'Kháng phép (Phép địch ÷ 2)':'Thủ địch + khiên + địa hình')+')'+', tối thiểu 0; khắc hệ nhân uy lực ×3, thắng thế vũ khí +2 Công, Phá Thế +25%',
+  'Trúng gốc: '+hit0+' = Trúng vũ khí '+w.hit+' + Kỹ ×3 ('+(3*u.skl)+')'+(forge?' + Rèn +'+(forge*3):'')+(has(u,'eagle')?' + Ưng nhãn 12':'')+' − Né địch (Tốc đánh địch ×2 + May địch)',
+  'Chí mạng tách riêng: '+(u.skl)+'% − May địch ÷ 2 khi đánh trúng; sát thương chí mạng = đánh thường ×1,5',
+  'Tốc đánh: '+speed(u)+' (Tốc '+u.spd+' − Nặng vũ khí '+Math.max(0,w.weight-(forge>=3?1:0))+'); hơn địch từ 5 điểm thì đánh đôi']})
+ if(u.side){
+  u.skills.map(k=>SK.find(s=>s.id===k)).filter(Boolean).forEach(s=>rows.push({icon:'⛨',name:s.name,sub:'Bị động',desc:s.desc,scale:['Hiệu lực thường trực khi điều kiện trong mô tả thỏa mãn.']}))
+  return rows
+ }
+ const critScale=j=>['Bấm chủ động trong trận thay đòn thường: tốn '+skillCost51[j+1]+' sĩ khí · hồi chiêu '+skillCd51[j+1]+' lượt · tầm vũ khí '+w.min+'–'+w.max+' ô',
+  'Sát thương = (Công ×2 − Thủ/Kháng phép địch) × '+(100+bonus)+'% (gồm sát thương kỹ năng vũ khí '+w.crit+'%'+(killBonus(w)?' + mạng hạ địch +'+killBonus(w)+'%':'')+(has(u,'edge')?' + Sát ý 8%':'')+')',
+  'Đòn này vẫn có '+u.skl+'% − May địch ÷ 2 chí mạng riêng, khi chí mạng sát thương ×1,5']
+ rows.push({icon:'✦',name:art.skill,sub:'Kỹ năng 1 · 20 sĩ khí',lock:u.lv<3?'Mở cấp 3':'',desc:art.description,scale:critScale(0)})
+ rows.push({icon:'☄',name:art.animations.burst.title,sub:'Tuyệt kỹ · 35 sĩ khí',lock:!u.promoted?'Mở khi chuyển chức cấp 12':'',desc:art.animations.burst.description,scale:critScale(1)})
+ const m=art.animations.master
+ rows.push({icon:'★',name:m.title,sub:'Thần kỹ · 50 sĩ khí',lock:!(u.promoted&&u.lv>=18)?'Mở cấp 18 sau chuyển chức':'',desc:m.description+' '+signatures[u.i],scale:critScale(2).concat(['Hiệu ứng riêng: '+signatures[u.i]])})
+ scroll340[u.i].forEach(s=>{
+  const power=(magic||['I','T','B','U'].includes(s.shape)?u.mag:u.str)+7+(u.path380===1?3:0)
+  const cost=window.V5?.skillCost&&B?V5.skillCost(u,s):s.cost
+  const scale=[s.zone+(s.range?' · chọn tâm trong '+s.range+' ô':' · tâm tại bản thân'),
+   'Tiêu hao '+cost+' sĩ khí · hồi chiêu '+s.cd+' lượt · '+(s.j?'mở khi chuyển chức cấp 12':'mở từ cấp 6')]
+  if(!s.ally)scale.push('Sát thương mỗi mục tiêu ≈ '+Math.ceil(power*(s.j?1.32:1)*(s.e==='x'?1:.77))+' − Thủ/Kháng phép địch × 0,68 (lực chiêu '+power+' = '+(magic||['I','T','B','U'].includes(s.shape)?'Phép ':'Sức ')+(magic||['I','T','B','U'].includes(s.shape)?u.mag:u.str)+' + 7'+(u.path380===1?' + Võ Thánh 3':'')+', hệ số '+(s.j?'1,32':'1')+(s.e==='x'?'':' × 0,77')+')')
+  else if('hc'.includes(s.e))scale.push('Hồi máu mỗi đồng đội: '+Math.round(7+u.mag*.7+5*s.j)+' HP = 7 + Phép × 0,7 ('+Math.round(u.mag*.7)+')'+(s.j?' + 5':''))
+  scale.push('Hiệu ứng: '+s.effect+('advbsw'.includes(s.e)?' trong 2 lượt':'')+'; hạ địch nhận EXP theo cấp địch, không hạ địch nhận 20 EXP (3 lần đầu mỗi trận)')
+  rows.push({icon:s.j?'✧':'✦',name:s.name,sub:'Chiến kỹ '+(s.j+1)+' · '+cost+' sĩ khí',lock:s.j&&!u.promoted?'Mở khi chuyển chức':!s.j&&u.lv<6&&!u.promoted?'Mở cấp 6':'',desc:s.effect+('advbsw'.includes(s.e)?' trong 2 lượt':'')+' · '+s.zone+'.',scale})
+ })
+ const z=native35(u)
+ if(z)rows.push({icon:'◆',name:z[0],sub:'Nội tại độc quyền'+(u.lv>=24?' · Thức tỉnh':''),desc:explain35(u).replace(/<[^>]+>/g,''),scale:['Hiệu lực từ cấp 1 khi '+z[3],'Mức hiện tại: +'+z[2]+(u.lv>=24?' (đã Thức tỉnh ×1,5)':' · cấp 24 Thức tỉnh tăng thành +'+Math.ceil(z[2]*1.5))]})
+ u.skills.map(k=>SK.find(s=>s.id===k)).filter(Boolean).forEach(s=>rows.push({icon:'⛨',name:s.name,sub:'Bị động',lock:u.lv<6&&!u.promoted?'Mở cấp 6':'',desc:s.desc,scale:['Hiệu lực thường trực từ cấp 6 khi điều kiện trong mô tả thỏa mãn.']}))
+ const pals=G?G.army.filter(v=>bonded(u,v)):[]
+ rows.push({icon:'♥',name:'Duyên hỗ trợ',sub:pals.length?pals.map(v=>v.name).join(', '):'Chưa có',desc:pals.length?'Đồng đội hợp duyên: '+pals.map(v=>v.name).join(', ')+'.':'Chưa có đồng đội hợp duyên.',scale:['Mỗi đồng đội hợp duyên trong 3 ô: +5 Trúng và +5 Né (cộng dồn từng người)']})
+ const rel=u.relic50&&window.V5?.relicInfo?.(u.relic50)
+ rows.push({icon:'✦',name:rel?rel.name:'Linh Ấn',sub:rel?'Đang gắn · '+rel.boss:'Chưa gắn',desc:rel?rel.desc:'Hạ thần thú để nhận Linh Ấn rồi gắn cho tướng.',scale:[rel?rel.desc:'10 thần thú, mỗi con rơi 1 Linh Ấn riêng; mỗi tướng gắn tối đa 1 ấn.'],relic:true})
+ return rows
+}
+function skillDetail51(i,n){
+ const u=B?B.units[i]:G.army[i],r=skillRows51(u)[n];if(!r)return
+ box(r.name,'<div class="stack"><b class="sky">'+u.name+' · '+r.sub+'</b>'+(r.lock?'<b class="warm">◇ '+r.lock+'</b>':'')+'<p>'+r.desc+'</p><b class="label">Scale</b><div class="fe51scale">'+r.scale.map(s=>'<div>'+s+'</div>').join('')+'</div><div class="actions">'+btn('Quay lại hồ sơ','inspect('+i+')','gold')+(!B&&r.relic&&window.V5?.openRelics?btn('✦ Gắn / tháo Linh Ấn','V5.openRelics('+i+')','act'):'')+'</div></div>')
+}
+
 function inspect(i){
  const u=B?B.units[i]:G.army[i],c=job(u),w=wp(u),m=!u.side&&ART[u.i].animations.master
- const rel=!u.side&&u.relic50&&window.V5?.relicInfo?.(u.relic50)
- const gear=u.gear.map((v,n)=>btn(`<div class="grow">${wk(v)} · ${v.uses}/${v.cap}<br><small>${v.type==='m'?'Phép':'Vật lý'} ${v.might+(v.forge50||0)} · Nặng ${Math.max(0,v.weight-((v.forge50||0)>=3?1:0))} · Trúng ${v.hit+(v.forge50||0)*3} · Sát thương Crit từ cấp 3 +${v.crit+killBonus(v)+((v.forge50||0)>=5?10:0)}% · Tầm ${v.min}–${v.max} · ${v.kills} mạng${v.brave?' · Liên kích':''}${v.immortal?' · Hồi sinh 1 lần/trận':''}${v.effective.length?' · Khắc '+({horse:'kỵ binh',armor:'giáp',air:'phi kỵ',beast:'thú',dragon:'rồng'})[v.effective[0]]:''}</small></div>`,'equip('+i+','+n+')','poi '+(n===u.eq?'act':''),!!(B&&(u.side||u.done||locked||u.grounded&&!footWeapon(v)||!v.uses||other||u!==selected||B.map.kind==='end'&&u.leader))||v.level>u.wlv)).join('')
+ const gear=u.gear.map((v,n)=>btn(`<div class="grow">${wk(v)} · ${v.uses}/${v.cap}<br><small>${v.type==='m'?'Phép':'Vật lý'} ${v.might+(v.forge50||0)} · Nặng ${Math.max(0,v.weight-((v.forge50||0)>=3?1:0))} · Trúng ${v.hit+(v.forge50||0)*3} · Sát thương kỹ năng +${v.crit+killBonus(v)+((v.forge50||0)>=5?10:0)}% · Tầm ${v.min}–${v.max} · ${v.kills} mạng${v.brave?' · Liên kích':''}${v.immortal?' · Hồi sinh 1 lần/trận':''}${v.effective.length?' · Khắc '+({horse:'kỵ binh',armor:'giáp',air:'phi kỵ',beast:'thú',dragon:'rồng'})[v.effective[0]]:''}</small></div>`,'equip('+i+','+n+')','poi '+(n===u.eq?'act':''),!!(B&&(u.side||u.done||locked||u.grounded&&!footWeapon(v)||!v.uses||other||u!==selected||B.map.kind==='end'&&u.leader))||v.level>u.wlv)).join('')
  const bag=B||u.dead?'':IT.filter(t=>!['herb','key','revive'].includes(t.id.slice(3))).map(t=>{const k=t.id.slice(3);return btn((k==='seal'&&m?'Chuyển chức · '+m.rank:t.name)+(k==='clean'?' · 180 vàng':' ×'+G.bag[k]),"useItem("+i+",'"+k+"')",'mini',!itemOK(u,k)||(!G.bag[k]&&k!=='clean'),t.desc)}).join('')
- box(u.name+' · Cấp '+u.lv+' / '+u.cap,`<div class="cols"><div class="stack"><div class="banner pad ${u.i>=heroCount?'mob':''}">${portrait(u.i)}<h3>${u.grounded?'Bộ binh':u.promoted?masterOf(u)?.rank||c.promoted:c.name} · ${u.exp} EXP</h3></div>${stats(u)}
- ${rel?'<div class="box"><span class="v5tag relic">Linh Ấn</span> <b class="sky">'+rel.name+'</b> · '+rel.desc+'</div>':''}
- ${u.side?lore36(u):explain35(u)}
- ${u.side?'':scroll340[u.i].map(s=>'<div class="box"><b class="sky">'+s.name+'</b><p>'+detail340(s)+'</p><small>'+(s.j?'Cấp 12 · Chuyển chức':'Từ cấp 6')+'</small></div>').join('')}
- ${m?'<div class="masterCard"><div><b class="warm">★ '+m.rank+' · '+m.events.length+' đòn</b><p><b>'+m.title+'</b> · '+m.description+'</p><p>'+(u.promoted&&u.lv>=18?'Crit III đã mở.':'Crit III · Cấp 18 sau chuyển chức.')+'</p></div></div>':''}
- <div class="box"><b class="warm">${ART[u.i].skill}</b><p class="muted">${u.side?enemyIntro(u.i):ART[u.i].description+'<br><b class="sky">Crit II · '+ART[u.i].animations.burst.title+'</b><br>'+ART[u.i].animations.burst.description+'<br><b class="warm">'+signatures[u.i]+'</b>'}</p></div>
- ${path380(u)}
- ${u.skills.map(k=>{const s=SK.find(o=>o.id===k);return '<div><b>'+s.name+'</b> · <small>'+s.desc+'</small></div>'}).join('')}
- ${u.side?'':'<small>Hỗ trợ · '+G.army.filter(v=>bonded(u,v)).map(v=>v.name).join(', ')+'</small>'}</div>
- <div class="stack"><b class="label">Vũ khí · Chọn để đổi</b>${gear}
- <p class="muted">Khiên còn ${u.shields.length}/4 lần đỡ · Bùa ×${u.amulet} · Tốc đánh ${speed(u)}</p>
+ const chips={def:(shield(u)?'+'+shield(u):'')+(u.relic50==='than_quy'?'+2':''),mov:u.relic50==='thanh_long'?'+1':'',str:u.relic50==='ma_than'?'+2':''}
+ const statRows=statKeys.map((k,j)=>'<div class="fe51stat"><span>'+statVN[j]+'</span>'+(chips[k]?'<span class="fe51chip">'+chips[k]+'</span>':'')+'<b>'+u[k]+'</b></div>').join('')
+ const skillRows=skillRows51(u).map((r,n)=>btn('<span class="ic">'+r.icon+'</span><span>'+r.name+'<small>'+(r.lock||r.sub)+'</small></span>','skillDetail51('+i+','+n+')','fe51skill'+(r.lock?' locked':''))).join('')
+ const magic=w.type==='m',atk=(magic?u.mag:u.str)+w.might+(w.forge50||0)+(w.blessing==='blue'?2:w.blessing==='red'?6:0)
+ const rank=u.grounded?'Bộ binh':u.promoted?masterOf(u)?.rank||c.promoted:c.name
+ const faction=u.side?'Hắc Đạo':(R[u.team]?.name||ART[u.i].faction)
+ box('Hồ sơ tướng',`<div class="fe51">
+ <div class="fe51head"><div class="fe51name">${u.leader?'★ ':''}${u.name}</div><div class="fe51lv">LV <b>${u.lv}</b>/${u.cap}</div>
+ <div class="fe51hp">HP <b>${u.life}</b> / ${u.hp}</div><div class="fe51title">${faction} · ${rank}</div>
+ <div class="fe51exp"><span>EXP</span><div class="fe51expbar"><i style="width:${u.lv>=u.cap?100:u.exp}%"></i></div><span>${u.lv>=u.cap?'MAX':u.exp+'/100'}</span></div></div>
+ ${btn('⚔ '+wk(w)+' · '+w.uses+'/'+w.cap,"document.getElementById('gear51')?.scrollIntoView({behavior:'smooth',block:'center'})",'fe51weapon')}
+ <div class="fe51main"><div class="fe51stats">${statRows}</div>
+ <div class="fe51face">${u.i<heroCount?'<img alt="" src="'+artUrl(ART[u.i].path+'_stand')+'">':portrait(u.i,'fe51img')}<div class="fe51rank">${rank}</div></div>
+ <div class="fe51skills">${skillRows}</div></div>
+ <div class="fe51derived"><span>Công <b>${atk}</b></span><span>Trúng gốc <b>${w.hit+(w.forge50||0)*3+(w.blessing==='blue'?10:0)+3*u.skl+(has(u,'eagle')?12:0)}</b></span><span>Né gốc <b>${Math.max(0,speed(u)*2)+u.lck+(has(u,'wind')?12:0)}</b></span><span>Chí mạng <b>${critRate382(u)}%</b></span><span>Tốc đánh <b>${speed(u)}</b></span><span>Khiên <b>${u.shields.length}/4</b></span><span>Bùa <b>×${u.amulet}</b></span></div>
+ ${u.side?lore36(u):path380(u)}
+ <div class="stack" id="gear51"><b class="label">Vũ khí · Chọn để đổi</b>${gear}</div>
  ${!B&&!u.dead?'<div class="actions">'+(window.V5?.openBlacksmith?btn('⚒ Rèn / Khắc Ấn','V5.openBlacksmith('+i+')','act mini'):'')+(window.V5?.openRelics?btn('✦ Linh Ấn','V5.openRelics('+i+')','act mini'):'')+'</div>':''}
  <div class="actions">${!B?u.gear.map((v,n)=>v.id.startsWith('wp_loot_')?btn('Bán '+v.name+' · 15 vàng','sellLoot('+i+','+n+')','mini'):'').join(''):''}</div>
  ${!B&&u.bench?.length?'<b>Kỹ năng dự bị · Chọn để đổi</b><div class="actions">'+u.bench.map((id,k)=>btn(SK.find(t=>t.id===id).name,'swapTrait('+i+','+k+')','mini')).join('')+'</div>':''}
  <div class="actions">${bag}</div>
- ${B?'':btn('Về quân phổ','armyList()')}</div></div>`,true)
+ ${B?'':btn('Về quân phổ','armyList()')}
+ </div>`,true)
 }
 function equip(i,n){
  const u=B?B.units[i]:G.army[i];if(!u.gear[n]||u.grounded&&!footWeapon(u.gear[n]))return;u.eq=n
@@ -7133,7 +7226,7 @@ function equip(i,n){
 function useItem(i,k,path=0){
  const u=G.army[i];if(!itemOK(u,k)||(!G.bag[k]&&k!=='clean'))return
  if(k==='seal'){
-  if(!path)return box('Chuyển chức · '+u.name,'<div class="stack"><p>Dùng 1 Ấn. Chọn một lần để mở Crit II và chiến kỹ thứ hai.</p>'+btn('Võ Thánh · +3 Công, +3 Phép, +3 lực đánh và hồi máu bản đồ',"useItem("+i+",'seal',1)",'gold')+btn('Thần Tướng · +6 HP, +3 Thủ, +3 công phản kích',"useItem("+i+",'seal',2)",'act')+'</div>')
+  if(!path)return box('Chuyển chức · '+u.name,'<div class="stack"><p>Dùng 1 Ấn. Chọn một lần để mở Tuyệt kỹ và chiến kỹ thứ hai.</p>'+btn('Võ Thánh · +3 Công, +3 Phép, +3 lực đánh và hồi máu bản đồ',"useItem("+i+",'seal',1)",'gold')+btn('Thần Tướng · +6 HP, +3 Thủ, +3 công phản kích',"useItem("+i+",'seal',2)",'act')+'</div>')
   if(!promote(u))return
   u.path380=path
   if(path===1){u.str+=3;u.mag+=3}else{u.hp+=6;u.life+=6;u.def+=3}
@@ -7148,14 +7241,14 @@ function useItem(i,k,path=0){
   if(['hammer','staff'].includes(k))wp(u).uses=wp(u).cap
  }
  camp(G.route);inspect(i)
- if(k==='seal'&&masterOf(u))toast(u.name+' · '+masterOf(u).rank+' · Đã mở Crit II và chiến kỹ 2')
+ if(k==='seal'&&masterOf(u))toast(u.name+' · '+masterOf(u).rank+' · Đã mở Tuyệt kỹ và chiến kỹ 2')
 }
 function guide(){
  box('Binh thư · V5.1',`<section class="manual">
- <h3>Thăng tiến nhanh (V5.1)</h3><p>Cấp 1 có nội tại độc quyền (cả 56 tướng đều có hiệu lực ngay từ cấp 1) và chí mạng ×1,5. Cấp 3 mở Crit I. Cấp 6 mở nhóm bị động và Chiến kỹ 1. Cấp 12 dùng 1 Ấn chuyển chức trong Quân phổ để chọn hướng Võ Thánh / Thần Tướng, mở Crit II và Chiến kỹ 2. Cấp 18 sau chuyển chức mở Crit III. Cấp 24 thức tỉnh nội tại độc quyền (+50% hiệu lực). Tướng mới gia nhập tự cân bằng cấp độ theo đội hình.</p>
+ <h3>Thăng tiến nhanh (V5.1)</h3><p>Cấp 1 có nội tại độc quyền (cả 56 tướng đều có hiệu lực ngay từ cấp 1) và chí mạng ×1,5. Cấp 3 mở Kỹ năng 1 bấm chủ động (20 sĩ khí, hồi 3 lượt). Cấp 6 mở nhóm bị động và Chiến kỹ 1. Cấp 12 dùng 1 Ấn chuyển chức trong Quân phổ để chọn hướng Võ Thánh / Thần Tướng, mở Tuyệt kỹ bấm chủ động (35 sĩ khí, hồi 4 lượt) và Chiến kỹ 2. Cấp 18 sau chuyển chức mở Thần kỹ (50 sĩ khí, hồi 5 lượt). Chí mạng tách riêng: mọi đòn trúng đều có tỉ lệ chí mạng theo Kỹ, sát thương ×1,5. Cấp 24 thức tỉnh nội tại độc quyền (+50% hiệu lực). Tướng mới gia nhập tự cân bằng cấp độ theo đội hình.</p>
  <h3>Phá Thế (Break) & Giao đấu</h3><p>Đánh bằng lợi thế khắc hệ vũ khí (Kiếm/Đao › Phủ/Bổng › Thương/Kích › Kiếm/Đao), đánh Gọng kìm, hoặc đánh vỡ lớp khiên cuối của địch sẽ kích hoạt ⚡ Phá Thế trong lượt đó: mục tiêu mất quyền phản kích, mất trạng thái Giữ thế và chịu thêm +25% sát thương từ mọi đòn tiếp theo!</p>
  <p>Tỷ lệ chí mạng bằng SKL người đánh trừ một nửa LCK mục tiêu. Không giới hạn trần 99 sát thương (tối đa 999). Khi chiến kỹ kết liễu địch, tướng nhận đủ EXP hạ gục và cộng điểm mạng cho vũ khí.</p>
- <h3>Lò Rèn, Khắc Ấn & Ma Binh / Thánh Binh</h3><p>Thắng trận thưởng Tinh Thiết (⚒). Dùng Vàng và Tinh Thiết tại Lò Rèn để cường hóa vũ khí từ +1 đến +5 (+1 Công, +3 Trúng mỗi cấp; +3 giảm 1 Nặng; +5 thêm +10% sát thương Crit), hoặc Khắc Ấn (Hỏa Văn, Huyết Ấn, Tật Phong, Phá Giáp, Cuồng Nộ). Vũ khí tích lũy sát thương Crit từ mạng thứ 16 và thức tỉnh ở mạng 35 thành Sao Xanh (Thánh Binh: +2 Công, +10 Trúng, +15% Crit Dmg, vô hạn độ bền) hoặc Sao Đỏ (Ma Binh: +6 Công, +25% Crit Dmg, xuyên 1 khiên, 12% phản phệ không gây tử vong).</p>
+ <h3>Lò Rèn, Khắc Ấn & Ma Binh / Thánh Binh</h3><p>Thắng trận thưởng Tinh Thiết (⚒). Dùng Vàng và Tinh Thiết tại Lò Rèn để cường hóa vũ khí từ +1 đến +5 (+1 Công, +3 Trúng mỗi cấp; +3 giảm 1 Nặng; +5 thêm +10% sát thương kỹ năng), hoặc Khắc Ấn (Hỏa Văn, Huyết Ấn, Tật Phong, Phá Giáp, Cuồng Nộ). Vũ khí tích lũy sát thương kỹ năng từ mạng thứ 16 và thức tỉnh ở mạng 35 thành Sao Xanh (Thánh Binh: +2 Công, +10 Trúng, +15% ST kỹ năng, vô hạn độ bền) hoặc Sao Đỏ (Ma Binh: +6 Công, +25% ST kỹ năng, xuyên 1 khiên, 12% phản phệ không gây tử vong).</p>
  <h3>10 Linh Ấn Thần Thú</h3><p>Hạ lần đầu mỗi Thần Thú sẽ mở Linh Ấn tương ứng (gắn tại mục Linh Ấn hoặc Hồ sơ tướng) mang hiệu ứng độc nhất như Hồi sinh Niết bàn, Khiên Kim Nhân, Hút máu U Minh hay Thiên Lôi Bích Lân.</p>
  <h3>Cửu U Ma Tháp · Roguelite</h3><p>Chế độ chơi vô tận truy cập từ màn hình chính hoặc Doanh trại (lưu tách biệt, không ảnh hưởng chiến dịch chính). Tự do chọn 4 trong toàn bộ 56 danh tướng ở trạng thái Chuyển chức cấp 15, vượt các tầng 18×18, chọn 1 trong 3 Phúc Ấn sau mỗi tầng, có chế độ Thử Thách Ngày (Daily Seed) và xuất Thẻ Thành Tích PNG.</p>
  <h3>New Game+ (Vòng 110+) & Chân kết cục #4</h3><p>Sau khi hoàn thành Cửu U, có thể khởi hành Vòng mới (NG+): giữ nguyên Linh Ấn, vũ khí đã rèn/khắc ấn, Tinh Thiết và mở sẵn toàn bộ 56 tướng từ Hồi 1. Tại các trận gặp 4 anh em nhà họ Tạ (Hồi 6 Thục, Hồi 7 Ngô, Hồi 6 Ngụy, Hồi 8 Quần), đưa Chủ Soái đứng cạnh khi họ còn ≤ 40% HP để Trao Vật Chứng và cứu cả 4 người — mở khóa Chân kết cục #4 “Chuyến Đò Bình Minh”.</p>
@@ -7748,12 +7841,10 @@ async function cinema(seq){
  for(let s of seq){
   let {a,d,action,alife,start,damage,hit,crit,back}=s
   if(skip)continue
-  if(scenes===2||scenes===1&&!crit){view.hidden=true;await quickSwing(s);continue}
+  if(scenes===2||scenes===1&&!crit&&!s.skill){view.hidden=true;await quickSwing(s);continue}
   if(back)action='attack'
-  const heavy=s.tier===0&&crit&&!back
-  if(action==='crit'&&s.tier!=null)action=['attack','crit','burst','master'][s.tier]
-  else if(action==='crit'&&masterOf(a))action='master'
-  else if(a.i<heroCount&&action==='crit'&&(s.newCrit??wantsBurst(a.i)))action='burst'
+  const heavy=crit&&!s.skill&&!back
+  if(heavy)action='attack'
   const def=action==='dodge'||action==='block',hero=def?d:a,target=def?a:d
   try{
 
@@ -7938,15 +8029,15 @@ function journal(){if(!locked)box('Nhật ký trận','<details open><summary cl
 function pace(){rate=rate===1?1.5:rate===1.5?2:1;prefs();if(B)refresh()}
 function cycleScenes(){scenes=(scenes+1)%3;prefs();if(B)refresh()}
 function danger(){reveal=!reveal;refresh()}
-function showForecast(u,v){
+function showForecast(u,v,skill=0){
  const f=forecast(u,v),can=reach(u,u.pos,v.pos),broken=u.broken50===B.turn||(other&&u===other&&forecast(v,u).willBreak)
  return `<div class="box"><div class="between"><b class="${u.side?'bad':'sky'}">${u.name}</b><b>${u.life} HP</b></div>${gauge(u.life,u.hp,u.side?'enemy':'')}
- <div style="margin-top:8px" class="muted">${broken?'<b class="warm">⚡ Bị Phá Thế · Không phản kích</b>':!can?'Ngoài tầm phản kích':`<div class="between">Sát thương <b class="warm">${f.damage} × ${Math.min(wp(u).uses,f.count)}${f.factor>1?' · Khắc hệ':''}${f.edge>0?' · Lợi thế':f.edge<0?' · Bất lợi':''}</b></div>
+ <div style="margin-top:8px" class="muted">${broken?'<b class="warm">⚡ Bị Phá Thế · Không phản kích</b>':!can?'Ngoài tầm phản kích':`<div class="between">Sát thương <b class="warm">${skill?f.skill:f.damage} × ${skill?1:Math.min(wp(u).uses,f.count)}${f.factor>1?' · Khắc hệ':''}${f.edge>0?' · Lợi thế':f.edge<0?' · Bất lợi':''}</b></div>
  ${f.willBreak?'<span class="v5tag break">⚡ PHÁ THẾ · Khóa phản đòn</span> ':''}${f.isBroken?'<span class="v5tag break">⚡ Đang Phá Thế (+25% ST)</span> ':''}
  ${f.innate!=null?'<b class="warm">◆ '+innate35[f.innate][0]+'</b>':''}
  ${f.pinch&&!f.locked?'<b class="warm">Gọng kìm +5</b>':''}${f.ward?'<div class="muted">Trại địch · −'+f.ward+'% sát thương</div>':''}
  <div class="between">Trúng <b>${f.hit}% (${lookup[f.hit]}%)</b></div>
- <div class="between">Chí mạng khi trúng <b>${f.crit}%</b></div><div class="between">Khi chí mạng <b>${f.critical} HP</b></div>`}</div></div>`
+ <div class="between">Chí mạng khi trúng <b>${f.crit}%</b></div><div class="between">Khi chí mạng ×1,5 <b>${skill?f.skillCrit:f.critical} HP</b></div>`}</div></div>`
 }
 function support375(u){let options=''
   if(G.bag.herb&&u.life<u.hp)options+=btn('Thuốc ×'+G.bag.herb,"assist('herb')",'mini')
@@ -7965,10 +8056,12 @@ function info(){
  if(!u)return '<div class="pad stack"><h3>'+ (B.phase?'Địch hành động':'Chọn một tướng')+'</h3><p>'+ (locked?'Đang xử lý lượt đánh.':'Chạm một tướng xanh để xem vùng di chuyển. Chạm vào tướng đỏ để xem tầm đánh.')+'</p></div>'
  if(other&&!locked){
    const f=forecast(u,other)
-   return `<div class="pad stack"><div class="between"><b class="label">Dự báo</b>${btn('Hủy','cancelMove()','mini')}</div>${showForecast(u,other)}
+   const aim=aimSkill51&&skillReady51(u,aimSkill51)?aimSkill51:0
+   return `<div class="pad stack"><div class="between"><b class="label">Dự báo${aim?' · '+skillName51(u,aim):''}</b>${btn('Hủy','cancelMove()','mini')}</div>${showForecast(u,other,aim)}
    ${showForecast(other,u)}${f.locked?'<small>Hắc Long miễn sát thương đến khi cả bốn chủ soái phá giáp.</small>':''}
-   ${btn('Tấn công','strike()','gold fill')}
-   <p class="muted">${basic380(u)?'Chí mạng ×1,5 sát thương':signatures[u.i]}<br>Số trong ngoặc là tỉ lệ thực.</p></div>`
+   ${skillBtns51(u)}
+   ${btn(aim?'Tung '+skillName51(u,aim)+' · '+skillCost51[aim]+' sĩ khí':'Tấn công','strike()','gold fill')}
+   <p class="muted">${aim?signatures[u.i]:'Chí mạng ×1,5 sát thương khi trúng'}<br>Số trong ngoặc là tỉ lệ thực.</p></div>`
  }
  const w=wp(u),idx=B.units.indexOf(u)
  let options=''
@@ -7980,6 +8073,7 @@ function info(){
  <div class="pad stack">
  ${'<div><div class="between"><b class="warm">Sĩ khí</b><small>'+u.rage+'%</small></div>'+gauge(u.rage,100,'fire')+'</div>'}
  <div class="between"><span class="muted">${wk(w)}<br>${w.uses}/${w.cap} · Tầm ${w.min}–${w.max}</span>${btn('Hồ sơ','inspect('+idx+')','mini',locked)}</div>
+ ${skillBtns51(u)}
  ${skillTab383(u)}
  ${u.broken50===B.turn?'<span class="v5tag break">⚡ Đang Phá Thế (+25% ST nhận, không phản đòn)</span>':''}
  ${buff340(u)?'<small class="warm">'+buff340(u)+'</small>':''}
@@ -8035,10 +8129,10 @@ function hud375(){
  h=row('<b>'+a.s.name+'</b>',detail)+row('<strong>'+msg+'</strong>')+row(btn('Hủy chiêu','cancel340()'),btn('Thi triển · '+a.list.length,'cast340()','gold',!a.list.length))
  }else if(u&&other&&!locked){
  const fAtk=forecast(u,other)
- const line=(v,d)=>{const f=forecast(v,d),brk=v===other&&(v.broken50===B.turn||fAtk.willBreak);return '<b>'+v.name+' · '+v.life+' HP</b><small>'+(brk?'⚡ Bị Phá Thế · Không phản đòn':!reach(v,v.pos,d.pos)?'Không phản đòn':f.locked?'Miễn sát thương':f.damage+'×'+Math.min(wp(v).uses,f.count)+(f.willBreak?' · ⚡PHÁ':'')+' · Trúng '+lookup[f.hit]+'% · Crit '+f.crit+'%')+'</small>'}
- h=row(line(u,other))+row(line(other,u))+row(detail,btn('Hủy','cancelMove()'),btn('Tấn công','strike()','gold'))
+ const line=(v,d)=>{const f=forecast(v,d),brk=v===other&&(v.broken50===B.turn||fAtk.willBreak);return '<b>'+v.name+' · '+v.life+' HP</b><small>'+(brk?'⚡ Bị Phá Thế · Không phản đòn':!reach(v,v.pos,d.pos)?'Không phản đòn':f.locked?'Miễn sát thương':(v===u&&aimSkill51?f.skill+'×1':f.damage+'×'+Math.min(wp(v).uses,f.count))+(f.willBreak?' · ⚡PHÁ':'')+' · Trúng '+lookup[f.hit]+'% · Chí mạng '+f.crit+'%')+'</small>'}
+ h=row(line(u,other))+row(line(other,u))+row(skillBtns375(u))+row(detail,btn('Hủy','cancelMove()'),btn(aimSkill51?'Tung '+skillLabel51[aimSkill51]:'Tấn công','strike()','gold'))
  }else if(u&&!u.side&&!u.done&&!locked){
- h+=row(from!==null?btn('Hủy bước','cancelMove()'):btn('Vùng địch','danger()',reveal?'act':''),btn('Hỗ trợ','sheet375(2)','',!support375(u)),btn('Thủ +4',"assist('wait')"),btn('Hết lượt','askPass()','gold'))
+ h+=row(skillBtns375(u))+row(from!==null?btn('Hủy bước','cancelMove()'):btn('Vùng địch','danger()',reveal?'act':''),btn('Hỗ trợ','sheet375(2)','',!support375(u)),btn('Thủ +4',"assist('wait')"),btn('Hết lượt','askPass()','gold'))
  }else h+=row('<b>'+(locked?'Đang hành động…':u?.side?'Đang xem địch':u?'Đã hành động':'Chọn tướng trên bản đồ')+'</b>',btn('Vùng địch','danger()',reveal?'act':'',locked),btn('Hết lượt','askPass()','gold',locked))
  updatePart('dock375',h)
 }
@@ -8086,14 +8180,14 @@ async function moveTo(p){
 }
 function cancelMove(){
  if(locked)return
- aim340=null
+ aim340=null;aimSkill51=0
  if(selected&&from!==null){selected.pos=from;focus50(from)}
  from=null;other=null;refresh()
 }
 async function strike(){
  if(restricted()||!selected||!other||!reach(selected,selected.pos,other.pos))return
- remember30();locked=true;let u=selected,d=other;u.done=true
- duelLine(u,d);await cinema(exchange(u,d))
+ remember30();locked=true;let u=selected,d=other,sk=aimSkill51;aimSkill51=0;u.done=true
+ duelLine(u,d);await cinema(exchange(u,d,sk))
  await finishAction(u)
 }
 async function assist(type,j){
@@ -8159,7 +8253,7 @@ async function aiAction(u){
  if(target&&!order&&p!==u.pos)warmDuel(u,target)
  if(p!==u.pos)await moveUnit(u,pathmap(u).get(p))
  if(order){applyOrder(u,order.kind,order.v);await wait(85/(rate*2))}
- else if(target){u.fought=true;u.done=true;duelLine(u,target);await cinema(exchange(u,target))}
+ else if(target){u.fought=true;u.done=true;duelLine(u,target);await cinema(exchange(u,target,aiSkill51(u,target)))}
  else{u.guard=true;await wait((autoplay?35:125)/(rate*2))}
  if(u.life)landing(u)
  u.done=true
@@ -8373,7 +8467,7 @@ function archive30(i=0,inBattle=false){
  box('Chuyện bên quân trướng · '+(i+1)+' / '+tales30.length,'<div class="stack">'+btn('▶ Nghe đối thoại','closeBox();talk51(window.__duet51,()=>archive30('+i+'))','gold')+'<div class="actions">'+btn('‹ Trước','archive30('+((i+35)%36)+')')+btn('Tiếp ›','archive30('+((i+1)%36)+')','gold')+'</div></div>')
 }
 
-Object.assign(window,{startBoard,skills383,skillHelp379,finale378,sheet375,showWarning36,book35,choose340,cast340,cancel340,plan50,zoom50,jump50,roster50,toggleMeter,togglePerformance,exportOld,archive30,rewind30,sellLoot,swapTrait,switchMusic,toggleCritStyle,hunt,bossDemo,showcase,pickEnemy,pickDuel,setGroup,demonstrate,home,options,guide,resume,closeBox,exportSave,openSave,confirmRetreat,retreat,audioToggle,newGame,createGame,pickFirst,mode,camp,council,meet,rescue,world,forkWay,toggleParty,market,buy,armyList,inspect,equip,useItem,launch,tap,journal,toggleAI,cycleScenes,pace,danger,askPass,pass,cancelMove,assist,strike,skipScene:()=>{skip=true}})
+Object.assign(window,{startBoard,skills383,skillHelp379,finale378,sheet375,showWarning36,book35,choose340,cast340,cancel340,plan50,zoom50,jump50,roster50,toggleMeter,togglePerformance,exportOld,archive30,rewind30,sellLoot,swapTrait,switchMusic,hunt,bossDemo,showcase,pickEnemy,pickDuel,setGroup,demonstrate,home,options,guide,resume,closeBox,exportSave,openSave,confirmRetreat,retreat,audioToggle,newGame,createGame,pickFirst,mode,camp,council,meet,rescue,world,forkWay,toggleParty,market,buy,armyList,inspect,skillDetail51,chooseSkill51,equip,useItem,launch,tap,journal,toggleAI,cycleScenes,pace,danger,askPass,pass,cancelMove,assist,strike,skipScene:()=>{skip=true}})
 dlg.addEventListener('cancel',e=>{if(dlg.dataset.fixed==='1')e.preventDefault()})
 dlg.addEventListener('click',e=>{if(e.target===dlg&&dlg.dataset.fixed!=='1'){let b=dlg.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)closeBox()}})
 document.addEventListener('pointerdown',unlockSound,true)
@@ -8439,8 +8533,7 @@ try{
   if(typeof cfg.musicOn==='boolean')musicOn=cfg.musicOn
   if(typeof cfg.soundOn==='boolean')soundOn=cfg.soundOn
   if([1,1.5,2].includes(cfg.rate))rate=cfg.rate
-  if([0,1,2].includes(cfg.critStyle))critStyle=cfg.critStyle
-  if(attackRates.includes(cfg.attackRate))attackRate=cfg.attackRate
+    if(attackRates.includes(cfg.attackRate))attackRate=cfg.attackRate
   if(cfg.cinemaVersion===2&&[0,1,2].includes(cfg.scenes))scenes=cfg.scenes
  }
 }catch{}

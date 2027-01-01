@@ -35,10 +35,10 @@
   { gold: 280, ore: 2, perk: '+2 Công, +6 Trúng' },
   { gold: 420, ore: 3, perk: '+3 Công, +9 Trúng, −1 Nặng' },
   { gold: 600, ore: 4, perk: '+4 Công, +12 Trúng, −1 Nặng' },
-  { gold: 850, ore: 5, perk: '+5 Công, +15 Trúng, −1 Nặng, +10% ST Crit' }
+  { gold: 850, ore: 5, perk: '+5 Công, +15 Trúng, −1 Nặng, +10% ST kỹ năng' }
  ]
  const ENCHANTS = [
-  { id: 'fire',   name: 'Hỏa Văn',   gold: 600, ore: 2, desc: '+3 sát thương hỏa cố định; khi Crit lan 3 sát thương sang địch kề bên.' },
+  { id: 'fire',   name: 'Hỏa Văn',   gold: 600, ore: 2, desc: '+3 sát thương hỏa cố định; khi chí mạng lan 3 sát thương sang địch kề bên.' },
   { id: 'vamp',   name: 'Huyết Ấn',  gold: 600, ore: 2, desc: 'Hút 20% sát thương gây ra hồi HP cho người đánh.' },
   { id: 'wind',   name: 'Tật Phong', gold: 600, ore: 2, desc: '+2 Tốc đánh và +8 Trúng.' },
   { id: 'pierce', name: 'Phá Giáp',  gold: 600, ore: 2, desc: 'Xuyên 35% Thủ/Kháng phép mục tiêu và phá thêm 1 lớp khiên.' },
@@ -48,7 +48,7 @@
  // ---------- 3. 18 PHÚC ẤN ROGUELITE (PHASE 3) ----------
  const BOONS = [
   { id: 'crit20',     name: 'Sát Ý Cực Hạn',      tag: 'Chí mạng', desc: '+20% Tỷ lệ chí mạng cho toàn đội.' },
-  { id: 'critdmg35',  name: 'Phá Thiên Trảm',     tag: 'Chí mạng', desc: '+35% Sát thương chí mạng cho toàn đội.' },
+  { id: 'critdmg35',  name: 'Phá Thiên Trảm',     tag: 'Chí mạng', desc: '+35% Sát thương kỹ năng cho toàn đội.' },
   { id: 'sk_half',    name: 'Khí Hải Vô Biên',    tag: 'Chiến kỹ', desc: 'Chiến kỹ bản đồ giảm 50% Sĩ khí tiêu hao.' },
   { id: 'mov2',       name: 'Thần Hành Bách Lý',  tag: 'Cơ động',  desc: '+2 Bước di chuyển cho toàn đội.' },
   { id: 'break_ref',  name: 'Liên Hoàn Phá Thế',  tag: 'Phá thế',  desc: 'Kích hoạt ⚡ Phá Thế hồi ngay 1 hành động (1 lần/lượt mỗi tướng).' },
@@ -419,13 +419,13 @@
    return '<div class="box stack"><div class="between"><b class="warm">' + enc.name + '</b>' + (owned ? '<span class="v5tag">Đang khắc</span>' : '<small>' + enc.gold + 'v · ⚒' + enc.ore + '</small>') + '</div><small>' + enc.desc + '</small>' + E.btn(owned ? 'Đã khắc ấn này' : 'Khắc ' + enc.name, "V5.enchantWeapon(" + forgeHero + "," + forgeSlot + ",'" + enc.id + "')", owned ? '' : 'act mini', !ok) + '</div>'
   }).join('')
   const blessHtml = w.blessing
-   ? '<div class="box between"><div class="grow"><b class="warm">' + (w.blessing === 'blue' ? '★ Thánh Binh (Sao xanh)' : '★ Ma Binh (Sao đỏ)') + '</b><p class="muted">' + (w.blessing === 'blue' ? '+2 Công, +10 Trúng, +15% ST Crit, vô hạn độ bền.' : '+6 Công, +25% ST Crit, xuyên 1 khiên, 12% phản phệ không tử vong.') + '</p></div>' + E.btn(w.blessing === 'red' ? 'Tẩy thành Sao xanh · 180v' : 'Đổi thành Sao đỏ · 180v', 'V5.swapBlessing(' + forgeHero + ',' + forgeSlot + ')', 'mini gold', G.gold < 180) + '</div>'
+   ? '<div class="box between"><div class="grow"><b class="warm">' + (w.blessing === 'blue' ? '★ Thánh Binh (Sao xanh)' : '★ Ma Binh (Sao đỏ)') + '</b><p class="muted">' + (w.blessing === 'blue' ? '+2 Công, +10 Trúng, +15% ST kỹ năng, vô hạn độ bền.' : '+6 Công, +25% ST kỹ năng, xuyên 1 khiên, 12% phản phệ không tử vong.') + '</p></div>' + E.btn(w.blessing === 'red' ? 'Tẩy thành Sao xanh · 180v' : 'Đổi thành Sao đỏ · 180v', 'V5.swapBlessing(' + forgeHero + ',' + forgeSlot + ')', 'mini gold', G.gold < 180) + '</div>'
    : '<div class="box"><small>Vũ khí đạt 35 mạng (hiện ' + w.kills + '/35) sẽ tự thức tỉnh Sao Xanh (Thánh Binh) hoặc Sao Đỏ (Ma Binh).</small></div>'
   E.box('⚒ Lò Rèn · ' + G.gold + 'v · ⚒ ' + (G.ore || 0) + ' Tinh Thiết', `<div class="stack">
    <div class="dlist gallery">${heroTabs}</div>
    <div class="cols"><div class="stack"><b class="label">Chọn vũ khí của ${u.name}</b>${wpBtns}
    <div class="box stack"><div class="between"><b class="warm">Cường hóa · +${lv} / +5</b><small>${next ? next.gold + ' vàng · ⚒ ' + next.ore + ' Tinh Thiết' : 'Đã đạt tối đa'}</small></div>
-   <p class="muted">${next ? 'Cấp kế (+' + (lv + 1) + '): ' + next.perk : 'Đã đạt đỉnh +5: +5 Công, +15 Trúng, −1 Nặng, +10% ST Crit.'}</p>
+   <p class="muted">${next ? 'Cấp kế (+' + (lv + 1) + '): ' + next.perk : 'Đã đạt đỉnh +5: +5 Công, +15 Trúng, −1 Nặng, +10% ST kỹ năng.'}</p>
    ${E.btn(next ? '⚒ Rèn lên +' + (lv + 1) : 'Đã tối đa +5', 'V5.forgeWeapon(' + forgeHero + ',' + forgeSlot + ')', 'gold fill', !canForge)}</div>
    ${blessHtml}</div>
    <div class="stack"><b class="label">Khắc Ấn Vũ Khí (chọn 1 hiệu ứng)</b><div class="v5grid2">${encBtns}</div></div></div>

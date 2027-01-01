@@ -5900,7 +5900,7 @@ function forecast(a     ,d     ,dragon=false,guard=false,counter=!!B&&!!B.phase!
 
 function scaleEnemy(u     ,rank       ,boss=false){
  const d=rank+(G.hard?(rank<2?1:2):0)+(rank>=7?2:1)
- u.hp+=d+(boss?8:0);u.str+=Math.floor(d*.56);u.mag+=Math.floor(d*.49);u.def+=Math.floor(d*.36);u.skl+=Math.floor(d*.46);u.spd+=Math.floor(d*.38);u.lv+=d+4;const d2=Math.max(0,rank-2);u.hp+=d2*2+(boss?d2:0);u.str+=Math.floor(d2*.8);u.mag+=Math.floor(d2*.7);u.def+=Math.floor(d2*.5);u.life=u.hp
+ u.hp+=d+(boss?8:0);u.str+=Math.floor(d*.56);u.mag+=Math.floor(d*.49);u.def+=Math.floor(d*.36);u.skl+=Math.floor(d*.46);u.spd+=Math.floor(d*.38);u.lv+=d+4;const d2=Math.max(0,rank-2);u.hp+=d2*2+(boss?d2:0);u.str+=Math.floor(d2*.8);u.mag+=Math.floor(d2*.7);u.def+=Math.floor(d2*.5);const d3=Math.max(0,rank);u.hp+=d3*4+(boss?14+d3*6:0);u.str+=Math.floor(d3*1.2);u.mag+=Math.floor(d3*1.0);u.def+=Math.floor(d3*.8);u.skl+=Math.floor(d3*.5);u.spd+=Math.floor(d3*.4);u.life=u.hp
 }
 function wave(i       ,p       ){
  let u=recruit(i,-1),m=B.map
@@ -5914,7 +5914,7 @@ const footWeapon=(w       )=>w.id.startsWith('wp_sword_')||w.id.startsWith('wp_l
 let expQ51=[],expBusy51=false
 function earn(u     ,value       ){
  if(u.side||u.lv>=u.cap||u.life<=0)return
- let gain=Math.min(100,Math.round(value*.78*(has(u,'elite')?1.35:1)))
+ let gain=Math.min(100,Math.round(value*.62*(has(u,'elite')?1.35:1)))
  if(gain<=0)return
  const ev51={i:u.i,name:u.name,fromLv:u.lv,fromExp:u.exp,gain,ups:[]}
  u.exp+=gain
@@ -7241,7 +7241,7 @@ function options(){
  <div class="box">Kỹ năng 1 / Tuyệt kỹ / Thần kỹ bấm chủ động trong trận, tốn 20/35/50 sĩ khí. Chí mạng tách riêng: mọi đòn trúng đều có tỉ lệ chí mạng, sát thương ×1,5.</div>
  <div class="between"><b>Tốc độ ra đòn</b>${attackControls()}</div>
  <div class="between"><b>Tốc độ hành quân</b>${btn(String(rate).replace('.',',')+'×','pace();options()')}</div>
- ${screen==='fight'?(B?.rogue50?btn('Kết thúc & Xuất Thẻ PNG','V5.finishRogueEarly()','gold')+btn('Tạm rời Cửu U Ma Tháp','V5.exitRogue()','danger'):btn('Làm lại trận','confirmRetreat(true)')+btn('Rút về doanh trại','confirmRetreat(false)')):''}
+ ${screen==='fight'?btn('Làm lại trận','confirmRetreat(true)')+btn('Rút về doanh trại','confirmRetreat(false)'):''}
  ${btn('Bản lưu cũ','exportOld()','mini')}
  ${stored?btn('Xuất tệp lưu','exportSave()'):''}${hasBackup()?btn('Tải bản lưu trước V3.8.4','exportSave(true)'):''}${btn('Nhập tệp lưu','openSave()')}
  ${screen!=='home'?btn('Về màn hình chính','home()'):''}
@@ -7264,7 +7264,6 @@ function home(r=rChoice){
  <div class="gate374"><div class="orn">TỨ ẤN · V5.1</div><h1>Hắc Long</h1>
  ${btn('Chơi mới','newGame()',stored?'':'gold')}
  ${btn('Chơi tiếp','resume()',stored?'gold':'',!stored)}
- ${window.V5?.openRogue?btn('Cửu U Ma Tháp · Roguelite'+(best?' ('+best+')':''),'V5.openRogue()','act'):''}
  </div>
  </section>`
 }
@@ -7276,7 +7275,7 @@ function chooseStart(){
 <div class="actions">${btn('Nhập tệp lưu','openSave()','mini')}${btn('Tùy chọn','options()','mini')}</div></p>
  <div class="warm">Khởi binh · ${cast37[rChoice][0].map(i=>ART[i].name).join(' · ')}</div>
  <div class="statline">${btn('Du hành','mode(false)',hard?'':'act')}${btn('Sinh tử','mode(true)',hard?'act':'')}</div>
- <p class="muted">${hard?'Tử trận vĩnh viễn. Quân địch mạnh hơn. Tầng 1 Tháp Hoàn Hồn mở đài cứu tướng.':'Tướng gục sẽ hồi phục sau trận. Phù hợp cho lượt chơi đầu.'} Chủ soái gục sẽ thua trận.</p>
+ <p class="muted">${hard?'Tử trận vĩnh viễn, không cứu lại được. Quân địch mạnh hơn.':'Tướng gục sẽ hồi phục sau trận. Phù hợp cho lượt chơi đầu.'} Chủ soái gục sẽ thua trận.</p>
  ${stored?'<p class="bad">Bắt đầu sẽ thay thế chiến dịch đang lưu.</p>':''}
  ${btn(icon('flag')+'Bắt đầu chiến dịch','createGame()','gold big')}</div>`)
 }
@@ -7351,11 +7350,6 @@ function camp(r){
  ${G.ending37&&window.V5?.startNGPlus?btn('✦ Khởi hành Vòng '+(loop373(G)+1)+' (New Game+)','V5.startNGPlus()','gold big'):''}
  ${inCouncil&&!m&&final?btn(G.council>=4?'Hội quân · Đổi tướng':'Hội quân · Nhận tiếp tế','council()','act'):''}
  ${inCouncil&&m?btn('Hội quân · Nhận tiếp tế','council()','act'):''}
- ${window.V5?.openRogue?btn('Cửu U Ma Tháp · Roguelite (56 tướng tự chọn)','V5.openRogue()','act big'):''}
- ${showForge&&window.V5?.openBlacksmith?btn('⚒ Lò Rèn · Rèn & Khắc Ấn Vũ Khí (⚒ '+(G.ore||0)+' Tinh Thiết)','V5.openBlacksmith()'):''}
- ${showLore?btn('Chuyện bên quân trướng · 38 cuộc đối đáp','chronicle37()','act'):''}
- ${showLore?btn('Tái đấu · Thần thú '+countBeast37()+'/10','hunt()','act big'):''}
- ${showTower?btn('Giang Đông · Tháp Hoàn Hồn','world()','act big'):''}
  ${isDev?btn('Diễn võ · Chuyển chức (Dev)','setGroup(10)'):''}
  ${!showAll&&window.V5?.toggleCampAll?btn('Mở toàn bộ mục doanh trại','V5.toggleCampAll()','mini'):''}
  </section></div>
@@ -7580,7 +7574,6 @@ function guide(){
  <p>Tỷ lệ chí mạng bằng SKL người đánh trừ một nửa LCK mục tiêu. Không giới hạn trần 99 sát thương (tối đa 999). Khi chiến kỹ kết liễu địch, tướng nhận đủ EXP hạ gục và cộng điểm mạng cho vũ khí.</p>
  <h3>Lò Rèn, Khắc Ấn & Ma Binh / Thánh Binh</h3><p>Thắng trận thưởng Tinh Thiết (⚒). Dùng Vàng và Tinh Thiết tại Lò Rèn để cường hóa vũ khí từ +1 đến +5 (+1 Công, +3 Trúng mỗi cấp; +3 giảm 1 Nặng; +5 thêm +10% sát thương kỹ năng), hoặc Khắc Ấn (Hỏa Văn, Huyết Ấn, Tật Phong, Phá Giáp, Cuồng Nộ). Vũ khí tích lũy sát thương kỹ năng từ mạng thứ 16 và thức tỉnh ở mạng 35 thành Sao Xanh (Thánh Binh: +2 Công, +10 Trúng, +15% ST kỹ năng, vô hạn độ bền) hoặc Sao Đỏ (Ma Binh: +6 Công, +25% ST kỹ năng, xuyên 1 khiên, 12% phản phệ không gây tử vong).</p>
  <h3>10 Linh Ấn Thần Thú</h3><p>Hạ lần đầu mỗi Thần Thú sẽ mở Linh Ấn tương ứng (gắn tại mục Linh Ấn hoặc Chi tiết tướng) mang hiệu ứng độc nhất như Hồi sinh Niết bàn, Khiên Kim Nhân, Hút máu U Minh hay Thiên Lôi Bích Lân.</p>
- <h3>Cửu U Ma Tháp · Roguelite</h3><p>Chế độ chơi vô tận truy cập từ màn hình chính hoặc Doanh trại (lưu tách biệt, không ảnh hưởng chiến dịch chính). Tự do chọn 4 trong toàn bộ 56 danh tướng ở trạng thái Chuyển chức cấp 15, cấp sẵn binh khí chính rèn +2 (chế độ riêng, không ảnh hưởng chính truyện), vượt các tầng 18×18, chọn 1 trong 3 Phúc Ấn sau mỗi tầng, có chế độ Thử Thách Ngày (Daily Seed) và xuất Thẻ Thành Tích PNG.</p>
  <h3>New Game+ (Vòng 110+) & Chân kết cục #4</h3><p>Sau khi hoàn thành Cửu U, có thể khởi hành Vòng mới (NG+): giữ nguyên Linh Ấn, vũ khí đã rèn/khắc ấn, Tinh Thiết và mở sẵn toàn bộ 56 tướng từ Hồi 1. Tại các trận gặp 4 anh em nhà họ Tạ (Hồi 6 Thục, Hồi 7 Ngô, Hồi 6 Ngụy, Hồi 8 Quần), đưa Chủ Soái đứng cạnh khi họ còn ≤ 40% HP để Trao Vật Chứng và cứu cả 4 người — mở khóa Chân kết cục #4 “Chuyến Đò Bình Minh”.</p>
  <h3>Điều khiển</h3><p>Chạm tướng ta để điều khiển; chạm ra ngoài vạch di chuyển để hủy điều khiển; chạm tướng địch ngoài tầm để xem chi tiết địch (chỉ số, binh khí, đồ mang rơi, skill), địch trong tầm chạm để chọn mục tiêu đánh. Chạm hoặc kéo bản đồ, chụm 2 ngón để thu phóng trên di động. Dùng nút Tướng kế để chuyển nhanh sang tướng chưa hành động. Trong Menu có nút tải ngoại tuyến chương kế (~8 MB), tùy chỉnh tốc độ và chế độ Dev (Diễn võ).</p></section>`,true)
 }

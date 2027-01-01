@@ -5957,13 +5957,14 @@ async function expShow51(ev){
  let skip=false
  el.addEventListener('pointerdown',()=>{skip=true})
  const animateBar=async(from,to)=>{
-  const dur=fast?160:Math.max(420,Math.min(1100,(to-from)*14))
-  const t0=performance.now()
+  const dur=(fast?520:Math.max(950,Math.min(2300,(to-from)*32)))/rate
+  const t0=performance.now();let lastV=from
   await new Promise(res=>{
    const step=t=>{
     const p=skip?1:Math.min(1,(t-t0)/dur)
     const v=Math.round(from+(to-from)*p)
     bar.style.width=v+'%';num.textContent=v
+    if(v>lastV){if(v%2===0||v===to)tick51(v);lastV=v}
     if(p<1)requestAnimationFrame(step);else res()
    }
    requestAnimationFrame(step)
@@ -5976,21 +5977,22 @@ async function expShow51(ev){
   for(const up of ev.ups){
    skip=false
    lvnum.innerHTML=up.lv+' <span class="up51">LÊN CẤP!</span>'
-   chime(880);setTimeout(()=>chime(1175),fast?60:160)
+   bell51(784,.13,.7);setTimeout(()=>bell51(1047,.13,.8),(fast?170:380)/rate)
    const rows=statKeys.map((k,idx)=>({k,label:statVN[idx]})).filter(r=>r.k!=='mov'||up.gains.mov>0)
    extra.innerHTML='<div class="stats51">'+rows.map(r=>'<div class="st51" data-k="'+r.k+'"><span>'+r.label+'</span><span>'+up.before[r.k]+'<span class="plus51"></span></span></div>').join('')+'</div>'+(up.milestone?'<div class="mile51">✦ '+up.milestone+'</div>':'')
-   await expWait51(fast?120:420,el)
+   await expWait51((fast?260:680)/rate,el);let gainN51=0
    for(const r of rows){
     const row=extra.querySelector('[data-k="'+r.k+'"]')
     row.classList.add('show51')
     if(up.gains[r.k]>0){
      row.classList.add('gain51')
      row.querySelector('.plus51').textContent='→ '+(up.before[r.k]+1)+' +1'
-     chime(1047)
-    }
-    await expWait51(fast?45:300,el)
+     const hz51=[1047,1175,1319,1568,1760,2093,2349,2637][Math.min(gainN51++,7)];window.__pace51.statBells.push(hz51);bell51(hz51,.14,.65)
+    }else bell51(392,.025,.22)
+    await expWait51((fast?150:540)/rate,el)
    }
-   await expWait51(fast?160:750,el)
+   if(up.milestone){bell51(880,.12,.6);setTimeout(()=>bell51(1319,.12,.8),180/rate)}
+   await expWait51((fast?340:1050)/rate,el)
    extra.innerHTML='';lvnum.textContent=up.lv
    bar.style.width='0%';num.textContent='0'
   }
@@ -5999,7 +6001,7 @@ async function expShow51(ev){
  }else{
   await animateBar(ev.fromExp,ev.toExp)
  }
- await expWait51(fast?120:480,el)
+ await expWait51((fast?260:720)/rate,el)
  el.remove()
 }
 async function expFlush51(){
@@ -6886,7 +6888,7 @@ async function drawQuickSwing(s){
  const color=s.broke50?'#ff9e42':s.crit?'#ffdc6e':s.a.side?'#ff8068':'#71ebff',miss=!s.hit
  let sounded=false
  const heavyMap=s.crit&&!s.skill&&!s.back
- const duration=heavyMap?920:autoplay?375:505
+ const duration=(heavyMap?1250:autoplay?590:820)/attackRate
  const boom=heavyMap&&soundOn&&ac?soundBuffer(ART[s.a.i],'heavy',1500).catch(()=>null):null
  const before=[{...s.a,life:s.alife??s.a.life},{...s.d,life:s.start??s.d.life}]
  let earlier=null
@@ -7017,6 +7019,60 @@ function chime(hz=590){
  if(!soundOn)return
  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume()
  const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.frequency.value=hz;o.type='triangle';g.gain.value=.07;g.gain.exponentialRampToValueAtTime(.0001,t+.18);o.connect(g).connect(ac.destination);o.start();o.stop(t+.2)}catch{}
+}
+/* Nhịp trận chậm rãi + tiếng di chuyển/lên cấp (V5.1 nhipcham) */
+window.__pace51={steps:[],expTicks:0,statBells:[],enemyTurns:[]}
+let paceBoost51=false
+function paceWait51(ms){return wait(ms/(rate*(paceBoost51?3.2:1)))}
+function bell51(hz=1047,vol=.12,dur=.55){
+ if(!soundOn)return
+ try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()
+  const t=ac.currentTime
+  for(const [mul,g] of [[1,vol],[2.76,vol*.32],[5.4,vol*.1]]){
+   const o=ac.createOscillator(),gn=ac.createGain();o.type='sine';o.frequency.value=hz*mul
+   gn.gain.setValueAtTime(g,t);gn.gain.exponentialRampToValueAtTime(.0001,t+dur)
+   o.connect(gn).connect(ac.destination);o.start(t);o.stop(t+dur+.05)
+  }
+ }catch{}
+}
+function tick51(p=0){
+ window.__pace51.expTicks++
+ if(!soundOn)return
+ try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()
+  const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain()
+  o.type='sine';o.frequency.value=620+p*5.2
+  g.gain.setValueAtTime(.028,t);g.gain.exponentialRampToValueAtTime(.0001,t+.07)
+  o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.09)
+ }catch{}
+}
+function moveKind51(u){
+ const j=job(u),id=j?.id||'',tr=j?.traits||[]
+ if(id==='class_beast'||id==='class_dragon'||tr.includes('beast')||tr.includes('dragon')||(u.boss&&u.i>=58)||/Voi|Tượng|Thần thú/.test(u.name||''))return 'beast'
+ if(id==='class_rider'||id==='class_wyvern'||tr.includes('horse')||tr.includes('air')||/Kỵ|Mã/.test(u.name||''))return 'horse'
+ if(['class_bow','class_mage','class_medic'].includes(id))return 'light'
+ return 'foot'
+}
+let noiseBuf51=null
+function stepSound51(u,n=0){
+ const kind=moveKind51(u)
+ window.__pace51.steps.push(kind)
+ if(!soundOn)return
+ try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()
+  if(!noiseBuf51){noiseBuf51=ac.createBuffer(1,ac.sampleRate*.3,ac.sampleRate);const d=noiseBuf51.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length)}
+  const conf={foot:[420,.075,.11,95],horse:[1500,.11,.07,150],beast:[180,.2,.3,52],light:[2400,.032,.06,0]}[kind]
+  const clop=(delay,pitch,gain)=>{
+   const t=ac.currentTime+delay,src=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain()
+   src.buffer=noiseBuf51;src.playbackRate.value=pitch*(0.92+Math.random()*.16)
+   f.type=kind==='light'?'highpass':'lowpass';f.frequency.value=conf[0]*(0.9+Math.random()*.2)
+   g.gain.setValueAtTime(gain,t);g.gain.exponentialRampToValueAtTime(.0001,t+conf[2])
+   let out=g
+   if(ac.createStereoPanner){const pan=ac.createStereoPanner();pan.pan.value=(n%2?.16:-.16);g.connect(pan);out=pan}
+   src.connect(f).connect(g);out.connect(ac.destination);src.start(t);src.stop(t+conf[2]+.03)
+   if(conf[3]){const o=ac.createOscillator(),og=ac.createGain();o.type='sine';o.frequency.setValueAtTime(conf[3]*pitch,t);o.frequency.exponentialRampToValueAtTime(conf[3]*.62,t+conf[2]);og.gain.setValueAtTime(gain*.85,t);og.gain.exponentialRampToValueAtTime(.0001,t+conf[2]);o.connect(og).connect(ac.destination);o.start(t);o.stop(t+conf[2]+.03)}
+  }
+  if(kind==='horse'){clop(0,1,conf[1]);clop(.085,.88,conf[1]*.72)}
+  else clop(0,n%2?.94:1.04,conf[1]*(0.9+Math.random()*.2))
+ }catch{}
 }
 function prefs(){try{localStorage.setItem(saveID+'_cfg',JSON.stringify({targetFPS,showFps,rate,attackRate,scenes,soundOn,musicOn,cinemaVersion:2}))}catch{}}
 const attackRates=[1,1.5,2]
@@ -7841,7 +7897,7 @@ function boardPaint(t=performance.now(),ghost=[]){
   mark(p,'#fbd35136','#ffda71',4,4)
   if(!at(p)){g.font='bold 15px system-ui';g.textAlign='center';g.fillStyle='#19131cdd';g.fillRect(x(p)*S+4,y(p)*S+52,S-8,22);g.fillStyle='#ffe7a3';g.fillText(gateLocked()?'KHÓA':goal==='exit'?'CỔNG':goal==='take'?'CỜ':'ĐÀN',x(p)*S+40,y(p)*S+69)}
  }
- if(!locked&&selected)mark(selected.pos,'#ffdb552b','#ffe693',4,3)
+ if(selected)mark(selected.pos,selected.side?'#ff3b301f':'#ffdb552b',selected.side?'#ff9a7a':'#ffe693',4,3)
  if(other)mark(other.pos,'#ff9b691f','#ff947a',4,4)
  if(B.scripted){
  if(B.map.k===8)for(let i=0;i<50;i++)mark(xy(i,y(B.keep)),'#ffce5330','#ffce53',1,1)
@@ -7944,10 +8000,11 @@ function frameGate(){
 }
 function tween(ms,draw){
  return new Promise((resolve,reject)=>{
-  const start=performance.now(),due=frameGate()
+  let virt=0,prev=performance.now();const due=frameGate()
   function frame(t){
    try{
-    const a=clamp((t-start)/ms,0,1)
+    virt+=(t-prev)*(paceBoost51?3.2:1);prev=t
+    const a=clamp(virt/ms,0,1)
     if(a>=1||due(t))draw(a,t)
     if(a<1)requestAnimationFrame(frame);else resolve()
    }catch(err){reject(err)}
@@ -7964,8 +8021,9 @@ async function moveUnit(u,path){
  walking=u
  try{
   boardPaint()
-  await tween(path.length*(B.wide&&u.side?44:autoplay?69:112)/(rate*2),(progress,t)=>{
+  let stepN51=-1;await tween(path.length*(autoplay?195:270)/rate,(progress,t)=>{
    const phase=progress*path.length,k=Math.min(path.length-1,Math.floor(phase)),f=phase-k
+    if(k!==stepN51){stepN51=k;stepSound51(u,k)}
    const p=pts[k],q=pts[k+1]
    move.x=(x(p)+(x(q)-x(p))*f)*S+40
    move.y=(y(p)+(y(q)-y(p))*f)*S+40
@@ -7988,7 +8046,7 @@ async function moveUnit(u,path){
 function gauge(v,m,cl=''){return `<div class="gauge ${cl}"><i style="width:${100*v/m}%"></i></div>`}
 // 2× giữ nhịp gốc của bản V2. Khi đổi tốc độ, chỉ tính phần thời gian đã trôi qua.
 async function playAttack(duration,audio,draw,stopped=()=>false){
- let previous=performance.now(),elapsed=0,scale=attackRate
+ let previous=performance.now(),elapsed=0,scale=attackRate*.68
  function tick(now){
   const stamp=Math.max(previous,now)
   elapsed=Math.min(duration,elapsed+(stamp-previous)*scale)
@@ -7996,7 +8054,7 @@ async function playAttack(duration,audio,draw,stopped=()=>false){
  }
  const clock={change(next){
   tick(performance.now())
-  scale=next
+  scale=next*.68
   if(audio)audio.playbackRate.value=scale/(audio.renderScale||1)
  }}
  const due=frameGate()
@@ -8454,13 +8512,13 @@ async function aiAction(u){
  }
  const order=supportOrder(u,attackPlan)
  if(u.side&&await tactics36(u,attackPlan)){
-  u.done=true;u.fought=true;refresh();return objective()
+  u.done=true;u.fought=true;refresh();await paceWait51(autoplay?200:380);return objective()
  }
  const skillPlan=!order&&auto340(u,attackPlan)
  if(skillPlan){
   await resolve340(u,skillPlan.s,skillPlan.p,skillPlan.cells,skillPlan.list)
   if(u.life)landing(u)
-  refresh();return objective()
+  refresh();await paceWait51(autoplay?200:380);return objective()
  }
  let {p,target}=order||attackPlan
  const distant=B.wide&&u.side&&!target&&(!team(0).some(v=>Math.min(dist(v.pos,u.pos),dist(v.pos,p))<=7)||(!visible50(u.pos)&&!visible50(p)))
@@ -8468,13 +8526,14 @@ async function aiAction(u){
   u.pos=p;u.done=true;u.guard=true
   return objective()
  }
- if(B.wide)focus50(p,target?.pos)
- refresh()
+ if(B.wide)focus50(u.pos,p)
+ cursor=u.pos;refresh()
  if(target&&!order&&p!==u.pos)warmDuel(u,target)
+ await paceWait51(autoplay?240:430)
  if(p!==u.pos)await moveUnit(u,pathmap(u).get(p))
- if(order){applyOrder(u,order.kind,order.v);await wait(85/(rate*2))}
- else if(target){u.fought=true;u.done=true;duelLine(u,target);await cinema(exchange(u,target,aiSkill51(u,target)))}
- else{u.guard=true;await wait((autoplay?35:125)/(rate*2))}
+ if(order){await paceWait51(autoplay?160:300);applyOrder(u,order.kind,order.v);await paceWait51(autoplay?220:420)}
+ else if(target){await paceWait51(autoplay?220:430);u.fought=true;u.done=true;duelLine(u,target);await cinema(exchange(u,target,aiSkill51(u,target)));await paceWait51(autoplay?200:380)}
+ else{u.guard=true;await paceWait51(autoplay?200:420)}
  if(u.life)landing(u)
  u.done=true
  refresh()
@@ -8485,9 +8544,9 @@ async function enemyPhase(resuming=false){
  if(!resuming){
   for(let u of B.units)u.broken50=0
   for(let u of team(1)){u.done=false;u.guard=false}
-  say('Đến lượt địch.');save()
+  say('Đến lượt địch · chạm bản đồ để tua nhanh.');save()
  }
- refresh();await wait(230/(rate*2))
+ refresh();paceBoost51=false;const paceT0=performance.now();await paceWait51(700)
  track36()
  for(const caster of alerts36())if(caster.intent36.turn<=B.turn){
   await impact36(caster)
@@ -8502,12 +8561,14 @@ async function enemyPhase(resuming=false){
   let result=await aiAction(u)
   await expFlush51();await lootFlush51()
   if(result)return end(result)
+  await paceWait51(autoplay?180:420)
   if(!B.wide||++batch%4===0||u.fought){save();await wait(0)}
  }
  if(B.rain&&B.strikeTurn===B.turn+1){
   chime(85)
   if(!lite&&!matchMedia('(prefers-reduced-motion: reduce)').matches)$('board').animate?.([{filter:'none'},{filter:'sepia(1) saturate(6) hue-rotate(315deg)',transform:'translateY(3px)'},{filter:'none'}],350)
  }
+ window.__pace51.enemyTurns.push(Math.round(performance.now()-paceT0));paceBoost51=false
  const result=nextRound()
  if(result)return end(result)
  locked=false;save();refresh(true);pending373()
@@ -8523,7 +8584,7 @@ async function toggleAI(){
   let result=await aiAction(u)
   await expFlush51();await lootFlush51()
   if(result)return end(result)
-  save();await wait(95/(rate*2))
+  save();await paceWait51(300)
  }
  if(B&&screen==='fight'&&!dlg.open){locked=false;if(!team(0).some(u=>!u.done))await enemyPhase();else refresh(true)}
 }
@@ -8687,10 +8748,12 @@ function archive30(i=0,inBattle=false){
  box('Chuyện bên quân trướng · '+(i+1)+' / '+tales30.length,'<div class="stack">'+btn('▶ Nghe đối thoại','closeBox();talk51(window.__duet51,()=>archive30('+i+'))','gold')+'<div class="actions">'+btn('‹ Trước','archive30('+((i+35)%36)+')')+btn('Tiếp ›','archive30('+((i+1)%36)+')','gold')+'</div></div>')
 }
 
+window.__pace51.api={step:stepSound51,earn,expFlush51,pass,toggleAI,state:()=>({turn:B?.turn,phase:B?.phase,wide:!!B?.wide,foes:B?team(1).length:0,sel:selected?.name||null,rate,attackRate,autoplay}),unit0:()=>team(0)[0]}
 Object.assign(window,{market,buy,buyWeapon51,giveWeapon51,buyNative51,startBoard,skills383,skillHelp379,finale378,sheet375,showWarning36,book35,choose340,cast340,cancel340,plan50,zoom50,jump50,roster50,toggleMeter,togglePerformance,exportOld,archive30,rewind30,sellLoot,swapTrait,switchMusic,hunt,bossDemo,showcase,pickEnemy,pickDuel,setGroup,demonstrate,home,options,guide,resume,closeBox,exportSave,openSave,confirmRetreat,retreat,audioToggle,newGame,createGame,pickFirst,mode,camp,council,meet,rescue,world,forkWay,toggleParty,market,buy,armyList,inspect,skillDetail51,chooseSkill51,equip,useItem,launch,tap,journal,toggleAI,cycleScenes,pace,danger,askPass,pass,cancelMove,assist,strike,skipScene:()=>{skip=true}})
 dlg.addEventListener('cancel',e=>{if(dlg.dataset.fixed==='1')e.preventDefault()})
 dlg.addEventListener('click',e=>{if(e.target===dlg&&dlg.dataset.fixed!=='1'){let b=dlg.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)closeBox()}})
 document.addEventListener('pointerdown',unlockSound,true)
+document.addEventListener('pointerdown',e=>{if(screen==='fight'&&locked&&B?.phase&&!paceBoost51&&e.target.closest?.('#board,#film')){paceBoost51=true;toast('Tua nhanh lượt địch ▸▸')}},true)
 document.addEventListener('visibilitychange',syncMusic)
 document.addEventListener('click',e=>{
  const button=e.target.closest('button');if(!button||button.disabled)return

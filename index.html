@@ -5575,7 +5575,7 @@ async function movie340(u,s,p,cells,list){
    g.drawImage(light,(n%3)*144,Math.floor(n/3)*144,144,144,-w/2,-h/2,w,h);g.restore()
   }
   chime(s.ally?620:225)
-  await tween((s.j?1720:1320)/attackRate,(t,ms)=>{
+  await tween((s.j?1720:1320)/(attackRate*2),(t,ms)=>{
    g.clearRect(cam.left*S,cam.top*S,cam.w*S,cam.h*S)
    const wind=C(t/.34),z=C((t-.34)/.32),q=C((t-.6)/.4),glow=Math.min(1,t*6,(1-t)*6),trail=Math.sin(z*pi)
    const tick=t<.34?wind*impact:impact+C((t-.34)/.59)*(art.duration-impact)
@@ -6775,7 +6775,7 @@ function wantsBurst(i){
  return critStyle===0
 }
 function prefs(){try{localStorage.setItem(saveID+'_cfg',JSON.stringify({targetFPS,showFps,rate,attackRate,critStyle,scenes,soundOn,musicOn,cinemaVersion:2}))}catch{}}
-const attackRates=[1,1.5]
+const attackRates=[1,1.5,2]
 let attackRate=1,activeAttack=null
 function attackControls(){
  return '<div class="attackSpeeds" role="group" aria-label="Tốc độ ra đòn">'+attackRates.map(n=>
@@ -7651,7 +7651,7 @@ async function moveUnit(u,path){
  walking=u
  try{
   boardPaint()
-  await tween(path.length*(B.wide&&u.side?44:autoplay?69:112)/rate,(progress,t)=>{
+  await tween(path.length*(B.wide&&u.side?44:autoplay?69:112)/(rate*2),(progress,t)=>{
    const phase=progress*path.length,k=Math.min(path.length-1,Math.floor(phase)),f=phase-k
    const p=pts[k],q=pts[k+1]
    move.x=(x(p)+(x(q)-x(p))*f)*S+40
@@ -7675,7 +7675,7 @@ async function moveUnit(u,path){
 function gauge(v,m,cl=''){return `<div class="gauge ${cl}"><i style="width:${100*v/m}%"></i></div>`}
 // 2× giữ nhịp gốc của bản V2. Khi đổi tốc độ, chỉ tính phần thời gian đã trôi qua.
 async function playAttack(duration,audio,draw,stopped=()=>false){
- let previous=performance.now(),elapsed=0,scale=attackRate/2
+ let previous=performance.now(),elapsed=0,scale=attackRate
  function tick(now){
   const stamp=Math.max(previous,now)
   elapsed=Math.min(duration,elapsed+(stamp-previous)*scale)
@@ -7683,7 +7683,7 @@ async function playAttack(duration,audio,draw,stopped=()=>false){
  }
  const clock={change(next){
   tick(performance.now())
-  scale=next/2
+  scale=next
   if(audio)audio.playbackRate.value=scale/(audio.renderScale||1)
  }}
  const due=frameGate()
@@ -7840,7 +7840,7 @@ async function cinema(seq){
  view.hidden=true
  if(seq.length&&skip){
   const s=seq[0];chime(s.hit?135:340);toast(seq.map(k=>k.a.name+' '+(k.hit?'−'+k.damage:'trượt')+(k.crit?' ★':'')).join('  ·  '))
-  if(!autoplay)await wait(310/rate)
+  if(!autoplay)await wait(310/(rate*2))
  }
 }
 
@@ -7935,7 +7935,7 @@ function objectiveLabel(){
  return ({boss:'Hạ tướng có sao đỏ',take:'Dừng trên ô Cờ',exit:'Đưa '+ART[R[m.r].hero].name+' vào Cổng',ritual:'Tế đàn còn lại · '+B.shrines.length,clear:'Hạ hết quân địch',hold:(B.wide?'Giữ thành ':'Sống sót hết ')+m.limit+' lượt',final:B.seals.length===4?'Đã phá giáp · Hạ Hắc Long':'Cần kiếm · '+R.filter((f,j)=>!B.seals.includes(j)).map(f=>f.short).join(', ')})[m.goal]
 }
 function journal(){if(!locked)box('Nhật ký trận','<details open><summary class=warm>Đối thoại</summary>'+lines37(B.dialogs)+'</details>'+B.log.slice().reverse().map(t=>'<p class="box">'+t+'</p>').join(''))}
-function pace(){rate=rate===1?1.5:1;prefs();if(B)refresh()}
+function pace(){rate=rate===1?1.5:rate===1.5?2:1;prefs();if(B)refresh()}
 function cycleScenes(){scenes=(scenes+1)%3;prefs();if(B)refresh()}
 function danger(){reveal=!reveal;refresh()}
 function showForecast(u,v){
@@ -8158,9 +8158,9 @@ async function aiAction(u){
  refresh()
  if(target&&!order&&p!==u.pos)warmDuel(u,target)
  if(p!==u.pos)await moveUnit(u,pathmap(u).get(p))
- if(order){applyOrder(u,order.kind,order.v);await wait(85/rate)}
+ if(order){applyOrder(u,order.kind,order.v);await wait(85/(rate*2))}
  else if(target){u.fought=true;u.done=true;duelLine(u,target);await cinema(exchange(u,target))}
- else{u.guard=true;await wait((autoplay?35:125)/rate)}
+ else{u.guard=true;await wait((autoplay?35:125)/(rate*2))}
  if(u.life)landing(u)
  u.done=true
  refresh()
@@ -8173,7 +8173,7 @@ async function enemyPhase(resuming=false){
   for(let u of team(1)){u.done=false;u.guard=false}
   say('Đến lượt địch.');save()
  }
- refresh();await wait(230/rate)
+ refresh();await wait(230/(rate*2))
  track36()
  for(const caster of alerts36())if(caster.intent36.turn<=B.turn){
   await impact36(caster)
@@ -8209,7 +8209,7 @@ async function toggleAI(){
   let result=await aiAction(u)
   await expFlush51()
   if(result)return end(result)
-  save();await wait(95/rate)
+  save();await wait(95/(rate*2))
  }
  if(B&&screen==='fight'&&!dlg.open){locked=false;if(!team(0).some(u=>!u.done))await enemyPhase();else refresh(true)}
 }
@@ -8303,7 +8303,7 @@ const audioBuffers=new Map()
 let workerBroken=false,synth=null,serial=0
 // Overlap short grains to extend an effect without changing its native pitch.
 async function soundBuffer(unit,action,dur){
- const factor=attackRate/2,key=unit.index+'_'+action+'_'+factor
+ const factor=attackRate,key=unit.index+'_'+action+'_'+factor
  if(audioBuffers.has(key))return audioBuffers.get(key)
  let data
  try{
@@ -8438,7 +8438,7 @@ try{
   showFps=cfg.showFps===true
   if(typeof cfg.musicOn==='boolean')musicOn=cfg.musicOn
   if(typeof cfg.soundOn==='boolean')soundOn=cfg.soundOn
-  if([1,1.5].includes(cfg.rate))rate=cfg.rate
+  if([1,1.5,2].includes(cfg.rate))rate=cfg.rate
   if([0,1,2].includes(cfg.critStyle))critStyle=cfg.critStyle
   if(attackRates.includes(cfg.attackRate))attackRate=cfg.attackRate
   if(cfg.cinemaVersion===2&&[0,1,2].includes(cfg.scenes))scenes=cfg.scenes

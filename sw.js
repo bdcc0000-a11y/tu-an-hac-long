@@ -1,5 +1,5 @@
 // V5.1 Mobile PWA Service Worker — precaches core shell + v5.js; lazy chapter caching via Cache50.
-const scope=self.registration.scope,cacheName='tu-an-514-'+scope
+const scope=self.registration.scope,cacheName='tu-an-515-'+scope
 self.addEventListener('install',e=>e.waitUntil(caches.open(cacheName).then(c=>c.addAll(['index.html','v5.js','art/cover.webp','app.webmanifest','icon192.png','icon512.png'].map(p=>new Request(new URL(p,scope),{cache:'reload'})))).then(()=>self.skipWaiting())))
 self.addEventListener('activate',e=>e.waitUntil((async()=>{
  for(const k of await caches.keys())if(/^tu-an-\d+-/.test(k)&&k.replace(/^tu-an-\d+-/,'')===scope&&k!==cacheName)await caches.delete(k)

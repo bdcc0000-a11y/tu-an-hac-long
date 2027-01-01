@@ -193,7 +193,7 @@ button,canvas,.unitbar img{user-select:none;-webkit-user-select:none;-webkit-tap
 .talk51 .bub51 p{margin:3px 0 0;font-size:16px;line-height:1.45;color:#f5ead2}
 .talk51 .skip51{flex:none;min-width:64px;min-height:44px;border:1px solid #d7b16d88;border-radius:10px;background:#2a1e12;color:#f0c978;font-size:14px}
 .talk51 .next51{text-align:right;color:#d7b16d;font-size:12px}
-.exp51{position:fixed;left:0;right:0;bottom:0;z-index:95;display:flex;justify-content:center;padding:12px 14px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(transparent,#100c08e0 30%);cursor:pointer}
+.loot51{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:18px;background:#05070fd9;backdrop-filter:blur(3px)} .loot51 .card51{width:min(400px,100%);background:linear-gradient(180deg,#2b1f12,#1a120b);border:1px solid #d7b16d;border-radius:16px;padding:18px;box-shadow:0 14px 44px #000;text-align:center} .loot51 h3{margin:0 0 4px;color:#f0c978;font-size:22px} .loot51 .who51{color:#cbbd9d;font-size:14px;margin-bottom:12px} .loot51 .item51{display:flex;gap:12px;align-items:center;text-align:left;background:#100c07;border:1px solid #d7b16d55;border-radius:12px;padding:10px 12px;margin:8px 0} .loot51 .icon51{font-size:34px;flex:none;width:52px;height:52px;display:grid;place-items:center;background:#2a1e12;border-radius:12px} .loot51 .item51 b{color:#ffe9ac;font-size:17px} .loot51 .item51 small{display:block;color:#d8cbb0;font-size:13px;line-height:1.35;margin-top:2px} .loot51 button{width:100%;min-height:52px;margin-top:14px;border:1px solid #ffda86;border-radius:12px;background:linear-gradient(#ffe9ac,#eca94b);color:#211403;font-size:17px;font-weight:800;cursor:pointer} .exp51{position:fixed;left:0;right:0;bottom:0;z-index:95;display:flex;justify-content:center;padding:12px 14px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(transparent,#100c08e0 30%);cursor:pointer}
 .exp51 .card51{width:min(430px,100%);background:#1d150ff2;border:1px solid #d7b16d;border-radius:14px;padding:12px 14px;box-shadow:0 8px 28px #000c}
 .exp51 .head51{display:flex;align-items:center;gap:12px}
 .exp51 .head51 img{width:54px;height:64px;flex:none;object-fit:contain;object-position:bottom;filter:drop-shadow(0 3px 8px #000c)}
@@ -5586,7 +5586,7 @@ async function resolve340(u,s,p,cells,list){
     if(!u.side){
      killXp+=Math.max(20,45+2*(v.lv-u.lv))
      if(w){w.kills++;if(w.kills===35&&!w.blessing){w.blessing=rnd()<.5?'blue':'red';say(w.name+' thức tỉnh · '+(w.blessing==='blue'?'Sao xanh (Thánh Binh)':'Sao đỏ (Ma Binh)'))}}
-     if(has(u,'steal')&&!v.boss&&v.i>=heroCount&&v.i<bossIndex&&v.i!==dragonIndex)B.loot+=30
+     if(has(u,'steal')&&!v.boss&&v.i>=heroCount&&v.i<bossIndex&&v.i!==dragonIndex){B.loot+=30;say(u.name+' đoạt 30 vàng từ '+v.name);lootPush51('Địch rơi đồ',[{icon:'🪙',name:'Vàng',qty:30,desc:'Đoạt binh · Thu vào kho quân khi thắng trận.'}],u.name)}
      window.V5?.onKill?.(u,v)
     }
    }
@@ -5947,6 +5947,12 @@ async function expFlush51(){
  }finally{expBusy51=false}
  if(screen==='fight')save()
 }
+let lootBusy51=false
+const esc51=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))
+function lootPush51(title,items,who){ if(!B||!items?.length)return; (B.lootQ51??=[]).push({title,items,who:who||''}); save() }
+function lootShow51(ev){ return new Promise(res=>{ const el=document.createElement('div');el.className='loot51';el.id='loot51';el.setAttribute('role','dialog');el.setAttribute('aria-label',ev.title);el.innerHTML='<div class="card51"><h3>'+esc51(ev.title)+'</h3>'+(ev.who?'<div class="who51">'+esc51(ev.who)+' nhận được</div>':'')+ev.items.map(it=>'<div class="item51"><div class="icon51">'+esc51(it.icon||'🎁')+'</div><div><b>'+esc51(it.name)+(it.qty>1?' × '+it.qty:'')+'</b>'+(it.desc?'<small>'+esc51(it.desc)+'</small>':'')+'</div></div>').join('')+'<button type="button">Nhận</button></div>';document.body.append(el);const btn=el.querySelector('button');btn.focus();btn.onclick=()=>{el.remove();res()} }) }
+async function lootFlush51(){ if(lootBusy51||!B?.lootQ51?.length)return; lootBusy51=true; try{ while(B?.lootQ51?.length&&screen==='fight'){ await lootShow51(B.lootQ51[0]); B.lootQ51.shift(); save() } }finally{lootBusy51=false} }
+window.lootPush51=lootPush51;window.lootFlush51=lootFlush51
 function forgeJade(u     ){
  if(u.i!==0||!u.promoted||u.side)return
  const w=u.gear.find(v=>v.id==='wp_native_0')
@@ -6046,10 +6052,7 @@ function attack(a     ,d     ,extra=false,counter=false,skill=0){
  if(!d.life){
   if(d.side){B.kills++;killer373(a,d)}
   w.kills++;if(w.kills===35&&!w.blessing){w.blessing=rnd()<.5?'blue':'red';say(w.name+' thức tỉnh · '+(w.blessing==='blue'?'Sao xanh (Thánh Binh)':'Sao đỏ (Ma Binh)'))}
-  if(!a.side&&has(a,'steal')&&!d.boss&&d.i>=heroCount&&d.i<bossIndex&&d.i!==dragonIndex&&!wp(d).star&&!wp(d).brave){
-   B.loot+=30
-   if(wp(d).min===1&&wp(d).max===1&&wp(d).type===a.gear[0].type&&wp(d).level<=a.wlv&&a.gear.length<5)a.gear.push({...wp(d),id:'wp_loot_'+a.i+'_'+[2,3,4].find(k=>!a.gear.some(w=>w.id==='wp_loot_'+a.i+'_'+k)),cap:28,uses:28})
-  }
+  if(!a.side&&has(a,'steal')&&!d.boss&&d.i>=heroCount&&d.i<bossIndex&&d.i!==dragonIndex&&!wp(d).star&&!wp(d).brave){ B.loot+=30;const lootItems51=[{icon:'🪙',name:'Vàng',qty:30,desc:'Đoạt binh · Thu vào kho quân khi thắng trận.'}];if(wp(d).min===1&&wp(d).max===1&&wp(d).type===a.gear[0].type&&wp(d).level<=a.wlv&&a.gear.length<5){const got51={...wp(d),id:'wp_loot_'+a.i+'_'+[2,3,4].find(k=>!a.gear.some(w=>w.id==='wp_loot_'+a.i+'_'+k)),cap:28,uses:28};a.gear.push(got51);lootItems51.push({icon:'⚔️',name:got51.name,qty:1,desc:'Vũ khí dự phòng · Lực '+got51.might+' · Trúng '+got51.hit+' · Chí mạng '+got51.crit+' · Bền 28/28.'});say(a.name+' đoạt '+got51.name+' từ '+d.name)}say(a.name+' đoạt 30 vàng từ '+d.name);lootPush51('Địch rơi đồ',lootItems51,a.name) }
   window.V5?.onKill?.(a,d)
  }
  if(innate!=null)text+=' ◆ '+innate35[innate][0]
@@ -6272,11 +6275,11 @@ function landing(u     ){
  }
  if(t===11&&!G.flags[flag(m,'chest')]&&(has(u,'lock')||G.bag.key>0)){
   if(!has(u,'lock'))G.bag.key--
-  G.flags[flag(m,'chest')]=true;B.loot+=150;G.bag.herb++;B.tiles[p]=dark(m)?12:0;say(u.name+' mở rương · 150 vàng và 1 thuốc')
+  G.flags[flag(m,'chest')]=true;B.loot+=150;G.bag.herb++;B.tiles[p]=dark(m)?12:0;say(u.name+' mở rương · 150 vàng và 1 thuốc');lootPush51('Mở rương',[{icon:'🪙',name:'Vàng',qty:150,desc:'Thu vào kho quân khi thắng trận.'},{icon:'🌿',name:'Kim sang dược',qty:1,desc:'Hồi 20 máu trong trận.'}],u.name)
  }
  if(t===10&&!G.flags[flag(m,'altar')]){
   G.flags[flag(m,'altar')]=true;const s=SK.map((_,k)=>SK[(m.seed+k)%SK.length]).find(s=>!u.skills.includes(s.id)&&!u.bench?.includes(s.id))
-  if(s){learn(u,s.id);say(u.name+' học '+s.name+(u.bench?.includes(s.id)?' · dự bị':''))}
+  if(s){learn(u,s.id);say(u.name+' học '+s.name+(u.bench?.includes(s.id)?' · dự bị':''));lootPush51('Đài truyền võ',[{icon:'✦',name:s.name,qty:1,desc:s.desc+(u.bench?.includes(s.id)?' · Đưa vào kỹ năng dự bị.':'')}],u.name)}
   B.tiles[p]=dark(m)?12:0
  }
  if(t===15&&B.shrines.includes(p)){B.shrines=B.shrines.filter(q=>q!==p);B.tiles[p]=12;if(B.scripted)emit373('s'+(B.initial.length-B.shrines.length));say(B.scripted?sites37[m.k][0]+' · Hoàn thành':'Đã phá một tế đàn.')}
@@ -6444,7 +6447,7 @@ function signature(a     ,d     ){
   case 13:friends.filter(v=>near(v,3)&&bonded(a,v)).forEach(v=>rage(v,20));break
   case 14:friends.filter(v=>near(v)).forEach(v=>heal(v,5));a.guard=true;break
   case 15:break
-  case 16:if(!a.side&&!d.life)B.loot+=20;break
+  case 16:if(!a.side&&!d.life){B.loot+=20;say(a.name+' thu 20 vàng từ '+d.name);lootPush51('Địch rơi đồ',[{icon:'🪙',name:'Vàng',qty:20,desc:'Thu vào kho quân khi thắng trận.'}],a.name)}break
   case 17:friends.filter(v=>near(v)).forEach(v=>v.guard=true);break
   case 18:foes.filter(v=>near(v,1)).forEach(v=>shock(v,8));break
   case 19:around.forEach(v=>freeze(v));break
@@ -6473,7 +6476,7 @@ function signature(a     ,d     ){
   case 42:around.forEach(v=>{shock(v,4);rage(v,-20)});break
   case 43:d.rage=0;around.forEach(v=>rage(v,-15));break
   case 44:rage(a,20);break
-  case 45:if(!a.side)B.loot+=30;heal(a,5);break
+  case 45:if(!a.side){B.loot+=30;say(a.name+' thu 30 vàng');lootPush51('Nhận thưởng',[{icon:'🪙',name:'Vàng',qty:30,desc:'Thu vào kho quân khi thắng trận.'}],a.name)}heal(a,5);break
   case 46:if(d.dead)team(a.side).forEach(v=>rage(v,18));break
   case 47:foes.filter(v=>dist(v.pos,d.pos)<=2).forEach(v=>{rage(v,-12);shock(v,3)});break
   case 48:[a,...friends.filter(v=>near(v,1))].forEach(v=>{v.guard=true;heal(v,4)});break
@@ -6931,7 +6934,7 @@ function resume(){
  if(locked)return
  const cache=loadData();if(!cache)return toast('Chưa có chiến dịch.')
  ;({G,B,base}=cache);closeBox();autoplay=false
- if(B){grid(B.tiles.length);history30=[];startBoard()}else camp(G.route)
+ if(B){grid(B.tiles.length);history30=[];startBoard().then(()=>lootFlush51())}else camp(G.route)
 }
 const cin=()=>['Đủ cảnh','Chỉ tuyệt kỹ','Trên bản đồ'][scenes]
 function options(){
@@ -8202,8 +8205,8 @@ function applyOrder(u,type,v){
  if(type==='saveTa')window.V5?.doSaveTa?.(u,v)
 }
 async function finishAction(u){
- await expFlush51()
- if(u.life)landing(u)
+ await expFlush51();await lootFlush51()
+ if(u.life)landing(u);await lootFlush51()
  selected=from=other=null
  let result=objective()
  if(result)return end(result)
@@ -8277,7 +8280,7 @@ async function enemyPhase(resuming=false){
   if(!u.life||u.done)continue
   if(dozes(u)){u.done=true;continue}
   let result=await aiAction(u)
-  await expFlush51()
+  await expFlush51();await lootFlush51()
   if(result)return end(result)
   if(!B.wide||++batch%4===0||u.fought){save();await wait(0)}
  }
@@ -8298,7 +8301,7 @@ async function toggleAI(){
   if(!u){await enemyPhase();if(B&&autoplay)locked=true;continue}
   if(!u.side)remember30()
   let result=await aiAction(u)
-  await expFlush51()
+  await expFlush51();await lootFlush51()
   if(result)return end(result)
   save();await wait(95/(rate*2))
  }
@@ -8323,7 +8326,7 @@ function end(result){
  if(B.scripted)emit373('win')
  if(B.scripted&&B.map.k===57&&B.events373?.length)G.lastDuel373=B.events373.slice(-24)
  const fallen=B.units.filter(u=>!u.side&&!u.loan&&u.dead)
- const firstHunt=m.kind==='hunt'&&!G.flags[flag(m,'win')];const money=victory()+(firstHunt?150:0)
+ const firstHunt=m.kind==='hunt'&&!G.flags[flag(m,'win')];const firstWin51=!G.flags[flag(m,'win')];const money=victory()+(firstHunt?150:0)
  const leveled=G.army.filter(u=>u.lv>(base?.army?.[u.i]?.lv??u.lv))
  let summary=G.hard&&fallen.length?'<p class="bad">Tử trận · '+fallen.map(u=>u.name).join(', ')+'</p>':''
  const closing=award373(old)
@@ -8339,7 +8342,7 @@ function end(result){
  const showWin51=()=>box(title,`<div class="stack"><div class="banner pad">${portrait(R[m.r].hero)}<h3>${m.title}</h3></div>
  <p>${finale?'Bốn luồng kiếm quang xé toạc tầng mây. Trên bờ sông, đoàn thuyền chở dân trở lại quê nhà. Hắc Long đã bị phong ấn.':m.kind==='hunt'?'Đã hạ '+m.title+'. '+(firstHunt?'Nhận Linh Ấn '+(huntRelic?.name||'')+', 5 Tinh Thiết, 150 vàng và 1 ấn chuyển chức!':'Đội hình đã trở về doanh trại.'):m.n===11?'Thánh binh đã thức tỉnh · '+R[m.r].sword:readyCouncil()?'Bốn đạo đã sẵn sàng hội quân.':m.kind==='side'&&m.n>=3?'Đài Hoàn Hồn đã cập nhật. Về bản đồ Giang Đông để hồi sinh tướng.':'Quân đã trở lại doanh trại. Lương thảo, Tinh Thiết và vũ khí dự phòng được bổ sung.'}</p>
  ${old.events373?.length?'<details class="box"><summary class="warm">Đọc lại thoại trong trận</summary>'+lines37(old.events373)+'</details>':''}
- <div class="box between"><b>${old.turn} lượt · ${old.kills} địch</b><b class="coin">+${money}v · +⚒${firstHunt?5:3}</b></div>${summary}
+ <div class="box between"><b>${old.turn} lượt · ${old.kills} địch</b><b class="coin">+${money}v</b></div><div class="box stack"><b class="warm">Đồ nhận được</b><span>🪙 Vàng × ${money}</span><span>⛏️ Tinh Thiết × ${m.kind==='hunt'&&firstWin51?5:firstWin51?3:1} · Rèn vũ khí tại Lò Rèn</span>${firstWin51?'<span>🌿 Kim sang dược × 2 · Hồi 20 máu trong trận</span><span>🗝️ Chìa đồng × 1 · Mở một rương</span>':''}${firstHunt?'<span>🔮 Linh Ấn '+(huntRelic?.name||'')+' · Gắn cho tướng trong chi tiết tướng</span><span>🧧 Ấn chuyển chức × 1 · Dùng từ cấp 12</span>':''}${m.kind==='side'&&m.n===7&&firstWin51?'<span>🪷 Hoàn Hồn Phù × 2 · Cứu tướng tử trận tại Tháp Hoàn Hồn</span>':''}</div>${summary}
  ${leveled.map(u=>'<small class="accent">'+u.name+' · Cấp '+u.lv+'</small>').join('')}
  ${finale&&!G.victory?'<p>Hãy hoàn thành những tuyến truyện còn lại.</p>':finale?'<p>Toàn chiến dịch · '+G.stats[0]+' địch bị hạ trong '+G.stats[1]+' lượt.</p>':''}
  ${btn('Về doanh trại','camp('+G.route+')','gold big')}</div>`,false,true);const closeTalk=[...(old.events373||[]).slice(old.read373||0),...closing];if(closeTalk.length)talk51(closeTalk,showWin51);else showWin51()
@@ -8547,7 +8550,7 @@ window.__V5Bridge={
  heroCount,bossIndex,dragonIndex,encNames50,
  recruit,begin,copy,clamp,dist,x,y,xy,adj,grid,wp,wk,team,at,say,toast,box,closeBox,btn,portrait,card,
  lines37,forecast,lookup,reach,positions,scaleEnemy,forgeJade,promote,learn,loop373,won373,flag,chime,
- save,loadData,home,camp,inspect,options,chooseStart,intro373,startBoard,earn,expFlush51,refresh,focus50,zoom50,boardPaint,
+ save,loadData,home,camp,inspect,options,chooseStart,intro373,startBoard,earn,expFlush51,lootPush51,lootFlush51,landing,refresh,focus50,zoom50,boardPaint,
  visible50,ogg30,artUrl,images,img,restricted,$,root,dlg,syncMusic,releaseArt,onField,formation,open37,mainMap
 }
 window.V5?.init?.(window.__V5Bridge)

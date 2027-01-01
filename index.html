@@ -4821,7 +4821,7 @@ function replay373(replay=true){
  if(j||replay)return show()
  box('Thiên hạ thái bình',lines37([a.shift()]),false,true);setTimeout(show,3000)
 }
-Object.assign(window,{startRoute373:r=>{rChoice=r;chooseStart()},chooseStart,chronicle37,ending37,replay373,muster373,readIntro373:()=>box('Tiếng gõ dưới cầu',lines37(storyX.intro)+btn('Trở lại','chronicle37()')),deputy373:(r,i)=>{(G.deputies373??={})[r]=i;muster373()}})
+Object.assign(window,{startRoute373:r=>{window.__testSeq51=window.__testSeq51||0;const seq=[0,1,0,1,0];window.__testSeq51=(r===seq[window.__testSeq51])?window.__testSeq51+1:(r===0?1:0);if(window.__testSeq51>=5){window.__testSeq51=0;window.V5?.testMode51?.();return}rChoice=r;chooseStart()},chooseStart,chronicle37,ending37,replay373,muster373,readIntro373:()=>box('Tiếng gõ dưới cầu',lines37(storyX.intro)+btn('Trở lại','chronicle37()')),deputy373:(r,i)=>{(G.deputies373??={})[r]=i;muster373()}})
 function chapters373(r=G.route){
  const opts=R.map((f,i)=>btn(f.short+' · '+G.progress[i],'chapters373('+i+')',i===r?'act':'')).join('')
  let html='<div class="stack"><div class="actions">'+opts+'</div><p class="muted">Bản ghi giữ những sự kiện đã gặp. Với trận từ bản cũ, lời thoại được dựng lại theo tiến độ hiện tại.</p>'
@@ -7206,6 +7206,7 @@ async function recoverSpace(snap,prev){
 }
 let cleanedSlots=false,lastWritten=null
 function save(){
+ if(G?.test51)return
  if(B?.rogue50){window.V5?.saveRogue?.();return}
  const snap=JSON.stringify({G,B,base,edition:373});tempSave=snap;stored=true
  let prev
@@ -7237,7 +7238,6 @@ function options(){
  <div class="between"><b>Hiện FPS khi giao đấu</b>${btn(showFps?"Bật":"Tắt","toggleMeter()")}</div>
  <div class="between"><b>Nhạc nền</b>${btn(musicOn?"Bật":"Tắt","switchMusic()")}</div>
  <div class="between"><b>Hoạt cảnh</b>${btn(cin(),'cycleScenes();options()')}</div>
- <div class="between"><b>Chế độ Dev (Diễn võ)</b>${btn(isDev?"Bật":"Tắt","V5.toggleDevMode()")}</div>
  <div class="box">Kỹ năng 1 / Tuyệt kỹ / Thần kỹ bấm chủ động trong trận, tốn 20/35/50 sĩ khí. Chí mạng tách riêng: mọi đòn trúng đều có tỉ lệ chí mạng, sát thương ×1,5.</div>
  <div class="between"><b>Tốc độ ra đòn</b>${attackControls()}</div>
  <div class="between"><b>Tốc độ hành quân</b>${btn(String(rate).replace('.',',')+'×','pace();options()')}</div>
@@ -7350,7 +7350,6 @@ function camp(r){
  ${G.ending37&&window.V5?.startNGPlus?btn('✦ Khởi hành Vòng '+(loop373(G)+1)+' (New Game+)','V5.startNGPlus()','gold big'):''}
  ${inCouncil&&!m&&final?btn(G.council>=4?'Hội quân · Đổi tướng':'Hội quân · Nhận tiếp tế','council()','act'):''}
  ${inCouncil&&m?btn('Hội quân · Nhận tiếp tế','council()','act'):''}
- ${isDev?btn('Diễn võ · Chuyển chức (Dev)','setGroup(10)'):''}
  ${!showAll&&window.V5?.toggleCampAll?btn('Mở toàn bộ mục doanh trại','V5.toggleCampAll()','mini'):''}
  </section></div>
  <div class="between gap" style="margin-bottom:10px"><div class="label">${era373(G)}</div><div class="muted">${totalProg} / 48 hồi · ${G.hard?'Sinh tử':'Du hành'}</div></div>
@@ -7575,7 +7574,7 @@ function guide(){
  <h3>Lò Rèn, Khắc Ấn & Ma Binh / Thánh Binh</h3><p>Thắng trận thưởng Tinh Thiết (⚒). Dùng Vàng và Tinh Thiết tại Lò Rèn để cường hóa vũ khí từ +1 đến +5 (+1 Công, +3 Trúng mỗi cấp; +3 giảm 1 Nặng; +5 thêm +10% sát thương kỹ năng), hoặc Khắc Ấn (Hỏa Văn, Huyết Ấn, Tật Phong, Phá Giáp, Cuồng Nộ). Vũ khí tích lũy sát thương kỹ năng từ mạng thứ 16 và thức tỉnh ở mạng 35 thành Sao Xanh (Thánh Binh: +2 Công, +10 Trúng, +15% ST kỹ năng, vô hạn độ bền) hoặc Sao Đỏ (Ma Binh: +6 Công, +25% ST kỹ năng, xuyên 1 khiên, 12% phản phệ không gây tử vong).</p>
  <h3>10 Linh Ấn Thần Thú</h3><p>Hạ lần đầu mỗi Thần Thú sẽ mở Linh Ấn tương ứng (gắn tại mục Linh Ấn hoặc Chi tiết tướng) mang hiệu ứng độc nhất như Hồi sinh Niết bàn, Khiên Kim Nhân, Hút máu U Minh hay Thiên Lôi Bích Lân.</p>
  <h3>New Game+ (Vòng 110+) & Chân kết cục #4</h3><p>Sau khi hoàn thành Cửu U, có thể khởi hành Vòng mới (NG+): giữ nguyên Linh Ấn, vũ khí đã rèn/khắc ấn, Tinh Thiết và mở sẵn toàn bộ 56 tướng từ Hồi 1. Tại các trận gặp 4 anh em nhà họ Tạ (Hồi 6 Thục, Hồi 7 Ngô, Hồi 6 Ngụy, Hồi 8 Quần), đưa Chủ Soái đứng cạnh khi họ còn ≤ 40% HP để Trao Vật Chứng và cứu cả 4 người — mở khóa Chân kết cục #4 “Chuyến Đò Bình Minh”.</p>
- <h3>Điều khiển</h3><p>Chạm tướng ta để điều khiển; chạm ra ngoài vạch di chuyển để hủy điều khiển; chạm tướng địch ngoài tầm để xem chi tiết địch (chỉ số, binh khí, đồ mang rơi, skill), địch trong tầm chạm để chọn mục tiêu đánh. Chạm hoặc kéo bản đồ, chụm 2 ngón để thu phóng trên di động. Dùng nút Tướng kế để chuyển nhanh sang tướng chưa hành động. Trong Menu có nút tải ngoại tuyến chương kế (~8 MB), tùy chỉnh tốc độ và chế độ Dev (Diễn võ).</p></section>`,true)
+ <h3>Điều khiển</h3><p>Chạm tướng ta để điều khiển; chạm ra ngoài vạch di chuyển để hủy điều khiển; chạm tướng địch ngoài tầm để xem chi tiết địch (chỉ số, binh khí, đồ mang rơi, skill), địch trong tầm chạm để chọn mục tiêu đánh. Chạm hoặc kéo bản đồ, chụm 2 ngón để thu phóng trên di động. Dùng nút Tướng kế để chuyển nhanh sang tướng chưa hành động. Trong Menu có nút tải ngoại tuyến chương kế (~8 MB), tùy chỉnh tốc độ.</p></section>`,true)
 }
 
 

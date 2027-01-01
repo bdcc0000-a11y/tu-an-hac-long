@@ -529,7 +529,7 @@
    <p id="coldText50">Đêm tối như mực. Ba tiếng gõ ngắn, rồi một tiếng gõ lẻ vọng từ dưới gầm cầu. Xích sắt căng ngang lối đi, lửa đã bén vào mui xe dân chạy nạn…</p>
    <div class="actions" id="coldActs50">
     ${E.btn('⚡ Chém đứt xích cầu · Quan Vũ', 'V5.slashColdOpen()', 'gold big grow')}
-    ${E.btn('Bỏ qua', 'V5.skipTap51()', 'mini')}
+    ${E.btn('Bỏ qua', 'V5.finishColdOpen()', 'mini')}
    </div></div>`, false, true)
 
   const sparks = []
@@ -617,17 +617,10 @@
   }
   coldOpenRaf = requestAnimationFrame(frame)
  }
- let skipTaps51=0,skipTimer51=0
- function skipTap51(){
-  skipTaps51++
-  clearTimeout(skipTimer51)
-  if(skipTaps51>=3){skipTaps51=0;testMode51();return}
-  skipTimer51=setTimeout(()=>{skipTaps51=0;finishColdOpen()},700)
- }
  function testMode51(){
   cancelAnimationFrame(coldOpenRaf)
   const g=E.begin(0,false,0)
-  g.loop_counter=110;g.gold=99999;g.ore=999;g.progress=[0,0,0,0]
+  g.loop_counter=110;g.test51=true;g.gold=99999;g.ore=999;g.progress=[0,0,0,0]
   g.bag={herb:99,key:99,seal:99,proof:99,hammer:99,staff:99,wood:99,steel:99,amulet:99,revive:0}
   const keys=['hp','str','mag','skl','spd','lck','def','res']
   for(const u of g.army){
@@ -636,8 +629,8 @@
    u.life=u.hp;u.rage=100
    const nw=E.nativeWeapon51?.(u.i);if(nw&&!E.ownsNative51?.(u))u.gear.unshift(nw)
   }
-  E.setG(g);E.setB(null);E.setBase(null);E.save();E.camp(0)
-  E.toast('Chế độ test: 56 tướng cấp 30, đủ skill, binh khí chính, 99.999 vàng.')
+  E.setG(g);E.setB(null);E.setBase(null);E.camp(0)
+  E.toast('Chế độ test (không lưu): 56 tướng cấp 30, đủ skill, binh khí chính, 99.999 vàng.')
  }
  function finishColdOpen() {
   cancelAnimationFrame(coldOpenRaf)
@@ -1279,7 +1272,7 @@
   swapBlessing,
   openRelics,
   equipRelic,
-  coldOpen,skipTap51,
+  coldOpen,testMode51,
   slashColdOpen: () => {},
   finishColdOpen,
   readFullIntro,

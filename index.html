@@ -335,6 +335,7 @@ button,canvas,.unitbar img{user-select:none;-webkit-user-select:none;-webkit-tap
 .skillTab51 button:disabled{opacity:.45;filter:grayscale(.7)}
 .gear51btn{display:flex;align-items:center;gap:10px;text-align:left}
 .market51{display:flex;align-items:flex-start;gap:12px}.market51 .ico51{margin-top:2px}
+.qn-wrap{display:flex;gap:8px;align-items:stretch}.qn-list{flex:0 0 46%;display:flex;flex-direction:column;gap:6px;min-width:0;max-height:52vh;overflow-y:auto;padding-right:2px}.qn-row{display:flex;gap:8px;align-items:center;text-align:left;min-height:56px;padding:6px 8px;background:linear-gradient(#2a1d12,#1a130e);border:1px solid #6b5322;border-radius:8px;color:#f3e5c3;cursor:pointer}.qn-row.on{border:2px solid #e8c15a;box-shadow:0 0 10px #e8c15a66;background:linear-gradient(#3a2812,#241809)}.qn-row .ico51{display:block;width:40px;height:40px;flex:none;background-repeat:no-repeat}.qn-info{display:flex;flex-direction:column;min-width:0}.qn-info b{font-size:13px;line-height:1.15}.qn-info small{font-size:11px;opacity:.85}.qn-price{color:#ffd76a;font-weight:700}.qn-scene{flex:1;position:relative;border:2px solid #8a6a2f;border-radius:10px;overflow:hidden;min-height:300px;background:#140d08}.qn-scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 20%}.qn-bubble{position:absolute;top:10px;left:8px;right:8px;background:#f7ecd2;color:#3a2410;border:2px solid #8a6a2f;border-radius:12px;padding:7px 10px;font-size:13px;font-weight:600;line-height:1.3;box-shadow:0 3px 8px #0009}.qn-bubble:after{content:"";position:absolute;left:34px;bottom:-11px;border:6px solid transparent;border-top:7px solid #f7ecd2;border-bottom:0}.qn-name{position:absolute;left:8px;bottom:8px;background:#7a1f16;color:#ffd76a;border:1px solid #c8a252;border-radius:6px;padding:3px 9px;font-size:12px;font-weight:800;letter-spacing:.04em}
 .loot51 .icon51{background:none;border:0;width:56px;height:56px}
 .loot51 .icon51 .ico51{width:54px;height:54px;border-radius:14px}
 </style>
@@ -7418,15 +7419,26 @@ function meet(i,j){
  if(i>=0){rows.push(ART[i].name+' → '+R[G.army[i].team].name+' · '+ART[j].name+' → '+R[G.army[j].team].name);if(G.swaps37<=2)rows.push(storyX.swap[G.swaps37-1])}
  camp(G.route);box('Hội quân thành công',lines37(rows)+(bonus?'<p>+480 vàng · 3 ấn chuyển chức · 1 Thiên Mệnh Ấn</p>':'')+btn('Trở về','closeBox()','gold'))
 }
-function market(){
+let marketSel51=0,marketSay51=''
+function market(sel){
+ if(typeof sel==='number')marketSel51=sel
  const items=IT.filter(t=>t.price&&t.id!=='it_clean'&&(t.id!=='it_revive'||G.tower>=1))
  const ch=chapter51(),tier=tierUnlock51(ch)
  const fams=[...new Set(G.army.filter(joined51).map(u=>fam51(ART[u.i].weapon)))]
- const tierRows=tier?fams.map(f=>{const w=tierWeapon51(f,tier,[8,5,88,5,1,1]);return `<div class="between box market51">${icon51(famKind51[f])}<div class="grow"><b>${w.name}</b><p class="muted">Binh khí ${tierName51[tier]} · mở từ Hồi ${[0,2,4,6,8][tier]} · chọn tướng nhận khi mua</p></div>${btn('<span class="coin">'+tierPrice51[tier]+'</span>',"buyWeapon51('"+f+"',"+tier+")",'',G.gold<tierPrice51[tier])}</div>`}).join(''):'<p class="muted">Hồi 1 Quân nhu chỉ có binh khí thường. Từ Hồi 2 mở binh khí thép, Hồi 4 tinh cương, Hồi 6 huyền thiết, Hồi 8 thần binh và binh khí chính của tướng.</p>'
- const nativeRows=ch>=8?G.army.filter(u=>joined51(u)&&!ownsNative51(u)).map(u=>`<div class="between box market51">${icon51('w'+u.i)}<div class="grow"><b>${ART[u.i].weapon}</b><p class="muted">Binh khí chính của ${u.name}</p></div>${btn('<span class="coin">850</span>',"buyNative51("+u.i+")",'',G.gold<850||u.gear.length>=5)}</div>`).join(''):''
- box('Quân nhu · '+G.gold+' vàng',`<div class="stack"><b class="label">Binh khí · Hồi ${ch}</b>${tierRows}${nativeRows?'<b class="label">Binh khí chính · từ Hồi 8</b>'+nativeRows:''}<b class="label">Vật phẩm</b>${items.map(t=>{let k=t.id.slice(3);return `<div class="between box market51">${icon51(itemIcon51(k,t.name))}<div class="grow"><b>${t.name} × ${G.bag[k]}</b><p class="muted">${t.desc}</p></div>${btn('<span class="coin">'+t.price+'</span>',"buy('"+k+"')",'',G.gold<t.price)}</div>`}).join('')}<p class="muted">Địch có dấu ◆ mang binh khí, hạ là rơi. Rương chứa binh khí tốt dần theo hồi; từ Hồi 7 rương/boss cho binh khí chính của tướng mở/hạ. Dùng vật phẩm trong Quân phổ, ghé Lò Rèn để rèn và khắc ấn.</p></div>`)
+ const entries=[]
+ if(tier)for(const f of fams){const w=tierWeapon51(f,tier,[8,5,88,5,1,1]);entries.push({name:w.name,icon:famKind51[f],price:tierPrice51[tier],desc:'Binh khí '+tierName51[tier]+' · mở từ Hồi '+[0,2,4,6,8][tier]+' · chọn tướng nhận khi mua',act:"buyWeapon51('"+f+"',"+tier+")",group:'Binh khí · Hồi '+ch})}
+ if(ch>=8)for(const u of G.army.filter(u=>joined51(u)&&!ownsNative51(u)))entries.push({name:ART[u.i].weapon,icon:'w'+u.i,price:850,desc:'Binh khí chính của '+u.name,act:'buyNative51('+u.i+')',group:'Binh khí chính · từ Hồi 8',full:u.gear.length>=5})
+ for(const t of items){const k=t.id.slice(3);entries.push({name:t.name+' × '+G.bag[k],icon:itemIcon51(k,t.name),price:t.price,desc:t.desc,act:"buy('"+k+"')",group:'Vật phẩm'})}
+ marketSel51=Math.max(0,Math.min(marketSel51,entries.length-1))
+ const e=entries[marketSel51]
+ const lack=e.full?'Tướng này đã mang đủ 5 món rồi.':G.gold<e.price?'Còn thiếu '+(e.price-G.gold)+' vàng nữa mới lấy được món này.':''
+ const say=marketSay51||(lack||(ch<2?'Hồi này chỉ có binh khí thường thôi. Từ Hồi 2 ta nhập binh khí thép.':'Món '+e.name.replace(/ × \d+$/,'')+' này được đấy, tướng quân lấy chứ?'))
+ marketSay51=''
+ let lastGroup=''
+ const rows=entries.map((x,n)=>{const head=x.group!==lastGroup?'<b class="label">'+x.group+'</b>':'';lastGroup=x.group;return head+'<button type="button" class="qn-row'+(n===marketSel51?' on':'')+'" onclick="market('+n+')">'+icon51(x.icon)+'<span class="qn-info"><b>'+x.name+'</b><small class="qn-price">🪙 '+x.price+'</small></span></button>'}).join('')
+ box('Quân nhu · '+G.gold+' vàng',`<div class="stack"><div class="qn-wrap"><div class="qn-list">${rows}</div><div class="qn-scene"><img src="art/quannhu_scene.webp" alt=""><div class="qn-bubble">${say}</div><div class="qn-name">QUÂN NHU QUAN</div></div></div><div class="box stack"><div class="between"><b class="warm">${e.name}</b><small>${e.price} vàng</small></div><p class="muted">${e.desc}</p>${btn(lack||('Mua · '+e.price+' vàng'),e.act,'gold fill',!!lack)}</div></div>`)
 }
-function buy(k){let t=IT.find(t=>t.id==='it_'+k);if(G.gold<t.price)return;G.gold-=t.price;G.bag[k]++;let s=dlg.scrollTop;camp(G.route);market();dlg.scrollTop=s}
+function buy(k){let t=IT.find(t=>t.id==='it_'+k);if(G.gold<t.price)return;G.gold-=t.price;G.bag[k]++;marketSay51='Đã gói '+t.name+' cho tướng quân, ra trận nhớ mang theo!';camp(G.route);market()}
 function buyWeapon51(fam,tier){
  const price=tierPrice51[tier];if(G.gold<price)return
  const heroes=G.army.filter(u=>joined51(u)&&fam51(ART[u.i].weapon)===fam)
@@ -7437,11 +7449,11 @@ function giveWeapon51(i,fam,tier){
  if(!u||G.gold<price||u.gear.length>=5)return
  const base=unitRows[i][3]
  const w=tierWeapon51(fam,tier,base,unitRows[i][4],unitRows[i][5],'shop_'+i+'_'+tier+'_'+G.rng)
- G.gold-=price;u.gear.push(w);u.eq=u.gear.length-1;save();camp(G.route);market()
+ G.gold-=price;u.gear.push(w);u.eq=u.gear.length-1;marketSay51=w.name+' giao cho '+u.name+', cầm thử xem có vừa tay không!';save();camp(G.route);market()
 }
 function buyNative51(i){
  const u=G.army[i];if(!u||G.gold<850||ownsNative51(u)||u.gear.length>=5)return
- G.gold-=850;u.gear.push(nativeWeapon51(i));u.eq=u.gear.length-1;forgeJade(u);save();camp(G.route);market()
+ G.gold-=850;u.gear.push(nativeWeapon51(i));u.eq=u.gear.length-1;forgeJade(u);marketSay51='Binh khí chính về tay '+u.name+' rồi, trận này đáng xem đây!';save();camp(G.route);market()
 }
 function armyList(tab=G.route){
  box('Quân phổ · 56 tướng','<div class="stack"><div class="between">'+btn('◆ Xem nội tại','book35('+tab+')','mini')+'<small>★ Đã chuyển chức</small></div><div class="tabs4">'+R.map((t,k)=>btn(t.short,'armyList('+k+')',k===tab?'act':'')).join('')+'</div><div class="tiles">'+G.army.filter(u=>u.team===tab).map(u=>card(u,'inspect('+u.i+')',false,u.dead?'Tử trận':'Cấp '+u.lv+(u.promoted?' ★':''))).join('')+'</div></div>',true)

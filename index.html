@@ -292,6 +292,40 @@ button,canvas,.unitbar img{user-select:none;-webkit-user-select:none;-webkit-tap
 .runCardPrev{display:block;width:100%;height:auto;border:1px solid #c9a15a;border-radius:7px;background:#090c18}
 
 /* FE Heroes style hero detail */
+.trs51{display:grid;gap:7px;color:#3a2a18}
+.trs51blk{background:linear-gradient(160deg,#f3e3bd,#e7d09e 60%,#dcc38c);border:3px double #8a6a34;border-radius:6px;padding:8px;box-shadow:inset 0 0 18px #b98d4a55}
+.trs51top{display:grid;grid-template-columns:1.15fr .85fr 1fr;gap:8px;align-items:start}
+.trs51name{font-size:21px;font-weight:800;color:#4a2c12;line-height:1.1}
+.trs51hpbar{height:10px;background:#5a4630;border:1px solid #8a6a34;border-radius:3px;overflow:hidden;margin:3px 0}
+.trs51hpbar i{display:block;height:100%;background:linear-gradient(90deg,#37b24d,#69db7c)}
+.trs51sub{font-size:13px;font-weight:700;color:#6b4a22}
+.trs51face{border:2px solid #8a6a34;border-radius:4px;overflow:hidden;background:#2c2114;height:118px}
+.trs51face img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;display:block}
+.trs51der{display:grid;gap:2px;font-size:13px;color:#5a3d1c}
+.trs51der div{display:flex;justify-content:space-between}.trs51der b{color:#3a2a18;font-size:15px}
+.trs51bot{display:grid;grid-template-columns:1fr 1.15fr;gap:10px}
+.trs51stats{display:grid;grid-template-columns:1fr 1fr;gap:2px 10px;font-size:13px;color:#5a3d1c}
+.trs51stats div{display:flex;justify-content:space-between}.trs51stats b{color:#3a2a18;font-size:15px}
+.trs51icons{display:grid;gap:4px;margin-top:7px;border-top:2px dotted #a07c3e;padding-top:6px;font-size:12px;font-weight:700;color:#6b4a22}
+.trs51icons .row{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.trs51inv,.trs51sk{display:grid;gap:3px}
+.trs51inv button,.trs51sk button{display:flex;align-items:center;gap:6px;text-align:left;min-height:34px;padding:3px 7px;font-size:13px;line-height:1.1;border-radius:4px;background:#f7ecc9aa;border:1px solid #a07c3e;color:#3a2a18}
+.trs51inv button.act{background:#ffe9ac;border-color:#8a6a34;font-weight:800}
+.trs51inv .uses{margin-left:auto;font-weight:800;color:#6b4a22}
+.trs51sk{border-top:2px dotted #a07c3e;padding-top:6px;margin-top:6px}
+.trs51sk button.locked{opacity:.55}
+.trs51sk small{color:#8a5a12;font-size:10px;font-weight:800;margin-left:4px}
+.trs51acts{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
+.trs51acts button{white-space:nowrap;flex:0 0 auto}
+.trs51 .ico51{width:26px;height:26px;flex:0 0 26px;border-radius:4px}
+.trs51face{height:100px}
+.trs51inv button,.trs51sk button{min-height:30px;font-size:12px}
+.trs51sk{grid-template-columns:1fr 1fr}.trs51sk button{min-height:28px;font-size:11px;gap:4px}.trs51sk .ico51{width:20px;height:20px;flex-basis:20px}.trs51inv button span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.trs51inv .uses{white-space:nowrap}
+.trs51bot{grid-template-columns:minmax(0,.95fr) minmax(0,1.35fr)}.trs51stats div{white-space:nowrap}.trs51inv button{min-width:0}.trs51top{grid-template-columns:minmax(0,1.1fr) minmax(0,.8fr) minmax(0,1fr)}
+.trs51inv button{display:grid;grid-template-columns:26px minmax(0,1fr) auto}.trs51face{height:88px}.trs51icons .ico51{width:22px;height:22px;flex-basis:22px}.trs51icons{font-size:11px;gap:3px}
+.trs51inv .ico51{width:24px;height:24px;flex-basis:24px}.trs51inv button{grid-template-columns:24px minmax(0,1fr) auto;gap:5px}
+.trs51 .ico51{width:24px!important;height:24px!important}.trs51sk .ico51{width:20px!important;height:20px!important}
+.trs51note{font-size:12px;color:#6b4a22}
 .fe51{display:grid;gap:8px}
 .fe51head{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:end;border-bottom:2px solid #8e7957;padding-bottom:7px}
 .fe51name{font-size:25px;white-space:nowrap;font-weight:800;line-height:1.05;color:var(--paper)}
@@ -7536,22 +7570,51 @@ function inspect(i){
  const magic=w.type==='m',atk=(magic?u.mag:u.str)+w.might+(w.forge50||0)+(w.blessing==='blue'?2:w.blessing==='red'?6:0)
  const rank=u.grounded?'Bộ binh':u.promoted?masterOf(u)?.rank||c.promoted:c.name
  const faction=u.side?'Hắc Đạo':(R[u.team]?.name||ART[u.i].faction)
- box(u.side?'Chi tiết địch':'Chi tiết tướng',`<div class="fe51">
- <div class="fe51head"><div class="fe51name">${u.leader?'★ ':''}${u.name}</div><div class="fe51lv">LV <b>${u.lv}</b>/${u.cap}</div>
- <div class="fe51hp">HP <b>${u.life}</b> / ${u.hp}</div><div class="fe51title">${faction} · ${rank}</div>
- <div class="fe51exp"><span>EXP</span><div class="fe51expbar"><i style="width:${u.lv>=u.cap?100:u.exp}%"></i></div><span>${u.lv>=u.cap?'MAX':u.exp+'/100'}</span></div></div>
- ${(()=>{const wt=icon51(gearIcon51(w,u),true)+' '+wk(w)+' · '+w.uses+'/'+w.cap;const fs=wt.length>40?9:wt.length>34?12:wt.length>28?13:14;return '<button type="button" class="fe51weapon" style="font-size:'+fs+'px" onclick="document.getElementById(\'gear51\')?.scrollIntoView({behavior:\'smooth\',block:\'center\'})">'+wt+'</button>'})()}
- <div class="fe51cutin">${u.i<heroCount?'<img alt="" src="'+artUrl(ART[u.i].path+(u.i===0&&u.promoted?'_divine_portrait':'_portrait'))+'">':portrait(u.i,'fe51img')}<div class="fe51rank">${rank}</div></div>
- <div class="fe51main"><div class="fe51stats">${statRows}</div>
- <div class="fe51skills">${skillRows}</div></div>
- <div class="fe51derived"><span>Công <b>${atk}</b></span><span>Trúng gốc <b>${w.hit+(w.forge50||0)*3+(w.blessing==='blue'?10:0)+3*u.skl+(has(u,'eagle')?12:0)}</b></span><span>Né gốc <b>${Math.max(0,speed(u)*2)+u.lck+(has(u,'wind')?12:0)}</b></span><span>Chí mạng <b>${critRate382(u)}%</b></span><span>Tốc đánh <b>${speed(u)}</b></span><span>Sĩ khí <b>${u.rage}%</b></span><span>Khiên <b>${u.shields.length}/4</b></span><span>Bùa <b>×${u.amulet}</b></span></div>
- ${u.side?lore36(u):path380(u)}
- <div class="stack" id="gear51"><b class="label">${u.side?'Binh khí đang cầm':'Vũ khí · Chọn để đổi'}</b>${u.side&&u.drop51&&!u.dropDone?'<p class="warm">◆ Đang mang binh khí '+tierName51[u.drop51.tier]+' — hạ để rơi đồ.</p>':''}${!u.side&&u.i<heroCount&&!ownsNative51(u)?'<p class="muted">Binh khí chính: <b>'+ART[u.i].weapon+'</b> — Quân nhu từ Hồi 8 (1800 vàng), rương/boss từ Hồi 7.</p>':''}${gear}</div>
- ${!B&&!u.dead?'<div class="actions">'+(window.V5?.openBlacksmith?btn('⚒ Rèn / Khắc Ấn','V5.openBlacksmith('+i+')','act mini'):'')+(window.V5?.openRelics?btn('✦ Linh Ấn','V5.openRelics('+i+')','act mini'):'')+'</div>':''}
- <div class="actions">${!B?u.gear.map((v,n)=>v.id.startsWith('wp_loot_')?btn('Bán '+v.name+' · 15 vàng','sellLoot('+i+','+n+')','mini'):'').join(''):''}</div>
- ${!B&&u.bench?.length?'<b>Kỹ năng dự bị · Chọn để đổi</b><div class="actions">'+u.bench.map((id,k)=>btn(SK.find(t=>t.id===id).name,'swapTrait('+i+','+k+')','mini')).join('')+'</div>':''}
- <div class="actions">${bag}</div>
- ${B?'':btn('Về quân phổ','armyList()')}
+ const invRows=u.gear.map((v,n)=>btn(icon51(gearIcon51(v,u),true)+'<span>'+wk(v)+'</span><span class="uses">'+v.uses+'</span>','equip('+i+','+n+')',n===u.eq?'act':'',!!(B&&(u.side||u.done||locked||u.grounded&&!footWeapon(v)||!v.uses||other||u!==selected||B.map.kind==='end'&&u.leader))||v.level>u.wlv)).join('')
+ const extraInv=(u.shields.length?'<div class="trs51note">🛡 Khiên ×'+u.shields.length+'</div>':'')+(u.amulet?'<div class="trs51note">✦ Bùa hộ mệnh ×'+u.amulet+'</div>':'')+(u.relic50&&window.V5?.relicInfo?.(u.relic50)?'<div class="trs51note">✦ '+V5.relicInfo(u.relic50).name+'</div>':'')
+ const statPairs=statKeys.slice(1,8).map((k,j)=>'<div><span>'+statVN[j+1]+'.</span><b>'+u[k]+(chips[k]?' <small>'+chips[k]+'</small>':'')+'</b></div>').join('')
+ box(u.side?'Chi tiết địch':'Chi tiết tướng',`<div class="trs51">
+ <div class="trs51blk trs51top">
+  <div><div class="trs51name">${u.leader?'★ ':''}${u.name}</div>
+  <div class="trs51sub">HP ${u.life}/${u.hp}</div><div class="trs51hpbar"><i style="width:${Math.max(0,Math.min(100,u.life/u.hp*100))}%"></i></div>
+  <div class="trs51sub">${rank}</div>
+  <div class="trs51sub">Lv${u.lv}/${u.cap} · EXP ${u.lv>=u.cap?'MAX':u.exp} · Bước ${u.mov}</div>
+  <div class="trs51sub">${faction}</div></div>
+  <div class="trs51face">${u.i<heroCount?'<img alt="" src="'+artUrl(ART[u.i].path+(u.i===0&&u.promoted?'_divine_portrait':'_portrait'))+'">':portrait(u.i)}</div>
+  <div class="trs51der">
+   <div><span>Công</span><b>${atk}</b></div>
+   <div><span>Tầm</span><b>${w.min}~${w.max}</b></div>
+   <div><span>Trúng</span><b>${w.hit+(w.forge50||0)*3+(w.blessing==='blue'?10:0)+3*u.skl+(has(u,'eagle')?12:0)}</b></div>
+   <div><span>Chí mạng</span><b>${critRate382(u)}</b></div>
+   <div><span>Thủ</span><b>${u.def+(shield(u)||0)}</b></div>
+   <div><span>Tốc đánh</span><b>${speed(u)}</b></div>
+   <div><span>Sĩ khí</span><b>${u.rage}%</b></div>
+  </div>
+ </div>
+ <div class="trs51blk trs51bot">
+  <div><div class="trs51stats">${statPairs}</div>
+   <div class="trs51icons">
+    <div class="row">Lớp ${icon51('passive',true)}</div>
+    <div class="row">Vũ khí ${icon51(gearIcon51(w,u),true)} ${w.type==='m'?'Phép':'Vật lý'}</div>
+    <div class="row">Skill ${skillRows51(u).slice(0,5).map(r=>icon51(r.icon,true)).join('')}</div>
+   </div>
+   ${u.side?'<div class="trs51note">'+lore36(u).replace(/<[^>]+>/g,'')+'</div>':''}
+  </div>
+  <div>
+   <div class="trs51inv" id="gear51">${invRows}${extraInv}</div>
+   ${u.side&&u.drop51&&!u.dropDone?'<div class="trs51note">◆ Mang binh khí '+tierName51[u.drop51.tier]+' — hạ để rơi.</div>':''}
+   ${!u.side&&u.i<heroCount&&!ownsNative51(u)?'<div class="trs51note">Binh khí chính '+ART[u.i].weapon+': Quân nhu Hồi 8 · 1800 vàng.</div>':''}
+   <div class="trs51sk">${skillRows}</div>
+  </div>
+ </div>
+ <div class="trs51acts">
+  ${!B&&!u.dead&&window.V5?.openBlacksmith?btn('⚒ Rèn','V5.openBlacksmith('+i+')','act mini'):''}
+  ${!B&&!u.dead&&window.V5?.openRelics?btn('✦ Linh Ấn','V5.openRelics('+i+')','act mini'):''}
+  ${bag}
+  ${!B?u.gear.map((v,n)=>v.id.startsWith('wp_loot_')?btn('Bán '+v.name,'sellLoot('+i+','+n+')','mini'):'').join(''):''}
+  ${!B&&u.bench?.length?u.bench.map((id,k)=>btn('Đổi '+SK.find(t=>t.id===id).name,'swapTrait('+i+','+k+')','mini')).join(''):''}
+  ${B?'':btn('Về quân phổ','armyList()','mini')}
+ </div>
  </div>`,true)
 }
 function equip(i,n){

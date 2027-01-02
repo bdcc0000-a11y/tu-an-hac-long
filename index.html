@@ -325,7 +325,7 @@ button,canvas,.unitbar img{user-select:none;-webkit-user-select:none;-webkit-tap
 .trs51inv button{display:grid;grid-template-columns:26px minmax(0,1fr) auto}.trs51face{height:88px}.trs51icons .ico51{width:22px;height:22px;flex-basis:22px}.trs51icons{font-size:11px;gap:3px}
 .trs51inv .ico51{width:24px;height:24px;flex-basis:24px}.trs51inv button{grid-template-columns:24px minmax(0,1fr) auto;gap:5px}
 .trs51 .ico51{width:24px!important;height:24px!important}.trs51sk .ico51{width:20px!important;height:20px!important}
-.trs51note{font-size:12px;color:#6b4a22}.trs51{gap:6px}.trs51blk{padding:7px}.trs51face{height:96px}.trs51sk button{min-height:30px}.trs51acts button{min-height:36px}.trs51bot{grid-template-columns:1fr 1.15fr}.trs51sk{grid-column:1/-1;border-top:2px dotted #a07c3e}.trs51sk button{min-height:28px;font-size:12px}.trs51name{font-size:19px}.trs51sub{font-size:12px;line-height:1.25}.trs51der{font-size:12px;gap:1px}.trs51der b{font-size:14px}.trs51face{height:84px}.trs51inv button{min-height:28px}.trs51stats{font-size:12px}.trs51stats b{font-size:14px}
+.trs51note{font-size:12px;color:#6b4a22}#saveBadge51{position:fixed;right:10px;bottom:10px;z-index:9999;background:#1d2b1acc;color:#b7f0c0;border:1px solid #4a7a52;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700;opacity:0;transition:opacity .3s;pointer-events:none}#saveBadge51.on{opacity:1}.inAppWarn51{margin:10px auto;max-width:340px;background:#4a2c12e6;color:#ffe9ac;border:1px solid #c9963c;border-radius:8px;padding:8px 10px;font-size:13px;line-height:1.35}.trs51{gap:6px}.trs51blk{padding:7px}.trs51face{height:96px}.trs51sk button{min-height:30px}.trs51acts button{min-height:36px}.trs51bot{grid-template-columns:1fr 1.15fr}.trs51sk{grid-column:1/-1;border-top:2px dotted #a07c3e}.trs51sk button{min-height:28px;font-size:12px}.trs51name{font-size:19px}.trs51sub{font-size:12px;line-height:1.25}.trs51der{font-size:12px;gap:1px}.trs51der b{font-size:14px}.trs51face{height:84px}.trs51inv button{min-height:28px}.trs51stats{font-size:12px}.trs51stats b{font-size:14px}
 .fe51{display:grid;gap:8px}
 .fe51head{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:end;border-bottom:2px solid #8e7957;padding-bottom:7px}
 .fe51name{font-size:25px;white-space:nowrap;font-weight:800;line-height:1.05;color:var(--paper)}
@@ -7249,6 +7249,13 @@ async function recoverSpace(snap,prev){
  }catch{}
  if(tempSave===snap)saveWarning()
 }
+let idb51=null
+function idbOpen51(){return new Promise(res=>{try{const q=indexedDB.open('tu-an-hac-long-save',1);q.onupgradeneeded=()=>q.result.createObjectStore('kv');q.onsuccess=()=>res(idb51=q.result);q.onerror=()=>res(null)}catch{res(null)}})}
+async function idbPut51(v){try{const db=idb51||await idbOpen51();if(db)db.transaction('kv','readwrite').objectStore('kv').put(v,saveID)}catch{}}
+async function idbGet51(){try{const db=idb51||await idbOpen51();if(!db)return null;return await new Promise(res=>{const q=db.transaction('kv').objectStore('kv').get(saveID);q.onsuccess=()=>res(q.result||null);q.onerror=()=>res(null)})}catch{return null}}
+let saveBadgeTimer51=null
+function savedBadge51(){let el=document.getElementById('saveBadge51');if(!el){el=document.createElement('div');el.id='saveBadge51';document.body.append(el)}el.textContent='Đã lưu ✓';el.classList.add('on');clearTimeout(saveBadgeTimer51);saveBadgeTimer51=setTimeout(()=>el.classList.remove('on'),1400)}
+const inAppBrowser51=()=>/Zalo|FBAN|FBAV|FB_IAB|Instagram|Messenger|MicroMessenger|Line\//i.test(navigator.userAgent||'')
 let cleanedSlots=false,lastWritten=null
 function save(){
  if(G?.test51)return
@@ -7258,9 +7265,10 @@ function save(){
  try{
   prev=localStorage.getItem(saveID)
   if(prev&&prev!==lastWritten&&!hasBackup())try{const old=JSON.parse(prev);if(old?.G&&old.edition!==373)localStorage.setItem(backupKey,prev)}catch{}
-  localStorage.setItem(saveID,snap);lastWritten=snap
+  localStorage.setItem(saveID,snap);lastWritten=snap;idbPut51(snap);savedBadge51()
   if(!cleanedSlots)try{trimDuplicates();cleanedSlots=true}catch{}
  }catch(e){
+  idbPut51(snap)
   if(e.name==='QuotaExceededError'&&prev!==undefined)return recoverSpace(snap,prev)
   saveWarning()
  }
@@ -7311,6 +7319,7 @@ function home(r=rChoice){
  ${btn('Chơi mới','newGame()',stored?'':'gold')}
  ${btn('Chơi tiếp','resume()',stored?'gold':'',!stored)}
  ${window.V5?.testMode51?btn('Doanh trại test · Full tướng Full skill','V5.testMode51()','act'):''}
+ ${inAppBrowser51()?'<div class="inAppWarn51">Đang mở trong Zalo/Facebook: ván lưu dễ bị xóa khi đóng. Hãy mở link bằng Safari hoặc Chrome để giữ ván.</div>':''}
  </div>
  </section>`
 }
@@ -8961,6 +8970,9 @@ window.__V5Bridge={
 }
 window.V5?.init?.(window.__V5Bridge)
 home(loadData()?.G?.route??0)
+try{navigator.storage?.persist?.()}catch{}
+addEventListener('pagehide',()=>{try{if(G&&!G.test51)save()}catch{}})
+if(!stored)idbGet51().then(snap=>{if(!snap||stored)return;try{const d=JSON.parse(snap);if(!d?.G)return;localStorage.setItem(saveID,snap);home(d.G.route??0);toast('Đã khôi phục ván lưu.')}catch{}})
 if(!SRC.alt0?.startsWith('data:')&&typeof location!=='undefined'&&location.protocol!=='file:'&&'serviceWorker' in navigator){
  navigator.serviceWorker.register('./sw.js').catch(()=>{})
 }

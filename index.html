@@ -5538,7 +5538,7 @@ function helpBtn379(s,button){
  return '<div class="pair379">'+button+'<button type="button" class="help379" aria-label="Chi tiết '+s.name+'" onclick="skillHelp379('+s.j+')">!</button></div>'
 }
 function detail340(s){
- return s.zone+' · '+s.effect+('advbsw'.includes(s.e)?' trong 2 lượt':'')+' · '+s.cost+' sĩ khí · hồi '+s.cd+' lượt'
+ return s.zone+' · '+s.effect+('advbsw'.includes(s.e)?' trong 2 lượt':'')+' · Trúng 100% (không né) · '+s.cost+' sĩ khí · hồi '+s.cd+' lượt'
 }
 function zone340(u,s,p){
  const out=[],o=u.pos,dx=x(p)-x(o),dy=y(p)-y(o)
@@ -5601,7 +5601,7 @@ function target340(p){
 function cancel340(){if(!locked){aim340=null;refresh()}}
 function panel340(a){
  const s=a.s
- return '<div class="pad stack"><b class="warm">'+s.name+'</b><small>'+detail340(s)+'</small>'+(a.list.some(h=>h.unique)?'<b class="warm">◆ '+native35(a.u)[0]+'</b>':'')+'<p>'+(a.p<0?('FLP'.includes(s.shape)?'Chạm một ô sáng để chọn hướng.':'Chạm ô sáng để đặt tâm chiêu.'):a.list.length?a.list.map(z=>z.v.name+' '+z.txt).join(' · '):'Không có mục tiêu hợp lệ.')+'</p><div class="actions">'+btn('Hủy chiêu','cancel340()','mini')+btn('Thi triển · '+a.list.length,'cast340()','gold grow',!a.list.length)+'</div></div>'
+ return '<div class="pad stack"><b class="warm">'+s.name+'</b><small>'+detail340(s)+'</small>'+(a.list.some(h=>h.unique)?'<b class="warm">◆ '+native35(a.u)[0]+'</b>':'')+'<p>'+(a.p<0?('FLP'.includes(s.shape)?'Chạm một ô sáng để chọn hướng.':'Chạm ô sáng để đặt tâm chiêu.'):a.list.length?'Trúng 100% · '+a.list.map(z=>z.v.name+' '+z.txt).join(' · '):'Không có mục tiêu hợp lệ.')+'</p><div class="actions">'+btn('Hủy chiêu','cancel340()','mini')+btn('Thi triển · '+a.list.length,'cast340()','gold grow',!a.list.length)+'</div></div>'
 }
 async function cast340(){
  const a=aiming340();if(restricted()||!a||a.p<0||reason340(a.u,a.s))return
@@ -6123,11 +6123,19 @@ function lootShow51(ev){ return new Promise(res=>{ const el=document.createEleme
 async function lootFlush51(){ if(lootBusy51||!B?.lootQ51?.length)return; lootBusy51=true; try{ while(B?.lootQ51?.length&&screen==='fight'){ await lootShow51(B.lootQ51[0]); B.lootQ51.shift(); save() } }finally{lootBusy51=false} }
 window.lootPush51=lootPush51;window.lootFlush51=lootFlush51
 function mapChapter51(){const m=B?.map;return m?.kind==='story'?m.n+1:chapter51()}
+function enemyTier51(ch){return ch>=11?4:ch>=8?3:ch>=4?2:ch>=2?1:0}
 function assignDrop51(u,boss){
- if(!u.side||u.i===dragonIndex||B?.rogue50)return
+ if(!u.side||B?.rogue50)return
  const ch=mapChapter51()
- const tier=ch>=8?4:ch>=6?3:ch>=4?2:1
- if(boss){u.drop51={tier:Math.min(4,tier+1),boss:true};return}
+ const tier=Math.min(4,enemyTier51(ch)+(boss?1:0))
+ if(u.i!==dragonIndex&&unitRows[u.i]){
+  const fam=fam51(ART[u.i].weapon),base=unitRows[u.i][3]
+  const w=tierWeapon51(fam,tier,base,unitRows[u.i][4],unitRows[u.i][5],'enemy_'+u.i+'_'+B.units.length+'_'+tier)
+  if(B.map.kind==='end'||ch>=12&&boss){w.might+=3;w.hit=Math.min(100,w.hit+5);w.crit+=5}
+  u.gear[0]=w;u.eq=0
+ }
+ if(u.i===dragonIndex)return
+ if(boss){u.drop51={tier,boss:true};return}
  if(((B.units.length*7+(B.map.seed||0))%5)===0)u.drop51={tier}
 }
 function giveDropWeapon51(a,tier,source){

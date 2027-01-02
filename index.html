@@ -7403,7 +7403,7 @@ function meet(i,j){
 let marketSel51=0,marketSay51=''
 function market(sel){
  if(typeof sel==='number')marketSel51=sel
- const items=IT.filter(t=>t.price&&t.id!=='it_clean'&&(t.id!=='it_revive'||G.tower>=1))
+ const items=IT.filter(t=>t.price&&t.id!=='it_clean'&&t.id!=='it_revive')
  const ch=chapter51(),tier=tierUnlock51(ch)
  const fams=[...new Set(G.army.filter(joined51).map(u=>fam51(ART[u.i].weapon)))]
  const entries=[]

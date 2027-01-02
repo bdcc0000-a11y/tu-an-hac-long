@@ -494,7 +494,7 @@
    const isHere = holder?.i === targetIdx
    return `<div class="box stack"><div class="between"><b class="${unlocked ? 'sky' : 'muted'}">✦ ${r.name}</b><small>${unlocked ? (holder ? 'Đang gắn: ' + holder.name : 'Chưa gắn') : 'Hạ ' + r.boss}</small></div>
     <small>${r.desc}</small>
-    ${unlocked ? E.btn(isHere ? 'Tháo Linh Ấn' : holder ? 'Chuyển sang ' + target.name : 'Gắn cho ' + target.name, "V5.equipRelic(" + targetIdx + ",'" + (isHere ? '' : r.id) + "')", isHere ? 'danger mini' : 'act mini') : '<small class="muted">Khóa · Săn Thần Thú trong chính truyện hoặc Tái đấu để mở.</small>'}</div>`
+    ${unlocked ? E.btn(isHere ? 'Tháo Linh Ấn' : holder ? 'Chuyển sang ' + target.name : 'Gắn cho ' + target.name, "V5.equipRelic(" + targetIdx + ",'" + (isHere ? '' : r.id) + "')", isHere ? 'danger mini' : 'act mini') : '<small class="muted">Khóa · Hạ Thần Thú trong chính truyện để mở.</small>'}</div>`
   }).join('')
   E.box('✦ 10 Linh Ấn Thần Thú · Đã mở ' + G.relics50.length + '/10', `<div class="stack">
    <p class="muted">Chọn tướng rồi gắn Linh Ấn (mỗi Linh Ấn độc nhất, chuyển tự do không tốn vàng).</p>
